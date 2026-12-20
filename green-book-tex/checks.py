@@ -49,3 +49,23 @@ assert (D.T*M*D-Y).applyfunc(s.expand)==s.zeros(5)
 assert s.expand(Y.det(method='berkowitz')-M.det(method='berkowitz'))==0
 print('PASS: boost inverse; boost metric invariance; rotating Jacobian; Jacobian determinant; rotating metric pullback; metric determinant')
 
+# Installment 4: two angular shifts, constant coordinate scales, and curves.
+ell,ap,bp=s.symbols('ell ap bp',real=True,nonzero=True)
+rr=bp*Rp
+ss=rr**2*s.sin(thp+k*ap*cp)**2
+base=s.diag(-1,1,rr**2,ss)
+J4=s.Matrix([[ap,0,0,0],[0,bp,0,0],[ap*k,0,1,0],[ap*ell,0,0,1]])
+E=s.Matrix([[ap**2*(-1+k*k*rr**2+ell*ell*ss),0,ap*k*rr**2,ap*ell*ss],
+            [0,bp**2,0,0],[ap*k*rr**2,0,rr**2,0],[ap*ell*ss,0,0,ss]])
+F=s.Matrix([ap*cp,bp*Rp,thp+k*ap*cp,psip+ell*ap*cp])
+assert F.jacobian([cp,Rp,thp,psip])==J4
+assert (J4.T*base*J4-E).applyfunc(s.expand)==s.zeros(4)
+assert s.expand(E.det(method='berkowitz')-(ap*bp)**2*base.det())==0
+e=E.subs({ap:1,bp:1})
+vnull=s.Matrix([1,1,-k,-ell])
+vrest=s.Matrix([1,0,-k,-ell])
+vshift=s.Matrix([1,0,0,0])
+assert s.expand((vnull.T*e*vnull)[0])==0
+assert s.expand((vrest.T*e*vrest)[0])==-1
+assert s.expand((vshift.T*e*vshift)[0]-(-1+k*k*Rp**2+ell*ell*Rp**2*s.sin(thp+k*cp)**2))==0
+print('PASS: scaled inverse Jacobian; angular shifts pullback; determinant; radial null curve; inertial rest curve; shifted rest curve')

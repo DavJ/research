@@ -5,13 +5,13 @@
 \hypersetup{colorlinks=true,urlcolor=forest}
 \newcommand{\scan}[2]{\clearpage\section*{Scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1.jpeg}{\texttt{metric-tensor/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 3}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 4}
 \author{David Jaroš (original manuscript)}
-\date{20 December 2026}
+\date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of twenty-one of the 161 archived scans.\par
-001, 002, 004--014, 016--023 in \texttt{metric-tensor}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of twenty-eight of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -29,7 +29,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&21\\\hline
+Transcribed (draft)&28\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -598,6 +598,191 @@ A_0+kA_\theta&A_R&A_\theta&A_\psi&G_{55}
 \end{bmatrix}.}
 \]
 All fields are evaluated at the inverse coordinate map. Since $\det J=1$, the determinant of the metric is preserved at corresponding points; the four-dimensional block remains locally flat. The angular shift in $\theta$ is a local coordinate change, not the usual rigid azimuthal rotation about an axis. The mixed fifth-coordinate terms alone do not supply dynamics or demonstrate unification.
+
+\scan{024}{Two angular shifts in spherical coordinates}
+\textit{Manuscript:} ROTACE KOLEM 2 OS, SF. SOU\v{R}. (rotation about two axes, spherical coordinates).
+Using the manuscript's notation $\Phi$ for the second angular rate:
+\[
+ct'=ct,\quad r'=r,\quad \theta'=\theta-\Omega t,\quad
+\psi'=\psi-\Phi t.
+\]
+Write $k=\Omega/c$, $\ell=\Phi/c$ and $S=r^2\sin^2\theta$
+(editorial abbreviations). The inverse Jacobian and its product are
+\[
+J=\begin{bmatrix}1&0&0&0\\0&1&0&0\\k&0&1&0\\\ell&0&0&1\end{bmatrix},
+\quad G=\operatorname{diag}(-1,1,r^2,S),
+\]
+\[
+G'=J^TGJ=
+\begin{bmatrix}1&0&k&\ell\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{bmatrix}
+GJ
+=\begin{bmatrix}
+-1+k^2r^2+\ell^2S&0&kr^2&\ell S\\
+0&1&0&0\\kr^2&0&r^2&0\\\ell S&0&0&S
+\end{bmatrix}.
+\]
+\ed{The matrix agrees with the inverse coordinate map, with
+$\theta=\theta'+\Omega t'$ in $S$. The two angular shifts are not in general a rigid Euclidean rotation about two fixed axes; a shift in the polar angle is only a local change of coordinates. The four-dimensional metric remains flat on its regular chart.}
+\scan{025}{Line element and radial information signal}
+The upper line expands the matrix of scan 024 (primed radial coordinate
+$r'=r$):
+\begin{align*}
+ds'^2={}&
+\left(-1+\frac{\Omega^2r'^2}{c^2}
++\frac{\Phi^2r'^2\sin^2(\theta'+\Omega t)}{c^2}\right)c^2dt'^2\\
+&+2r'^2\Omega\,dt'\,d\theta'
++2r'^2\sin^2\theta\,\Phi\,dt'\,d\psi'\\
+&+dr'^2+r'^2d\theta'^2+
+r'^2\sin^2(\theta'+\Omega t)d\psi'^2,\\
+ds^2={}&-c^2dt^2+dr^2+r^2d\theta^2+r^2\sin^2\theta\,d\psi^2.
+\end{align*}
+The first example concerns information propagating in the non-rotating system:
+$\theta=0,\ \psi=0,\ d\theta=d\psi=0,\ r=ct,\ dr=c\,dt$.
+The manuscript writes (with inconsistent use of $ds$ and $ds^2$)
+\[
+ds=-dt^2+dr^2,\qquad ds=-c^2dt^2+c^2dt^2=0,\qquad ds'^2=ds^2.
+\]
+The angles obey
+\[
+\theta'=\theta-\Omega t,\quad d\theta'=-\Omega dt,\qquad
+\psi'=\psi-\Phi t,\quad d\psi'=-\Phi dt.
+\]
+The unfinished substitution at the bottom contains terms of the form
+\[
+-2r^2\Omega^2dt'^2/c,\qquad -2r^2\sin^2\theta\,\Phi^2dt'^2/c
+\]
+(with overwritten factors), followed by $c^2dt'^2+c^2t^2\Omega^2dt'^2$.
+\ed{The expanded upper line is correct with $\theta=\theta'+\Omega t'$. In the lower substitution, retaining the factors of $c$ consistently cancels the rate-dependent terms exactly. For a regular radial null ray one may take any fixed interior polar angle rather than the coordinate pole $\theta=0$.}
+\scan{026}{Events at fixed coordinates and time comparisons}
+\paragraph{2. Event at the same place in $(r,\theta,\psi)$.}
+The manuscript starts $ds^2=-c^2dt^2$, with $\theta'=\theta-\Omega t$
+and $\psi'=\psi-\Phi t$. It substitutes the angular differential terms into
+$ds'^2$; several coefficients are overwritten.
+An abandoned $\Phi=0$ calculation reads
+\[
+ds'^2=(\Omega^2r^2/c^2-1)c^2dt'^2,\qquad
+\Omega^2r^2=2,\quad |\Omega|r=\sqrt{2}.
+\]
+The last equalities are crossed out in part and dimensionally inconsistent.
+The next ratio calculation is heavily cancelled, but the final $\Phi=0$
+line reads approximately
+\[
+\left(\frac{dt'}{dt}\right)^2
+=\frac{1}{1+\Omega^2r'^2/c^2}.
+\]
+\paragraph{3. Event at the same place in $(r',\theta',\psi')$.}
+\[
+\theta=\Omega t,\quad \psi=\Phi t,\quad
+d\theta=\Omega dt,\quad d\psi=\Phi dt
+\]
+(the first angle label appears overwritten).
+\begin{align*}
+ds'^2&=(-c^2+\Omega^2r'^2+\Phi^2r'^2\sin^2(\theta'+\Omega t))dt'^2,\\
+ds^2&=-c^2dt^2+r^2\Omega^2dt^2+
+\Phi^2r^2\sin^2(\Omega t)dt^2,\\
+ds'^2&=ds^2,\qquad (dt'/dt)^2=1.
+\end{align*}
+\ed{For the map in scan 024, $t'=t$ identically, not just in example 3. A worldline fixed in the inertial chart is not fixed in the shifted chart. A different proper-time rate for a moving observer follows from the invariant line element, not from changing the time coordinate.}
+\scan{027}{Generalized angular shifts with coordinate scaling}
+\textit{Manuscript:} ZOBECN\v{E}N\'A ROTACE KOLEM 2 OS.
+Here $\alpha'=1/\alpha,\ \beta'=1/\beta$ and
+\[
+ct'=\alpha ct,\quad r'=\beta r,\quad
+\theta'=\theta-\Omega t,\quad\psi'=\psi-\Phi t .
+\]
+The manuscript expands the inverse Jacobian and $J^TGJ$:
+\[
+J=\begin{bmatrix}\alpha'&0&0&0\\0&\beta'&0&0\\
+\alpha'k&0&1&0\\\alpha'\ell&0&0&1\end{bmatrix},
+\qquad G=\operatorname{diag}(-1,1,r^2,S),
+\]
+\[
+G'=\begin{bmatrix}
+\alpha'^2(-1+k^2r^2+\ell^2S)&0&\alpha'kr^2&\alpha'\ell S\\
+0&\beta'^2&0&0\\
+\alpha'kr^2&0&r^2&0\\
+\alpha'\ell S&0&0&S
+\end{bmatrix}.
+\]
+An attempted common factor $\alpha'^2$ at the lower left is cancelled.
+\ed{This product is correct for nonzero constant $\alpha,\beta$, with
+$r=\beta'r'$ and $\theta=\theta'+\Omega\alpha't'$ in every coefficient.
+The determinant equals $(\alpha'\beta')^2\det G$.
+If either scale depends on the coordinates, its derivatives would have to be included.}
+\scan{028}{Attempt to determine the time scale}
+\textit{Manuscript:} 1. ud\'alost na jednom m\'ist\v{e} (event at one place).
+\[
+ds^2=-c^2dt^2
+\quad\text{(apparently labelled as the non-rotating system)},\qquad
+r^2=\beta'^2r'^2
+\]
+(the latter is written as arrows above the radial factors).
+\[
+ds'^2=\alpha'^2\left(-1+\frac{\Omega^2r^2}{c^2}
++\frac{\Phi^2r^2\sin^2\theta}{c^2}\right)c^2dt'^2 .
+\]
+The notebook demands $ds^2=ds'^2$ and writes
+\[
+\left(\frac{dt'}{dt}\right)^2=
+\frac{-c^2}{\alpha'^2(-c^2+\Omega^2r^2+
+\Phi^2r^2\sin^2\theta)}\stackrel{!}{=}\frac{1}{\alpha'^2}.
+\]
+A final equivalence arrow has no following calculation.
+\ed{The equality of intervals must compare the same worldline, not a rest worldline in each chart. If $dt'/dt=1/\alpha'$ as defined, the displayed equation forces $\Omega^2r^2+\Phi^2r^2\sin^2\theta=0$; no nonzero physical rotation rate is determined by this argument.}
+\scan{029}{Unfinished radial and angular distance calculation}
+The heading sets $\theta,\psi=0$ and $\Phi=0$, with
+\[
+\theta'=-\Omega t=-\Omega\alpha't',\quad
+d\theta'=-\Omega\alpha'dt',\qquad r'=ct',\quad r=ct .
+\]
+The next lines contain a spatial differential denoted approximately by $dl$:
+\[
+dl^2=c^2dt'^2+r'^2d\theta'^2+\text{[cancelled term]},
+\qquad dl^2=c^2dt'^2+\Omega^2\alpha'^2r'^2dt'^2 .
+\]
+The ratio line is written as $dl^2/dt^2=c^2+\Omega^2r^2$
+(primes on some symbols are ambiguous). On the right:
+\[
+ds^2/dt^2=-c^2,\qquad ds^2=-c^2dt^2-\cdots.
+\]
+The last two lines start
+\[
+\frac{ds'^2}{dt'^2}=\alpha'^2(-c^2+\Omega^2\beta'^2r'^2),
+\qquad ds'^2=\alpha'^2(-c^2+\Omega^2\beta'^2r'^2)-\cdots.
+\]
+\ed{This is incomplete and mixes coordinate spatial distance with invariant spacetime interval. If both $r=ct$ and $r'=ct'$ describe the same nontrivial radial ray under constant scaling, $\beta=\alpha$. The invariant null condition does not itself fix their common value.}
+\scan{030}{Proposed determination of scale functions}
+\textit{Manuscript:} Hled\'an\'i $\alpha,\beta$ resp.\ $\alpha',\beta'$.
+\[
+\alpha=\frac1{\alpha'}=f(\Omega,\Phi)
+\xrightarrow{\Phi=0}f_1(\Omega),\qquad
+\beta=\frac1{\beta'}=f(\Omega,\Phi)
+\xrightarrow{\Phi=0}f_2(\Omega).
+\]
+The rest of the page is blank. The same symbol $f$ is written for both
+functions, despite their different subscripts in the special case.
+\ed{No functions are determined on this page. The coordinate scaling is arbitrary (nonzero constants) unless independent physical or coordinate-normalization conditions are supplied. A dimensionless rate-dependent scale would also require an appropriate dimensionless combination of the rates with other parameters.}
+\medskip
+\noindent\textbf{Editorial synthesis (2026): invariant interval.}
+The geometry of scans 024--030 is summarized exactly by the pullback
+\[
+ds^2=-c^2dt^2+dr^2+
+r^2(d\theta'+\Omega dt)^2+
+r^2\sin^2(\theta'+\Omega t)(d\psi'+\Phi dt)^2 .
+\]
+For a radial null ray, $dr=c\,dt$ and the angular brackets vanish.
+For a timelike observer at fixed shifted spatial coordinates, by contrast,
+\[
+\frac{d\tau}{dt}=\sqrt{1-\frac{r^2}{c^2}
+(\Omega^2+\Phi^2\sin^2\theta)} .
+\]
+This holds only where the radicand is positive. It is special-relativistic
+proper time along an actual moving worldline, not a new gravitational law.
+The determinant of the unscaled metric is $-r^4\sin^2\theta$ in
+$(ct',r',\theta',\psi')$ coordinates. Local invertibility and flatness
+preclude interpreting the sign change of $g'_{00}$ alone as a curvature
+singularity.
+
 \end{document}
 
 
