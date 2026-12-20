@@ -4,14 +4,15 @@
 \definecolor{forest}{RGB}{27,83,60}
 \hypersetup{colorlinks=true,urlcolor=forest}
 \newcommand{\scan}[2]{\clearpage\section*{Scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1.jpeg}{\texttt{metric-tensor/#1.jpeg}}\par\medskip\normalsize}
+\newcommand{\subscan}[3]{\clearpage\section*{Scan #1/#2: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1/#2.jpeg}{\texttt{metric-tensor/#1/#2.jpeg}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 4}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 5}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of twenty-eight of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of thirty-three of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -29,7 +30,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&28\\\hline
+Transcribed (draft)&33\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -782,6 +783,159 @@ The determinant of the unscaled metric is $-r^4\sin^2\theta$ in
 $(ct',r',\theta',\psi')$ coordinates. Local invertibility and flatness
 preclude interpreting the sign change of $g'_{00}$ alone as a curvature
 singularity.
+
+
+\subscan{buhvico}{001}{Quadratic time-coordinate branches}
+The loose sheet begins with a two-coordinate line element:
+\[
+-dx_0^2+r^2dx_2^2=
+(-1+\Omega^2r^2/c^2)dx_0'^2+
+2r^2(\Omega/c)dx'_0dx'_2+r^2dx_2'^2 .
+\]
+Under case (1), $dx_2=0$, the manuscript substitutes
+\[
+dx_2=dx_2'-(\Omega/c)dx_0=0,\qquad dx'_2=(\Omega/c)dx_0 .
+\]
+Introduce $u=r^2\Omega^2/c^2$ for the repeated coefficient. The resulting
+quadratic and root calculation, as written, are
+\begin{align*}
+(u-1)dx_0'^2+2u\,dx'_0dx_0+(u+1)dx_0^2&=0,\\
+dx_0'&=\frac{-2u\,dx_0\pm\sqrt{4u^2dx_0^2-4(u^2-1)dx_0^2}}{2(u-1)}\\
+&=\frac{-u\,dx_0\pm|dx_0|}{u-1}.
+\end{align*}
+A case split by the sign of $dx_0$ leads to two labelled solutions:
+\[
+(1)\quad dx'_0=-dx_0,\qquad
+(2)\quad dx'_0=-dx_0\,\frac{u+1}{u-1}.
+\]
+Limits listed for solution (2), implicitly with $dx_0>0,\ \Omega>0$:
+\[
+\begin{array}{ll}
+r\to0:\ dx'_0\to dx_0,&r\to\infty:\ dx'_0\to-dx_0,\\
+r\to(c/\Omega)^-:\ dx'_0\to+\infty,&
+r\to(c/\Omega)^+:\ dx'_0\to-\infty.
+\end{array}
+\]
+\ed{The quadratic factorization is correct for its written coefficients, but the assumptions are inconsistent with the metric on this sheet. Its positive mixed term requires $x_2=x_2'+(\Omega/c)x'_0$, hence $dx'_2=-(\Omega/c)dx'_0$ when $dx_2=0$. With $x'_0=x_0$ as in scan 020, no new time-coordinate branch exists. The pole of the formal solution is not evidence of reversed time.}
+\subscan{buhvico}{002}{Diagonal five-dimensional metric}
+The sheet tabulates a diagonal metric:
+\[
+G=\operatorname{diag}\left(
+1,\ \sin^2\nu+G_{55}\cos^2\nu,\ 
+R^2\sin^2\nu,\ R^2\sin^2\nu\sin^2\theta,\
+R^2(\cos^2\nu+G_{55}\sin^2\nu)\right).
+\]
+The third angular factor $\sin^2\nu$ is overwritten, but the lower matrix
+clarifies the intended reading. Under the Czech note \textit{je-li}
+(if) $G_{55}=1$:
+\[
+G=\operatorname{diag}
+(1,1,R^2\sin^2\nu,R^2\sin^2\nu\sin^2\theta,R^2).
+\]
+\ed{The first diagonal entry is positive as written, unlike the time-negative convention of scan buhvico/004. For $G_{55}=1$ and vanishing original mixed components, the spatial block is the usual four-dimensional Euclidean hyperspherical metric. For a general $G_{55}$, a radial--angular cross term must also be retained under the reconstructed map below; a diagonal matrix alone is not the full pullback.}
+\subscan{buhvico}{003}{Radial coefficient with mixed fifth-coordinate terms}
+The expanded expression is transcribed in compact form using
+\[
+\mathbf n=(\sin\theta\cos\psi,\sin\theta\sin\psi,\cos\theta)^T,\qquad
+\mathbf A=(A_1,A_2,A_3)^T.
+\]
+Reading the indices as $g'_{22}$ (one-based radial coordinate), the top
+calculation is
+\begin{align*}
+g'_{22}={}&\sin^2\nu(\sin^2\theta\cos^2\psi+
+ \sin^2\theta\sin^2\psi+\cos^2\theta)\\
+&+\cos\nu\sin\nu(A_1n_1+A_2n_2+A_3n_3)\\
+&+\sin\nu\cos\nu(A_1n_1+A_2n_2+A_3n_3)+G_{55}\cos^2\nu\\
+={}&\sin^2\nu+G_{55}\cos^2\nu+
+A_1\sin(2\nu)\sin\theta\cos\psi\\
+&+A_2\sin(2\nu)\sin\theta\cos\psi+
+A_3\sin(2\nu)\cos\theta .
+\end{align*}
+The second $\cos\psi$ in the simplified line appears as written, although
+the corresponding expanded term has $\sin\psi$. The boxed result is
+\[
+\boxed{g'_{22}=\sin^2\nu+G_{55}\cos^2\nu+
+\frac{\mathbf A\cdot\mathbf r}{|\mathbf r|}\sin(2\nu).}
+\]
+The bottom contains the sine addition formula and the double-angle identity
+$\sin(2\nu)=2\sin\nu\cos\nu$ with abandoned intermediate lines.
+\ed{For $\mathbf r=R\sin\nu\,\mathbf n$ and $R\sin\nu>0$, the boxed expression is correct for the metric and map reconstructed from scan buhvico/004. The $A_2$ term in the simplified component expression should be $\sin\theta\sin\psi$ rather than $\sin\theta\cos\psi$.}
+\subscan{buhvico}{004}{Five-dimensional product and unfinished pullback}
+The handwritten $GJ$ is given here with its repeated vector factors grouped.
+Let $\mathbf n_\theta=\partial_\theta\mathbf n$,
+$\mathbf n_\psi=\partial_\psi\mathbf n$, $a=\mathbf A\cdot\mathbf n$,
+$b=\mathbf A\cdot\mathbf n_\theta$, $d=\mathbf A\cdot\mathbf n_\psi$,
+$s=\sin\nu$, $q=\cos\nu$, and $h=G_{55}$.
+These are editorial abbreviations, with the three middle rows combined:
+\[
+GJ=\begin{bmatrix}
+-1&A_0q&0&0&-A_0Rs\\
+\mathbf 0&s\mathbf n+q\mathbf A&Rs\mathbf n_\theta&
+ Rs\mathbf n_\psi&R(q\mathbf n-s\mathbf A)\\
+A_0&sa+hq&Rsb&Rsd&R(qa-hs)
+\end{bmatrix}.
+\]
+The lower, incomplete $G'$ grid on the page contains only
+\[
+G'_{1,:}=(-1,A_0q,0,0,-A_0Rs),\quad G'_{21}=A_0q.
+\]
+\ed{The product suggests the coordinate map
+\[
+(ct,R,\theta,\psi,\nu)\longmapsto
+(ct,R\sin\nu\,\mathbf n,R\cos\nu)
+\]
+and input metric
+$G=\left[\begin{smallmatrix}
+-1&\mathbf0^T&A_0\\
+\mathbf0&I_3&\mathbf A\\
+A_0&\mathbf A^T&h
+\end{smallmatrix}\right]$.
+This reconstruction explains the entries, but the coordinate map itself is not explicitly written on the sheet.}
+\smallskip
+\noindent\textbf{Editorial completion (2026):} taking the same definitions,
+\[
+J^TGJ=
+\begin{bmatrix}
+-1&A_0q&0&0&-A_0Rs\\
+A_0q&s^2+hq^2+2asq&Rsqb&Rsqd&B\\
+0&Rsqb&R^2s^2&0&-R^2s^2b\\
+0&Rsqd&0&R^2s^2\sin^2\theta&-R^2s^2d\\
+-A_0Rs&B&-R^2s^2b&-R^2s^2d&C
+\end{bmatrix},
+\]
+\[
+B=R\bigl[(1-h)sq+a(q^2-s^2)\bigr],\qquad
+C=R^2(q^2+hs^2-2asq).
+\]
+This completion is new editorial mathematics, not a claim that the
+missing entries were in the original manuscript.
+\subscan{buhvico}{005}{Fifth angular coefficient}
+The single coefficient calculation reads
+\begin{align*}
+g_{55}={}&R^2\cos^2\nu\sin^2\theta\cos^2\psi+
+ R^2\cos^2\nu\sin^2\theta\sin^2\psi\\
+&+R^2\cos^2\nu\cos^2\theta+R^2\sin^2\nu\\
+={}&R^2\cos^2\nu\sin^2\theta+R^2\cos^2\nu\cos^2\theta+R^2\sin^2\nu\\
+={}&R^2\cos^2\nu+R^2\sin\nu=R^2.
+\end{align*}
+The last sine appears without its square. An overwritten factor after
+$\cos^2\theta$ in the first expansion is cancelled.
+\ed{The conclusion is correct when the final sine is squared, for the special case $h=1,\ \mathbf A=0$ of the preceding reconstructed metric. The general coefficient is $C$ from scan buhvico/004.}
+\medskip
+\noindent\textbf{Editorial synthesis (2026): determinant and signature.}
+For the time-negative input in scan buhvico/004, the Schur complement of
+$\operatorname{diag}(-1,I_3)$ is
+\[
+\sigma=h+A_0^2-|\mathbf A|^2,\qquad \det G=-\sigma.
+\]
+Its hyperspherical pullback has determinant
+\[
+\det(J^TGJ)=-R^6\sin^4\nu\sin^2\theta\,\sigma .
+\]
+On a regular chart, $\sigma>0$ gives one negative metric direction,
+$\sigma<0$ gives two, and $\sigma=0$ is true metric degeneracy
+(distinct from chart degeneracy at $R=0$ or the angular poles).
+These algebraic signatures do not determine curvature or dynamics.
 
 \end{document}
 

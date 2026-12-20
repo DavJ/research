@@ -69,3 +69,29 @@ assert s.expand((vnull.T*e*vnull)[0])==0
 assert s.expand((vrest.T*e*vrest)[0])==-1
 assert s.expand((vshift.T*e*vshift)[0]-(-1+k*k*Rp**2+ell*ell*Rp**2*s.sin(thp+k*cp)**2))==0
 print('PASS: scaled inverse Jacobian; angular shifts pullback; determinant; radial null curve; inertial rest curve; shifted rest curve')
+# Installment 5: formal time branches versus consistent coordinate map.
+u,X,Y0=s.symbols('u X Y0',real=True)
+poly=(u-1)*Y0**2+2*u*X*Y0+(u+1)*X**2
+assert s.expand(poly-(Y0+X)*((u-1)*Y0+(u+1)*X))==0
+assert s.expand(poly.subs(Y0,X))==4*u*X**2
+# Hyperspherical reconstruction: time, radius, polar angle, azimuth, fourth angle.
+nu,h=s.symbols('nu h',real=True)
+n=s.Matrix([s.sin(theta)*s.cos(psi),s.sin(theta)*s.sin(psi),s.cos(theta)])
+avec=s.Matrix([A1,A2,A3])
+sn,cn=s.sin(nu),s.cos(nu)
+aa,bb,dd=avec.dot(n),avec.dot(n.diff(theta)),avec.dot(n.diff(psi))
+hyp=s.Matrix([t,*list(R*sn*n),R*cn])
+H=hyp.jacobian([t,R,theta,psi,nu])
+N=s.Matrix([[-1,0,0,0,A0],[0,1,0,0,A1],[0,0,1,0,A2],[0,0,0,1,A3],[A0,A1,A2,A3,h]])
+B=R*((1-h)*sn*cn+aa*(cn**2-sn**2))
+C=R**2*(cn**2+h*sn**2-2*aa*sn*cn)
+Q=s.Matrix([[-1,A0*cn,0,0,-A0*R*sn],
+[A0*cn,sn**2+h*cn**2+2*aa*sn*cn,R*sn*cn*bb,R*sn*cn*dd,B],
+[0,R*sn*cn*bb,R**2*sn**2,0,-R**2*sn**2*bb],
+[0,R*sn*cn*dd,0,R**2*sn**2*s.sin(theta)**2,-R**2*sn**2*dd],
+[-A0*R*sn,B,-R**2*sn**2*bb,-R**2*sn**2*dd,C]])
+assert (H.T*N*H-Q).applyfunc(s.trigsimp)==s.zeros(5)
+assert s.trigsimp(H.det()**2-R**6*sn**4*s.sin(theta)**2)==0
+assert s.expand(N.det()+h+A0**2-A1**2-A2**2-A3**2)==0
+assert Q.subs({A0:0,A1:0,A2:0,A3:0,h:1}).applyfunc(s.trigsimp)==s.diag(-1,1,R**2*sn**2,R**2*sn**2*s.sin(theta)**2,R**2)
+print('PASS: formal quadratic factorization; inconsistent positive branch residual; hyperspherical pullback; Jacobian determinant squared; Schur determinant; Euclidean spatial limit')
