@@ -14,3 +14,18 @@ a,b,c=1+h*h,2*r*h*h,r*r*(h*h-1)
 assert s.expand(b*b-4*a*c)==4*r*r
 assert s.expand((a*x*x+b*x+c)-(x+r)*(a*x+r*(h*h-1)))==0
 print('PASS: metric pullback; quadratic discriminant; polynomial factorization')
+
+# Installment 2: angular inverse and Lorentzian metric in row order (x, ct).
+eta,phi=s.symbols('eta phi',real=True)
+P=s.Matrix([s.tan(eta)*s.cos(phi),s.tan(eta)*s.sin(phi)])
+K=P.jacobian([eta,phi])
+g=K.T*s.diag(-1,1)*K
+q=s.sec(eta)**2
+r=s.tan(eta)
+assert s.trigsimp(P.dot(P)-r*r)==0
+assert s.trigsimp(K.det()-q*r)==0
+correct=s.Matrix([[-q*q*s.cos(2*phi),q*r*s.sin(2*phi)],[q*r*s.sin(2*phi),r*r*s.cos(2*phi)]])
+assert (g-correct).applyfunc(s.trigsimp)==s.zeros(2)
+assert s.trigsimp(correct.det()+q*q*r*r)==0
+print('PASS: radial identity; Jacobian determinant; angular metric pullback; metric determinant')
+

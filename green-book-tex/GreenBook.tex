@@ -5,13 +5,13 @@
 \hypersetup{colorlinks=true,urlcolor=forest}
 \newcommand{\scan}[2]{\clearpage\section*{Scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1.jpeg}{\texttt{metric-tensor/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 1}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 2}
 \author{David Jaroš (original manuscript)}
 \date{20 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of seven of the 161 archived scans:
-001, 002, 004--008 in \texttt{metric-tensor}. This is not a complete transcription.
+\noindent\textbf{Scope.} Working edition of thirteen of the 161 archived scans.\par
+001, 002, 004--014 in \texttt{metric-tensor}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -29,7 +29,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&7\\\hline
+Transcribed (draft)&13\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -192,4 +192,170 @@ x&=\pm\frac{\tan\eta}{\sqrt{\tan^2\psi+1}},\\
 ct&=x\tan\psi.
 \end{align*}
 \ed{The sign depends on the quadrant. With a full polar angle, the equivalent inverse is $x=\tan\eta\cos\psi$, $ct=\tan\eta\sin\psi$. This remains valid at $x=0$ (except angle ambiguity at the origin). These equations parameterize a coordinate plane, not a Lorentzian compactification by themselves.}
+
+\scan{009}{Quadratic roots}
+\begin{align*}
+a&=1+\tan^2(\psi/2)=1/\cos^2(\psi/2),\\
+b&=2\tan\eta\tan^2(\psi/2),\\
+c&=\tan^2\eta(\tan^2(\psi/2)-1),\\
+b^2-4ac&=4\tan^2\eta\tan^4(\psi/2)\\
+&\quad-4(1+\tan^2(\psi/2))\tan^2\eta(\tan^2(\psi/2)-1)\\
+&=4\tan^2\eta,\\
+\sqrt{b^2-4ac}&=2|\tan\eta|=2\tan\eta,\\
+x&=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\\
+&=\cos^2(\psi/2)\tan\eta(-\tan^2(\psi/2)\pm1).
+\end{align*}
+The two numbered solutions:
+\begin{align*}
+(1)\quad x&=\cos^2(\psi/2)\tan\eta(1-\tan^2(\psi/2)),\\
+(2)\quad x&=-\cos^2(\psi/2)\tan\eta(1+\tan^2(\psi/2))=-\tan\eta,\\
+(ct)^2&=\tan^2\eta-(-\tan\eta)^2=0.
+\end{align*}
+\ed{The intermediate discriminant expansion has overwritten signs. The displayed result is consistent with the coefficients. The square-root simplification uses the domain of scan 008. Root (2) is extraneous for the original finite half-angle ratio, except as a limiting coordinate value.}
+\scan{010}{Trigonometric reduction of solution 1}
+\textit{Manuscript:} beru \v{r}e\v{s}en\'i (1).
+\begin{align*}
+x&=\cos^2(\psi/2)
+ \frac{\cos^2(\psi/2)-\sin^2(\psi/2)}{\cos^2(\psi/2)}\tan\eta\\
+&=(\cos^2(\psi/2)-\sin^2(\psi/2))\tan\eta,\\
+\cos^2(\psi/2)-\sin^2(\psi/2)&=\cos\psi,\\
+\boxed{x=\tan\eta\cos\psi}.
+\end{align*}
+The manuscript notes that for $\psi=\pi$ solution 2 is also obtained.
+\begin{align*}
+ct&=\tan(\psi/2)(x+\tan\eta)\\
+&=\tan(\psi/2)(\tan\eta\cos\psi+\tan\eta)\\
+&=\tan\eta\tan(\psi/2)(\cos\psi+1),\\
+\cos\psi+1&=2\cos^2(\psi/2),\\
+ct&=2\tan\eta\sin(\psi/2)\cos(\psi/2),\\
+\cos(\alpha\pm\beta)&=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta.
+\end{align*}
+A small oscillatory sketch and several cancelled trigonometric attempts appear on the page; the bottom line starts with sin.
+\ed{The final sine-product expression extends continuously to $\psi=\pi$; the unsimplified half-angle formula itself is not defined there.}
+\scan{011}{Angular coordinates in higher dimensions}
+\begin{align*}
+\sin(\alpha\pm\beta)&=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta,\\
+2\sin(\psi/2)\cos(\psi/2)&=\sin\psi.
+\end{align*}
+\[
+\boxed{\begin{aligned}
+x&=\tan\eta\cos\psi\\ ct&=\tan\eta\sin\psi
+\end{aligned}}
+\]
+The following are labelled by dimension in the notebook.
+\paragraph{1D in 2D.} Circle sketch, vertical segment labelled $1$, angle $\eta$,
+horizontal coordinate $x=\tan\eta$.
+\paragraph{2D in 3D.} The boxed pair above is repeated.
+\paragraph{3D in 4D.}
+\[
+ct=\tan\eta\sin\psi,\quad
+x=\tan\eta\cos\psi\cos\xi,\quad
+y=\tan\eta\cos\psi\sin\xi.
+\]
+\paragraph{4D in 5D.}
+\begin{align*}
+ct&=\tan\eta\sin\psi,\\
+x&=\tan\eta\cos\psi\cos\xi,\\
+y&=\tan\eta\cos\psi\sin\xi\cos\zeta,\\
+z&=\tan\eta\cos\psi\sin\xi\sin\zeta.
+\end{align*}
+\paragraph{5D in 6D.} Heading only.
+\ed{The last angular symbol is read as $\zeta$ (uncertain handwriting); an extra factor after $\cos\xi$ in the $x$ line is cancelled. These formulas are hyperspherical coordinate parameterizations; they do not establish an embedding metric or an extra physical dimension.}
+\scan{012}{Jacobian for the angular coordinates}
+A cancelled coordinate list maps $(ct,x,y,z,w)$ to a list of angles and $w$.
+The derivative reminder at the top reads
+\[
+\frac{d\tan x}{dx}=\frac{d}{dx}\left(\frac{\sin x}{\cos x}\right)
+=\frac{\cos x+\sin x}{\cos^2 x}\quad\text{(as written)}.
+\]
+Under 2D in 3D:
+\[
+J=\begin{bmatrix}
+\frac{\partial x}{\partial\eta}&\frac{\partial x}{\partial\psi}\\
+\frac{\partial ct}{\partial\eta}&\frac{\partial ct}{\partial\psi}
+\end{bmatrix}
+=\begin{bmatrix}
+\frac{\cos\psi}{\cos^2\eta}&-\tan\eta\sin\psi\\
+\frac{\sin\psi}{\cos^2\eta}&\tan\eta\cos\psi
+\end{bmatrix},\quad
+G=\begin{bmatrix}-1&0\\0&1\end{bmatrix}.
+\]
+\[
+J^T=\begin{bmatrix}
+\frac{\cos\psi}{\cos^2\eta}&\frac{\sin\psi}{\cos^2\eta}\\
+-\tan\eta\sin\psi&\tan\eta\cos\psi
+\end{bmatrix},\quad
+GJ=\begin{bmatrix}
+-\frac{\cos\psi}{\cos^2\eta}&\tan\eta\sin\psi\\
+\frac{\sin\psi}{\cos^2\eta}&\tan\eta\cos\psi
+\end{bmatrix}.
+\]
+The proposed factorizations on the right and the unfinished product $J^T(GJ)$ at the bottom are crossed out.
+\ed{The derivative reminder is erroneous: the quotient rule gives
+$(\cos^2 x+\sin^2 x)/\cos^2 x=\sec^2 x$. The displayed Jacobian itself is correct. Its rows are ordered $(x,ct)$, so $G$ corresponds to $-dx^2+d(ct)^2$ rather than the time-negative convention.}
+\scan{013}{Expanded metric product}
+The opening Czech note calls attention to the sign of the metric or exchanged coordinate rows (end of note partly obscured).
+The Jacobian and $GJ$ of scan 012 are repeated.
+The manuscript rewrites the factors using the double angle:
+\[
+GJ=\frac{1}{2\cos^2\eta}
+\begin{bmatrix}
+-2\cos\psi&\sin(2\eta)\sin\psi\\
+2\sin\psi&\sin(2\eta)\cos\psi
+\end{bmatrix},
+\]
+\[
+J^T=\frac{1}{2\cos^2\eta}
+\begin{bmatrix}
+2\cos\psi&2\sin\psi\\
+-\sin(2\eta)\sin\psi&\sin(2\eta)\cos\psi
+\end{bmatrix}.
+\]
+The bottom expression (retaining the manuscript's prefactor and signs) is
+\[
+G'=J^TGJ=\frac{1}{4\cos^2\eta}
+\begin{bmatrix}
+-4\cos^2\psi+4\sin^2\psi&
+4\sin(2\eta)\sin\psi\cos\psi\\
+4\sin(2\eta)\sin\psi\cos\psi&
+\sin^2(2\eta)(\sin^2\psi+\cos^2\psi)
+\end{bmatrix}.
+\]
+\ed{The leading sign before some intermediate matrices is ambiguous; the displayed $GJ$ uses the sign dictated by its explicit entries. The final handwritten product has two algebraic errors: multiplication of the prefactors gives $1/(4\cos^4\eta)$, and its lower-right entry must contain $\cos^2\psi-\sin^2\psi$ rather than their sum. See the corrected calculation after scan 014.}
+\scan{014}{Metric in the angular coordinate plane}
+The top matrix continues scan 013:
+\[
+G'=\frac{1}{4\cos^2\eta}
+\begin{bmatrix}
+-4\cos(2\psi)&2\sin(2\eta)\sin(2\psi)\\
+2\sin(2\eta)\sin(2\psi)&\sin^2(2\eta)
+\end{bmatrix}.
+\]
+A second version, incorporating apparent sign changes, reads approximately
+\[
+G'=-\begin{bmatrix}
+\frac{\cos(2\psi)}{\cos^2\eta}&
+\frac{\sin(2\eta)\sin(2\psi)}{2\cos^2\eta}\\
+\frac{\sin(2\eta)\sin(2\psi)}{2\cos^2\eta}&
+\frac{\sin^2(2\eta)}{4\cos^2\eta}
+\end{bmatrix}.
+\]
+The side annotation warns of exchanged coordinate rows and shows $(ct,x)$;
+$(x,ct)$ is written on the left. A further factored matrix is unfinished.
+\textit{Manuscript:} DIVERGUJE PRO $\eta=\pi/2$!!!
+METRIKA V PROSTORU $\eta,\psi$; note concerning a factor $1/\cos^2\eta$.
+The lower matrix is crossed out, with $\eta=\pi/4$ nearby and fragmented trigonometric calculations.
+\ed{The manuscript's second matrix has uncertain overall and entry signs. It is not a valid pullback of either consistent Lorentz-sign convention. A coordinate divergence near $\eta=\pi/2$ is expected since $\tan\eta$ diverges; this does not demonstrate a curvature singularity.}
+\medskip
+\noindent\textbf{Editorial calculation (2026): corrected pullback.}
+For $(x,ct)$ in that order, $G=\mathrm{diag}(-1,1)$, the correct product is
+\[
+J^TGJ=\begin{bmatrix}
+-\sec^4\eta\cos(2\psi)&\sec^2\eta\tan\eta\sin(2\psi)\\
+\sec^2\eta\tan\eta\sin(2\psi)&\tan^2\eta\cos(2\psi)
+\end{bmatrix}.
+\]
+Its determinant is $-\sec^4\eta\tan^2\eta$, negative for $0<\eta<\pi/2$.
+For the time-negative convention in the same row order, negate the entire matrix. Both are flat on regular coordinate patches, because they are pullbacks of constant flat metrics by a locally invertible coordinate map. A length scale must be restored if $x$ and $ct$ are dimensional.
 \end{document}
+
