@@ -5,13 +5,13 @@
 \hypersetup{colorlinks=true,urlcolor=forest}
 \newcommand{\scan}[2]{\clearpage\section*{Scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1.jpeg}{\texttt{metric-tensor/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 2}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 3}
 \author{David Jaroš (original manuscript)}
 \date{20 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of thirteen of the 161 archived scans.\par
-001, 002, 004--014 in \texttt{metric-tensor}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of twenty-one of the 161 archived scans.\par
+001, 002, 004--014, 016--023 in \texttt{metric-tensor}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -29,7 +29,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&13\\\hline
+Transcribed (draft)&21\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -357,5 +357,247 @@ J^TGJ=\begin{bmatrix}
 \]
 Its determinant is $-\sec^4\eta\tan^2\eta$, negative for $0<\eta<\pi/2$.
 For the time-negative convention in the same row order, negate the entire matrix. Both are flat on regular coordinate patches, because they are pullbacks of constant flat metrics by a locally invertible coordinate map. A length scale must be restored if $x$ and $ct$ are dimensional.
+
+\scan{016}{Limits of the angular metric}
+The manuscript evaluates the preceding metric at two radial endpoints:
+\[
+\eta=0:\quad G'=\begin{bmatrix}\cos(2\psi)&0\\0&0\end{bmatrix},
+\qquad
+\eta\to\pi/2:\quad
+G'=\begin{bmatrix}\operatorname{sign}(\cos(2\psi))\infty&\infty\\
+\infty&\infty\end{bmatrix}.
+\]
+It then applies the quotient rule for limits:
+\[
+\lim_{\eta\to\pi/2}\frac{\sin(2\eta)}{\cos^2\eta}
+=\lim_{\eta\to\pi/2}\frac{2\cos(2\eta)}{-2\cos\eta\sin\eta}
+=\infty.
+\]
+At the bottom a crossed-out line element begins
+\[
+ds^2=\frac{\cos(2\psi)}{\cos^2\eta}\,d\eta^2+
+\frac{2\sin(2\eta)\sin(2\psi)}{\cos^2\eta}\,d\eta\,d\psi
++\cdots
+\]
+(the right edge is obscured). An unfinished integral for $s$ has limits $0$ and $\eta$, with $d\psi=0$ indicated.
+\ed{The one-sided limit from below is indeed positive infinity since the ratio is $2\tan\eta$. The handwritten matrix of divergent entries is not generally valid: exceptional angles can make components vanish; the previous manuscript's lower-right expression $\sin^2(2\eta)/(4\cos^2\eta)$ actually tends to $1$. With the corrected metric of scan 014 and the opposite overall sign, the endpoint $\eta=0$ is consistent with the first displayed matrix. It is the coordinate origin, not a physical degeneracy.}
+\scan{017}{Rescaling and attempted line integral}
+For $\psi\to\pi/4,\ \eta\to\pi/2$, the manuscript circles the entries
+\[
+\begin{bmatrix}
+0/\cos^2\eta&\sin(2\eta)/(2\cos^2\eta)\\
+\sin(2\eta)/(2\cos^2\eta)&\frac14\,\text{[overwritten]}
+\end{bmatrix}
+\]
+and marks the off-diagonal entries and lower-right entry as divergent.
+Next comes the rescaled matrix
+\[
+\cos^2\eta\,G'=
+\begin{bmatrix}
+\cos(2\psi)&\frac12\sin(2\eta)\sin(2\psi)\\
+\frac12\sin(2\eta)\sin(2\psi)&\frac14\sin^2(2\eta)
+\end{bmatrix}.
+\]
+The three examples below it are transcribed as written:
+\[
+\begin{array}{c|c|c}
+\psi=0&\psi=\pi/4&\psi=\pi/2\\[2pt]
+\begin{bmatrix}1&0\\0&\tfrac14\sin^2(2\eta)\end{bmatrix}&
+\begin{bmatrix}0&\tfrac12\sin(2\eta)\\
+\tfrac12\sin(2\eta)&\tfrac14\sin^2(2\eta)\end{bmatrix}&
+\begin{bmatrix}1&0\\0&0\end{bmatrix}
+\end{array}
+\]
+More examples with $\eta=0,\pi/2$ and overwritten labels follow:
+\[
+\begin{bmatrix}1&0\\0&0\end{bmatrix},\quad
+\begin{bmatrix}0&1/2\\1/2&1/4\end{bmatrix},\quad
+\begin{bmatrix}1&0\\0&1/4\end{bmatrix},\quad
+\begin{bmatrix}1&0\\0&0\end{bmatrix}.
+\]
+Small geometrical doodles appear above the last calculation:
+\[
+ds^2=\frac{\cos^2\psi}{\cos^2\eta}\,d\eta^2+
+\frac{\sin(2\eta)\sin(2\psi)}{\cos^2\eta}\,d\eta\,d\psi+
+\frac14\tan^2\eta\,d\psi^2,\quad
+s=\int_a^b\frac{\cos^2\psi}{\cos^2\eta}\ \cdots
+\]
+Czech note (normalized): one can integrate only along a curve specified parametrically.
+\ed{Several special-angle substitutions and the last line element are inconsistent with the manuscript's own matrix. The true two-variable limit requires a specified path; setting $\psi=\pi/4$ first is not equivalent to a general joint limit. For a curve $q(\lambda)$ the invariant length/proper-time integral uses $\sqrt{|g_{ij}\dot q^i\dot q^j|}$ on a non-null segment, not a single metric component.}
+\scan{018}{Lorentz transformation and inverse}
+\[
+\beta=v/c,\qquad \gamma=\frac{1}{\sqrt{1-\beta^2}},
+\qquad
+\begin{bmatrix}ct'\\x'\end{bmatrix}
+=\begin{bmatrix}\gamma&-\beta\gamma\\-\beta\gamma&\gamma\end{bmatrix}
+\begin{bmatrix}ct\\x\end{bmatrix}.
+\]
+The matrix is also expanded in $v,c$ (right edge cut off), then factored as
+$\gamma\bigl[\begin{smallmatrix}1&-\beta\\-\beta&1\end{smallmatrix}\bigr]$.
+\[
+t'=\gamma(t-vx/c^2),\quad ct'=\gamma ct-\gamma vx/c,
+\quad v/c=\beta.
+\]
+\[
+\lim_{v\to\pm c}\beta=\pm1,\qquad
+\lim_{\beta\to\pm1}\frac{1}{\sqrt{1-\beta^2}}=\infty .
+\]
+Under the note \textit{obr\'acen\v{e} (asi)} (inverse, probably):
+\[
+\begin{bmatrix}ct\\x\end{bmatrix}
+=\begin{bmatrix}\gamma&\beta\gamma\\\beta\gamma&\gamma\end{bmatrix}
+\begin{bmatrix}ct'\\x'\end{bmatrix},\qquad
+\gamma^2(1-\beta^2)=1,
+\]
+\[
+\Gamma^{-1}\Gamma=
+\begin{bmatrix}\gamma^2-\beta^2\gamma^2&0\\
+0&\gamma^2-\beta^2\gamma^2\end{bmatrix}=I_2 .
+\]
+\ed{The limit notation is overwritten and has been normalized to the dimensionless $\beta\to\pm1$ approached from inside $(-1,1)$. The inverse is correct on this domain.}
+\scan{019}{Lorentz invariance and mixed fifth-coordinate terms}
+\[
+J=\begin{bmatrix}
+\partial x/\partial x'&\partial x/\partial(ct)'\\
+\partial(ct)/\partial x'&\partial(ct)/\partial(ct)'
+\end{bmatrix}
+=\begin{bmatrix}\gamma&\beta\gamma\\\beta\gamma&\gamma\end{bmatrix}=J^T,
+\qquad G=\begin{bmatrix}1&0\\0&-1\end{bmatrix}.
+\]
+\[
+GJ=\begin{bmatrix}\gamma&\beta\gamma\\-\beta\gamma&-\gamma\end{bmatrix},
+\qquad G'=J^TGJ=
+\begin{bmatrix}\gamma^2-\beta^2\gamma^2&0\\
+0&\beta^2\gamma^2-\gamma^2\end{bmatrix}=G .
+\]
+\textit{Manuscript:} LORENTZOVA TRANSFORMACE ZACHOV\'AV\'A METRIKU.
+\[
+ds^2=\begin{bmatrix}dx&d(ct)&dw\end{bmatrix}
+\begin{bmatrix}1&0&A_x\\0&-1&A_{ct}\\A_x&A_{ct}&G_{55}\end{bmatrix}
+\begin{bmatrix}dx\\d(ct)\\dw\end{bmatrix}
+\]
+\[
+=dx^2-d(ct)^2+2A_x\,dx\,dw+2A_{ct}\,d(ct)\,dw+G_{55}dw^2.
+\]
+\ed{The handwritten expansion has overwritten terms; the expression above retains the surviving terms with the cross-term coefficients implied by the displayed symmetric matrix. The $2\times2$ Lorentz sector is invariant, while the mixed components generally transform.}
+\scan{020}{Five-dimensional rotating spherical coordinates}
+\textit{Manuscript heading (normalized):} 5 rozm\v{e}rn\'e sou\v{r}adnice sf\'erick\'e $\to$ rota\v{c}n\'i sf\'erick\'e.
+\[
+\begin{array}{c|c}
+f&f'\\\hline
+x_0=ct&x_0'=ct'=ct\\
+x_1=r&x_1'=r'=r\\
+x_2=\theta=\theta'+\Omega t'&x_2'=\theta'=\theta-\Omega t\\
+x_3=\psi&x_3'=\psi'=\psi\\
+x_4=w&x_4'=w
+\end{array}
+\]
+An unfinished derivative matrix $J_{ij}=\partial x_i/\partial x_j'$ and reciprocal partial-derivative arguments follow. The handwritten attempt is
+\[
+J=\begin{bmatrix}
+1&0&-c/\Omega&0&0\\
+0&1&0&0&0\\
+\Omega/c&0&1&0&0\\
+0&0&0&1&0\\
+0&0&0&0&1
+\end{bmatrix}.
+\]
+The entry $-c/\Omega$ is overwritten and annotated as divergent (the limit label is unclear). At the bottom:
+\[
+\frac{\partial x_2}{\partial x'_0}=
+\frac{\partial\theta}{\partial(ct')}=
+\frac{\partial(\theta'+\Omega t')}{\partial(ct')}
+=\underbrace{\frac1c\frac{\partial\theta'}{\partial t'}}_{0}
++\frac{\Omega}{c}.
+\]
+\ed{The reciprocal-partial-derivative step does not apply to a multivariable inverse Jacobian. Because $ct=ct'$ independently of $\theta'$, the entry $J_{02}$ is zero, not $-c/\Omega$. The handwritten $\Omega/c$ entry is correct. The notebook itself later removes the erroneous reciprocal entry (scan 023).}
+\scan{021}{First attempt at the rotating metric}
+Abbreviate the spherical metric repeated in the manuscript by
+\[
+G=\begin{bmatrix}
+-1&0&0&0&A_0\\
+0&1&0&0&A_R\\
+0&0&R^2&0&A_\theta\\
+0&0&0&R^2\sin^2\theta&A_\psi\\
+A_0&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix},\quad k=\Omega/c .
+\]
+The symbols $G$ and $k$ here are used to compress the repeated products.
+The notebook starts $G'=J^TGJ$, with the transpose of the attempted
+$J$ from scan 020 (one entry is overwritten). A crossed-out intermediate product before multiplication by $J$ appears as
+\[
+\begin{bmatrix}
+-1&0&kR^2&0&A_0\\
+0&1&0&0&A_R\\
+1/k&0&R^2&0&A_\theta\\
+0&0&0&R^2\sin^2\theta&A_\psi\\
+A_0&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix}.
+\]
+A final matrix is begun with first row $(-1,0,+c/\Omega,\ldots)$ and left incomplete.
+The circled side calculation reads
+\[
+R^2\sin^2\theta=R^2\sin^2(\theta'+\Omega t').
+\]
+\ed{The crossed-out product omits mixed terms and uses the erroneous reciprocal entry discussed above. The angular substitution on the side is correct for the stated coordinate transformation; it is not a new field equation.}
+\scan{022}{Completed product of the first attempt}
+With $k=\Omega/c$ (editorial abbreviation), the first product on the page is
+\[
+\begin{bmatrix}
+-1&0&kR^2&0&A_0+kA_\theta\\
+0&1&0&0&A_R\\
+1/k&0&R^2&0&A_\theta-A_0/k\\
+0&0&0&R^2\sin^2\theta&A_\psi\\
+A_0&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix}J ,
+\]
+where $J$ is the attempted matrix of scan 020. The handwritten result is
+\[
+G'=\begin{bmatrix}
+-1+k^2R^2&0&1/k+kR^2&0&A_0+kA_\theta\\
+0&1&0&0&A_R\\
+1/k+kR^2&0&1/k^2+R^2&0&A_\theta-A_0/k\\
+0&0&0&R^2\sin^2\theta&A_\psi\\
+A_0+kA_\theta&A_R&A_\theta-A_0/k&A_\psi&G_{55}
+\end{bmatrix}.
+\]
+The last angular diagonal component is annotated with
+$R^2\sin^2(\theta'+\Omega t')$.
+\ed{All $1/k$ terms arise from the incorrect Jacobian entry, and even for that attempted matrix the $(2,2)$ entry (zero-based indexing) should be $R^2-1/k^2$, not $R^2+1/k^2$. The next scan resolves the Jacobian error.}
+\scan{023}{Revised rotating metric and Kaluza--Klein notation}
+The manuscript recomputes $G'=J^TGJ$ with the revised matrix
+\[
+J=\begin{bmatrix}
+1&0&0&0&0\\0&1&0&0&0\\
+k&0&1&0&0\\0&0&0&1&0\\0&0&0&0&1
+\end{bmatrix},\quad k=\Omega/c .
+\]
+The spherical metric of scan 021 and the intermediate $J^TG$ product are repeated. The final handwritten matrix reads approximately
+\[
+\begin{bmatrix}
+-1+k^2R^2&0&kR^2&0&A_0+kA_R\\
+0&1&0&0&RA_R\\
+kR^2&0&R^2&0&RA_\theta\\
+0&0&0&R^2\sin^2\theta&RA_\psi\\
+A_0+kA_R&A_R&RA_\theta&RA_\psi&G_{55}
+\end{bmatrix}.
+\]
+The right-side annotation appears to say metric of a rotating sphere in
+Kaluza--Klein; abbreviation MRS. Some $R$ factors and the subscript of the top-right term are uncertain.
+\ed{The revised Jacobian is correct. The apparent extra $R$ factors and the $A_R$ in the temporal mixed term do not follow from the displayed input, unless separately redefining the components. The asymmetric radial entry is transcribed as read, not repaired in place.}
+\smallskip
+\noindent\textbf{Editorial calculation (2026): corrected rotating metric.}
+For the stated map and unchanged component definitions, direct multiplication gives
+\[
+\boxed{G'=\begin{bmatrix}
+-1+k^2R^2&0&kR^2&0&A_0+kA_\theta\\
+0&1&0&0&A_R\\
+kR^2&0&R^2&0&A_\theta\\
+0&0&0&R^2\sin^2(\theta'+\Omega t')&A_\psi\\
+A_0+kA_\theta&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix}.}
+\]
+All fields are evaluated at the inverse coordinate map. Since $\det J=1$, the determinant of the metric is preserved at corresponding points; the four-dimensional block remains locally flat. The angular shift in $\theta$ is a local coordinate change, not the usual rigid azimuthal rotation about an axis. The mixed fifth-coordinate terms alone do not supply dynamics or demonstrate unification.
 \end{document}
+
 

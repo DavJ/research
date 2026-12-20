@@ -29,3 +29,23 @@ assert (g-correct).applyfunc(s.trigsimp)==s.zeros(2)
 assert s.trigsimp(correct.det()+q*q*r*r)==0
 print('PASS: radial identity; Jacobian determinant; angular metric pullback; metric determinant')
 
+
+# Installment 3: boost and corrected inverse coordinate Jacobian.
+beta,k,cp,Rp,thp,psip,wp=s.symbols('beta k cp Rp thp psip wp',real=True)
+gamma=1/s.sqrt(1-beta**2)
+boost=gamma*s.Matrix([[1,-beta],[-beta,1]])
+invboost=gamma*s.Matrix([[1,beta],[beta,1]])
+assert (boost*invboost).applyfunc(s.simplify)==s.eye(2)
+assert (invboost.T*s.diag(1,-1)*invboost).applyfunc(s.simplify)==s.diag(1,-1)
+T=s.Matrix([cp,Rp,thp+k*cp,psip,wp])
+D=T.jacobian([cp,Rp,thp,psip,wp])
+assert D==s.eye(5)+s.Matrix(5,5,lambda i,j:k if (i,j)==(2,0) else 0)
+assert D.det()==1
+AR,Ath,Aps=s.symbols('AR Ath Aps',real=True)
+S=Rp**2*s.sin(thp+k*cp)**2
+M=s.Matrix([[-1,0,0,0,A0],[0,1,0,0,AR],[0,0,Rp**2,0,Ath],[0,0,0,S,Aps],[A0,AR,Ath,Aps,G55]])
+Y=s.Matrix([[-1+k*k*Rp**2,0,k*Rp**2,0,A0+k*Ath],[0,1,0,0,AR],[k*Rp**2,0,Rp**2,0,Ath],[0,0,0,S,Aps],[A0+k*Ath,AR,Ath,Aps,G55]])
+assert (D.T*M*D-Y).applyfunc(s.expand)==s.zeros(5)
+assert s.expand(Y.det(method='berkowitz')-M.det(method='berkowitz'))==0
+print('PASS: boost inverse; boost metric invariance; rotating Jacobian; Jacobian determinant; rotating metric pullback; metric determinant')
+
