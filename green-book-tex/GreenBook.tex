@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{forest}{RGB}{27,83,60}
+\hypersetup{colorlinks=true,urlcolor=forest}
+\newcommand{\scan}[2]{\clearpage\section*{Scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1.jpeg}{\texttt{metric-tensor/#1.jpeg}}\par\medskip\normalsize}
+\newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 1}
+\author{David Jaroš (original manuscript)}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} Working edition of seven of the 161 archived scans:
+001, 002, 004--008 in \texttt{metric-tensor}. This is not a complete transcription.
+Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
+Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
+
+\bigskip
+\begin{center}
+\begin{tabular}{lr}
+\hline Folder & Files\\\hline
+metric-tensor (top-level)&28\\
+metric-tensor/buhvico&5\\
+metric-tensor/metricky\_tensor\_rozpinajici\_se\_vesmir&13\\
+hyperspace-waves-packets&4\\
+non-local-transformer&10\\
+philadelphia&58\\
+scanned-calculations&8\\
+something-insane&31\\
+something&4\\\hline
+Total&161\\
+Transcribed (draft)&7\\\hline
+\end{tabular}
+\end{center}
+The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
+\scan{001}{Jacobian and five-dimensional metric}
+\[
+J=\begin{bmatrix}
+\frac{\partial x_0}{\partial x'_0}&\frac{\partial x_0}{\partial r}&\cdots\\
+\vdots&&\\
+\frac{\partial x_4}{\partial x'_0}&\cdots&
+\end{bmatrix}
+\]
+\[
+J=\begin{bmatrix}
+1&0&0&0&0\\
+0&\sin\theta\cos\psi&R\cos\theta\cos\psi&-R\sin\theta\sin\psi&0\\
+0&\sin\theta\sin\psi&R\cos\theta\sin\psi&R\sin\theta\cos\psi&0\\
+0&\cos\theta&-R\sin\theta&0&0\\
+0&0&0&0&1
+\end{bmatrix}.
+\]
+\[
+G=\begin{bmatrix}
+-1&0&0&0&A_0\\
+0&1&0&0&A_1\\
+0&0&1&0&A_2\\
+0&0&0&1&A_3\\
+A_0&A_1&A_2&A_3&G_{55}
+\end{bmatrix}.
+\]
+\ed{The initial derivative sketch is incomplete. The explicit matrix is a spherical spatial Jacobian with time and the fifth coordinate unchanged. The label $G_{55}$ is retained as written.}
+\scan{002}{Transformation of the metric}
+\[
+G'=J^TGJ,\quad
+J^T=\begin{bmatrix}
+1&0&0&0&0\\
+0&\sin\theta\cos\psi&\sin\theta\sin\psi&\cos\theta&0\\
+0&R\cos\theta\cos\psi&R\cos\theta\sin\psi&-R\sin\theta&0\\
+0&-R\sin\theta\sin\psi&R\sin\theta\cos\psi&0&0\\
+0&0&0&0&1
+\end{bmatrix}.
+\]
+Abbreviations for the manuscript's expanded last row:
+\begin{align*}
+A_R&=A_1\sin\theta\cos\psi+A_2\sin\theta\sin\psi+A_3\cos\theta,\\
+A_\theta&=R(A_1\cos\theta\cos\psi+A_2\cos\theta\sin\psi-A_3\sin\theta),\\
+A_\psi&=R(-A_1\sin\theta\sin\psi+A_2\sin\theta\cos\psi).
+\end{align*}
+\[
+GJ=\begin{bmatrix}
+-1&0&0&0&A_0\\
+0&\sin\theta\cos\psi&R\cos\theta\cos\psi&-R\sin\theta\sin\psi&A_1\\
+0&\sin\theta\sin\psi&R\cos\theta\sin\psi&R\sin\theta\cos\psi&A_2\\
+0&\cos\theta&-R\sin\theta&0&A_3\\
+A_0&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix}.
+\]
+Expanded spatial entries of $J^T(GJ)$ (repeated entries condensed):
+\begin{align*}
+g'_{RR}&=\sin^2\theta(\cos^2\psi+\sin^2\psi)+\cos^2\theta=1,\\
+g'_{R\theta}&=R\cos\theta\sin\theta(\cos^2\psi+\sin^2\psi-1)=0,\\
+g'_{R\psi}&=-R\sin^2\theta\sin\psi\cos\psi+R\sin^2\theta\sin\psi\cos\psi=0,\\
+g'_{\theta\theta}&=R^2[\cos^2\theta(\cos^2\psi+\sin^2\psi)+\sin^2\theta]=R^2,\\
+g'_{\theta\psi}&=-R^2\cos\theta\sin\theta\cos\psi\sin\psi\\
+&\quad+R^2\cos\theta\sin\theta\sin\psi\cos\psi=0,\\
+g'_{\psi\psi}&=R^2\sin^2\theta.
+\end{align*}
+The sketch shows axes $A_1,A_2,A_3$; annotations identify spherical projections.
+\ed{Angular components are coordinate covector components; the factors $R$ and $R\sin\theta$ distinguish them from unit-vector projections.}
+\scan{004}{Resulting metric}
+\[
+G'=\begin{bmatrix}
+-1&0&0&0&A_0\\
+0&1&0&0&A_R\\
+0&0&R^2&0&A_\theta\\
+0&0&0&R^2\sin^2\theta&A_\psi\\
+A_0&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix}.
+\]
+\textit{Manuscript (Czech, normalized):} metrika plochého prostoru ve sférickém vyjádření (metrický tensor).
+
+\medskip
+The note appears to say that if $(A_1,A_2,A_3)$ is nonzero, at least one of $(A_R,A_\theta,A_\psi)$ must be nonzero, e.g.\ $A_R$. The line ending is obscured.
+\ed{The observation holds away from spherical coordinate singularities. The upper-left block is the flat Minkowski metric in spherical coordinates; mixed components may give a curved five-dimensional metric. No field equations follow just from this identity.}
+\scan{005}{Coordinate sketch}
+\[
+\frac{v}{\sqrt{1-v^2/c^2}}
+\qquad
+\begin{array}{c|l}
+f&f'\\\hline
+ct&ct\\
+x&x=R\sin\theta\cos\psi\\
+y&y=R\sin\theta\sin\psi\\
+z&z=R\cos\theta\\
+m&\text{[blank]}
+\end{array}
+\]
+The page shows a three-axis diagram with an angle in the $x,y$ plane and a second drawing of two approximately concentric curves with a vertical line and arrow.
+\ed{The label of the final row appears to be $m$; the right entry is blank. The second sketch is not interpreted.}
+\scan{006}{Polar half-angle and radial compactification}
+Circle diagram in the $(x,y)$ plane with angles $\alpha$ and $\psi$;
+$y/x=\tan\psi$.
+\[
+\alpha=\frac{\psi}{2},\qquad
+\alpha=\arctan\frac{y}{x+|R|},\qquad
+\boxed{\psi=2\arctan\frac{y}{x+|R|}}.
+\]
+\[
+\boxed{\eta=\arctan|R|}=\arctan\sqrt{x^2+(ct)^2},
+\qquad \boxed{\psi=2\arctan\frac{ct}{x+|R|}}.
+\]
+\begin{align*}
+R&=\tan\eta,\\
+(x+\tan\eta)\tan(\psi/2)&=ct,\\
+x\tan(\psi/2)+\tan\eta\tan(\psi/2)&=ct,\\
+x\frac{\sin(\psi/2)}{\cos(\psi/2)}+\tan\eta\tan(\psi/2)&=ct.
+\end{align*}
+Final line (uncertain reading, apparently inconsistent):
+\[
+x^2\frac{\sin^2(\psi/2)}{\cos^2(\psi/2)}
+-2ct\frac{\sin(\psi/2)}{\cos(\psi/2)}
++c^2t^2=-\tan\eta\tan(\psi/2).
+\]
+\ed{The last line as read lacks a factor $x$ in its cross term and does not square the right-hand side. It is not validated. A length scale is required if dimensional coordinates appear inside an arctangent.}
+\scan{007}{Solving the inverse transformation}
+The top fragment continues scan 006 with an incomplete right-hand side; it is not used as a premise.
+\begin{align*}
+\eta&=\arctan\sqrt{x^2+(ct)^2},\quad \tan\eta=\sqrt{x^2+(ct)^2}=|R|,\\
+\tan(\psi/2)&=\frac{ct}{x+\tan\eta},\qquad (ct)^2=\tan^2\eta-x^2,\\
+(x+\tan\eta)\tan(\psi/2)&=ct,\\
+(ct)^2&=(x^2+2x\tan\eta+\tan^2\eta)\tan^2(\psi/2).
+\end{align*}
+\begin{align*}
+&x^2(1+\tan^2(\psi/2))+2x\tan\eta\tan^2(\psi/2)\\
+&\qquad+\tan^2\eta(\tan^2(\psi/2)-1)=0.
+\end{align*}
+The coefficients are labelled $a,b,c$:
+\[
+x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a},
+\qquad 4ac=4\tan^2\eta(\tan^4(\psi/2)-1).
+\]
+Adjacent calculation (apparent plus sign):
+\[
+x=\pm\sqrt{\tan^2\eta+(ct)^2}.
+\]
+A trigonometric expression at the bottom is crossed out, followed by unfinished $b^2=4\tan\ldots$.
+\ed{The adjacent square root should have a minus sign. The discriminant of the displayed quadratic is $4\tan^2\eta$. The root $x=-\tan\eta$ is excluded by the denominator in the original half-angle relation.}
+\scan{008}{Alternative inverse transformation}
+\[
+\eta\in[0,\pi/2),\quad
+\eta=\arctan\sqrt{x^2+(ct)^2},\qquad
+\tan\psi=\frac{ct}{x}.
+\]
+\begin{align*}
+\tan\eta&=\sqrt{x^2+(ct)^2}\geq0,\\
+\tan^2\eta&=x^2+(ct)^2,\quad x^2\tan^2\psi=(ct)^2,\\
+\tan^2\eta-x^2&=x^2\tan^2\psi,\\
+\tan^2\eta&=x^2(\tan^2\psi+1),\\
+x^2&=\frac{\tan^2\eta}{\tan^2\psi+1}\geq0,\\
+x&=\pm\frac{\tan\eta}{\sqrt{\tan^2\psi+1}},\\
+ct&=x\tan\psi.
+\end{align*}
+\ed{The sign depends on the quadrant. With a full polar angle, the equivalent inverse is $x=\tan\eta\cos\psi$, $ct=\tan\eta\sin\psi$. This remains valid at $x=0$ (except angle ambiguity at the origin). These equations parameterize a coordinate plane, not a Lorentzian compactification by themselves.}
+\end{document}
