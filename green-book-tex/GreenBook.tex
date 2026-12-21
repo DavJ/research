@@ -7,14 +7,15 @@
 \newcommand{\subscan}[3]{\clearpage\section*{Scan #1/#2: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1/#2.jpeg}{\texttt{metric-tensor/#1/#2.jpeg}}\par\medskip\normalsize}
 \newcommand{\coscan}[3]{\clearpage\section*{Cosmology scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/metricky_tensor_rozpinajici_se_vesmir/#2.jpeg}{\texttt{expanding-universe/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\wavescan}[2]{\clearpage\section*{Wave packet scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/hyperspace-waves-packets/#1.jpeg}{\texttt{hyperspace-waves-packets/#1.jpeg}}\par\medskip\normalsize}
+\newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 8}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 9}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of fifty of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of sixty of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -32,7 +33,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&50\\\hline
+Transcribed (draft)&60\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -1413,4 +1414,288 @@ not on the whole real line. It solves the ordinary wave equation
 as a smooth function of $x-ct$. This is new editorial mathematics,
 not present in the four scans and not proof of a hyperspace
 communication mechanism or of the UBT theta transform.
+
+\nlscan{001}{Mutual induction with delayed coupling}
+The first sheet proposes the time-domain relations
+\begin{align*}
+ u_1(t)&=L_1\dot i_1(t)+M\frac{di_2(t-\tau)}{dt},\\
+ u_2(t)&=L_2\dot i_2(t)+M\frac{di_1(t-\tau)}{dt}.
+\end{align*}
+Here a dot denotes differentiation with respect to the argument.
+Rearranging (assuming $M\ne0$) gives
+\[
+ \dot i_1(t-\tau)=\frac{u_2(t)-L_2\dot i_2(t)}M,
+ \quad
+ \dot i_2(t-\tau)=\frac{u_1(t)-L_1\dot i_1(t)}M .
+\]
+The right-hand side of the sheet sets
+$t'=t-\tau$, $t=t'+\tau$, $dt'=dt$, and the lower lines become
+\begin{align*}
+ \dot i_1(t')&=\frac{u_2(t'+\tau)-L_2\dot i_2(t'+\tau)}M,\\
+ \dot i_2(t')&=\frac{u_1(t'+\tau)-L_1\dot i_1(t'+\tau)}M .
+\end{align*}
+A final crossed or incomplete line starts with $\dot i_1(t')$.
+\ed{For a constant delay $\tau\ge0$, the initial equations have only
+present and past arguments. The advanced-looking expressions are
+algebraic rearrangements for past quantities from later data, not a
+derivation of physical backward-in-time influence. A forward solution
+requires initial histories and well-posed boundary conditions.}
+\nlscan{002}{Shared load condition}
+A hand-drawn circuit shows two coils connected to common nodes,
+with a load labelled $Z=R+jX$ and a note resembling impedance.
+The top equation initially uses a difference of voltages:
+\[
+ u_2(t)-u_1(t)=(-i_2(t)-i_1(t))R+
+ X\dot i_2(t)-X\dot i_1(t).
+\]
+The signs of the derivative terms are partly overwritten.
+The line below instead reads
+\begin{align*}
+ u_1(t'+\tau)=u_2(t'+\tau)
+ &=-R[i_1(t'+\tau)+i_2(t'+\tau)]\\
+ &\quad-X[\dot i_1(t'+\tau)+\dot i_2(t'+\tau)]\\
+ &=-R i_\Sigma(t'+\tau)-X\dot i_\Sigma(t'+\tau).
+\end{align*}
+The last current subscript resembles $z$ or $\Sigma$; the sum
+notation is editorial.
+\ed{The top difference and lower equality do not follow from one
+another without further assumptions. We use the lower shared-voltage
+condition as the model for subsequent sheets. The coefficient of a
+current derivative must have inductance units (henries); the symbol
+$X$ ordinarily denotes a reactance in ohms. Below use $L$ for the
+coefficient, as in scan 005.}
+\nlscan{003}{Sum-current reduction}
+The sheet adds the two advanced-looking equations. Write
+$i_\Sigma=i_1+i_2$ for its sum-current symbol.
+\[
+ \dot i_\Sigma(t')=
+ \frac{u_1(t'+\tau)+u_2(t'+\tau)}M
+ -\frac{L_1+L_2}M\dot i_\Sigma(t'+\tau).
+\]
+Substituting the shared load, the last two lines give
+\[
+ \dot i_\Sigma(t')=-\frac{2R}{M}i_\Sigma(t'+\tau)
+ -\frac{L_1+L_2+2X}{M}\dot i_\Sigma(t'+\tau),
+\]
+where the factor of two before $X$ is overwritten.
+\ed{The first sum does not distribute as written:
+the actual derivative term is
+$(L_1\dot i_1+L_2\dot i_2)/M$ at $t'+\tau$.
+For identical coils $L_1=L_2=L_0$, the coefficient of
+$\dot i_\Sigma$ is $L_0$, not $2L_0$.
+With load coefficient $L$, the causal sum-mode equation is
+\[
+ (L_0+2L)\dot i_\Sigma(t)+2R i_\Sigma(t)
+ +M\dot i_\Sigma(t-\tau)=0 .
+\]
+Subtracting the original two shared-voltage equations gives the
+difference mode
+$L_0\dot i_\Delta(t)-M\dot i_\Delta(t-\tau)=0$,
+where $i_\Delta=i_1-i_2$. Unequal coils generally couple the modes.}
+\nlscan{004}{Exponential ansatz and resonance attempt}
+The ansatz is $i_\Sigma(t')=A e^{(\alpha+j\beta)t'}$.
+The coefficient at the upper right is written
+$b=(L_1+L_2-2L)/M$, with a minus in contrast to scan 003.
+Writing $\lambda=\alpha+j\beta$,
+the middle relation (with an apparently omitted factor $A$)
+is reconstructed from the substitution as
+\[
+ \lambda=-\frac{2R}{M}e^{\lambda\tau}
+          -b\lambda e^{\lambda\tau}.
+\]
+The notes identify $\tau$ and $b$ as known and $\alpha+j\beta$
+as sought. For $b=0$ (resonance) the sheet gives
+\[
+ \alpha+j\beta=-\frac{2R}{M}e^{\alpha\tau}
+ (\cos\beta\tau+j\sin\beta\tau).
+\]
+For a sinusoid it sets $\alpha=0$, with boxed
+$\beta=-(2R/M)\sin(\beta\tau)$.
+A note appears to reject $\tau=0$ because $\beta=0$.
+\ed{A pure imaginary root in the $b=0$ case also requires
+$\cos(\beta\tau)=0$ for $R/M\ne0$. Setting only the imaginary
+part to zero does not establish a resonance. The correct
+identical-coil sum characteristic equation from scan 003 is
+\[
+ (L_0+2L)\lambda+2R+M\lambda e^{-\lambda\tau}=0.
+\]
+For $R>0$, $L_0+2L>|M|$, no root satisfies
+$\operatorname{Re}\lambda\ge0$: for $\lambda\ne0$ there,
+$|(L_0+2L)\lambda+2R|\ge(L_0+2L)|\lambda|
+>|M\lambda e^{-\lambda\tau}|$. Also $\lambda=0$ is not a root.
+This is a root exclusion, not a general stability proof for
+every possible delayed circuit.}
+\nlscan{005}{Laplace-domain coupled equations}
+With $I_k(s)$ the unilateral Laplace transform and $i_{k0}=i_k(0)$,
+the first two equations are
+\begin{align*}
+ M(sI_2-i_{20})e^{-\tau s}
+ &=-(I_1+I_2)(R+Ls)-L_1(sI_1-i_{10}),\\
+ M(sI_1-i_{10})e^{-\tau s}
+ &=-(I_1+I_2)(R+Ls)-L_2(sI_2-i_{20}).
+\end{align*}
+The manuscript isolates $I_2$ from the second equation with
+denominator $-(R+sL+sL_2)$, numerator
+$M(sI_1-i_{10})e^{-s\tau}+I_1R+sLI_1-L_2i_{20}$,
+and then rearranges the first equation:
+\[
+ I_2(sMe^{-s\tau}+sL+R)-Mi_{20}e^{-s\tau}
+ =-I_1[R+s(L+L_1)]+L_1i_{10}.
+\]
+\ed{The displayed transforms of delayed derivatives assume zero
+prehistory contribution (e.g. zero history with compatible
+initial values). For general differentiable history $h_k$ on
+$[-\tau,0]$, add
+\[
+ M e^{-s\tau}\int_{-\tau}^{0} e^{-su}h_k'(u)\,du
+\]
+to the corresponding delayed derivative term. Define
+$A_k=R+s(L+L_k)$ and $B=R+sL+sMe^{-s\tau}$.
+The homogeneous characteristic determinant is
+$A_1A_2-B^2$. For identical coils it factors into the sum
+and difference characteristic functions of scan 003.}
+\nlscan{006}{Series and parallel LC resonance}
+The sketch shows a driven series LC branch and shunt LC
+elements. The redrawn impedance has a series LC branch
+in parallel with an inductor and capacitor:
+\[
+ Z=\frac{1}{1/(j\omega L+1/(j\omega C))
+                  +1/(j\omega L)+j\omega C}.
+\]
+The upper-right sketch includes a continued-fraction-like
+expression and a three-element network.
+The main calculation gives
+\[
+ Z=\frac{j\omega L+1/(j\omega C)}
+ {1+(j\omega L+1/(j\omega C))(1/(j\omega L)+j\omega C)}
+ =\frac{1-\omega^2LC}{j\omega C(3-\omega^2LC-1/(\omega^2LC))}.
+\]
+At the bottom a response sketch shows two peaks and a central
+feature, with the pole condition
+$3=\omega^2LC+1/(\omega^2LC)$.
+\ed{For the stated parallel impedance, the algebra is correct.
+With $\omega_0=1/\sqrt{LC}$ and $y=\omega^2LC$, the two
+positive pole values satisfy $y^2-3y+1=0$.
+Writing $\phi=(1+\sqrt5)/2$, the frequencies are
+$\omega_-=\omega_0/\phi$ and $\omega_+=\phi\omega_0$.
+The intervening impedance zero is at $\omega_0$.
+These are ideal lossless LC network poles, not infinite physical
+responses in a lossy loaded circuit.}
+\nlscan{007}{Polynomial synthesis with prescribed roots}
+The upper lines expand a real-frequency polynomial:
+\[
+ f_c=(1-\omega^2/\omega_0^2)(1-\omega^2/(2\omega_0^2))
+     =1-\frac{3\omega^2}{2\omega_0^2}
+       +\frac{\omega^4}{2\omega_0^4}.
+\]
+The lower variant uses
+\[
+ f_{c2}=(1-\omega^2/\omega_0^2)(1+j\omega/\omega_1)
+ =1-\frac{j\omega^3}{\omega_0^2\omega_1}
+   -\frac{\omega^2}{\omega_0^2}+\frac{j\omega}{\omega_1}.
+\]
+Arrows label the first factor \emph{realny pol} and the second
+\emph{komplexni pol} (real and complex pole). The last line
+specializes to $\omega_1=\omega_0$.
+\ed{Both displayed polynomial expansions are correct.
+A polynomial zero is a system pole only when used in a
+denominator without cancellation. Under $s=j\omega$ the
+first factor is $1+s^2/\omega_0^2$ (a conjugate imaginary-axis
+pair), and the second is $1+s/\omega_1$ (a real negative
+Laplace root for $\omega_1>0$). Terminology depends on
+whether the frequency or Laplace plane is used.}
+\nlscan{008}{LC ladder and composite factors}
+The left sketch shows an input series $L_1,C_1$ pair, shunt
+$L_2$, then series $C_3,L_3$ terminating in a short.
+A nearby transformed sketch exchanges the ends and shows
+a source on the other side. The upper and middle lines
+attempt parallel equivalents and a continued-fraction impedance.
+One expression includes a shunt capacitive term involving $C_2$,
+with its precise connection unclear. The lower formula resembles
+\[
+ f=\frac{1}{1/(j\omega L_3+1/(j\omega C_3)+\cdots)
+            +j\omega L_2+1/(j\omega C_2)}
+   +j\omega L_1+\frac{1}{j\omega C_1}.
+\]
+Several terms are overwritten. An upper-right note takes
+$C_2\to\infty$; there are rational expansions using
+$1-\omega^2L_3C_3$ and notes about complex rather than real poles.
+The bottom proposes a product resembling
+\[
+ f_c(\omega)=(1-\omega^2L_1C_1)
+ (1-\omega^2L_2C_2/4)(1-\omega^2L_3C_3/16).
+\]
+The divisors in the last two factors appear as 4 and 16.
+\ed{For the first clearly drawn ladder, define
+$Z_k=sL_k+1/(sC_k)$ for $k=1,3$.
+Its short-terminated input impedance is
+\[
+ Z_{\rm in}=Z_1+\frac{sL_2 Z_3}{sL_2+Z_3}.
+\]
+Here the shunt admittance is $1/(sL_2)$, not $sL_2$.
+The formula for the first sketch does not assume the unclear
+$C_2$ variant. Arbitrary product factors cannot be inferred
+from network topology without deriving the full denominator.}
+\nlscan{009}{Quasipolynomial and partial fractions}
+The top rows catalogue monomials in $s$, $e^{-s\tau}$ and
+$I_1$ with labels $A_k,B_k$; some indices are ambiguous.
+A main expression is read as
+\[
+ I_1=\frac{as e^{-2s\tau}+bs e^{-s\tau}+ce^{-s\tau}+d}
+ {As^2e^{-2s\tau}+Bs^2e^{-s\tau}+Cs e^{-s\tau}
+ -De^{-s\tau}+Es^2+Fs+1}.
+\]
+The $E,F$ terms and some signs are overwritten.
+An attempted partial fraction on the right uses terms
+resembling $A/(e^{-s\tau}-a)$, $B/(se^{-s\tau}-b)$,
+$C/(s-c)$ and $D/(s-d)$. A crossed-out calculation below
+expands a product resembling
+\[
+ (e^{-s\tau}-a)(se^{-s\tau}-b)(s-c)
+ = (se^{-2s\tau}-as e^{-s\tau}-be^{-s\tau}+ab)(s-c).
+\]
+The following coefficient cancellations are unfinished.
+\ed{A delay gives an exponential polynomial in $s$, not an
+ordinary rational function. The written partial fractions
+are not generally valid without establishing factorization.
+For a single factor $e^{-s\tau}-a$ with real $a>0$, $\tau>0$,
+its zeros are $s_k=-(\ln a+2\pi i k)/\tau$ for all integers
+$k$. This illustrates a genuine infinite lattice of poles
+for the reciprocal factor. Whether these poles occur in the
+full circuit requires checking numerator cancellation and
+the actual characteristic determinant from scan 005.}
+\nlscan{010}{Circuit and antenna sketches}
+The sheet contains isolated resistor and series LC symbols,
+an earth-like symbol and two larger loop-shaped drawings.
+The upper drawing shows a loop near a central vertical element,
+a grounded capacitor-like branch, and a wire to a semiconductor-like
+symbol. A small marking beside the centre resembles an arrow
+and a circle. The lower drawing shows a loop with a small coil
+and a central vertical element, a second winding beneath it,
+and a cable-like element labelled approximately $50\,\Omega$,
+leading to another semiconductor-like symbol.
+Several connections and component identities are unclear; the
+drawings are described rather than reconstructed as schematics.
+\ed{These are conceptual circuit or antenna sketches, not an
+unambiguous wiring diagram. No component list, measured
+frequency response, geometry, delay or experimental control
+is stated. No claim of anomalous coupling can be tested from them alone.}
+\medskip
+\noindent\textbf{Editorial synthesis (2026): passivity check.}
+For the bare proposed mutual impedance
+$Z_{12}(s)=Z_{21}(s)=sMe^{-s\tau}$ and diagonal
+$Z_{kk}(s)=sL_k$, at $s=j\omega$ the Hermitian real part is
+\[
+ \frac{Z+Z^\dagger}{2}=
+ \begin{bmatrix}0&M\omega\sin(\omega\tau)\\
+ M\omega\sin(\omega\tau)&0\end{bmatrix}.
+\]
+Unless the off-diagonal entry vanishes, this matrix has one
+negative eigenvalue. Consequently the simple pure-delay
+mutual-inductance ansatz alone cannot describe a passive
+two-port at all frequencies. A physical model needs additional
+self-impedance, loss, radiation or distributed electromagnetic
+dynamics consistent with energy conservation.
+The pure-delay pole structure is mathematically useful;
+it is not evidence for nonlocal energy transfer.
 \end{document}

@@ -159,3 +159,25 @@ m=s.symbols('m',integer=True)
 coeff=s.integrate(s.exp(-Xw**2/(2*sigma**2))*s.cos(2*s.pi*m*Xw/ellw),(Xw,-s.oo,s.oo))/ellw
 assert s.simplify(coeff-s.sqrt(2*s.pi)*sigma/ellw*s.exp(-2*s.pi**2*sigma**2*m**2/ellw**2))==0
 print('PASS: two null branches; quotient equality; Gaussian wave equation, norm and variance; balanced envelope cancellation; periodic Gaussian Fourier coefficient')
+# Installment 9: delayed coupling and LC impedance.
+sl,L0,Ld,Md,Rd,tau=s.symbols('sl L0 Ld Md Rd tau',real=True)
+A=Rd+sl*(Ld+L0)
+B=Rd+sl*Ld+sl*Md*s.exp(-sl*tau)
+assert s.expand(A*A-B*B-((L0+2*Ld)*sl+2*Rd+Md*sl*s.exp(-sl*tau))*(L0*sl-Md*sl*s.exp(-sl*tau)))==0
+Llc,Clc,omega=s.symbols('Llc Clc omega',positive=True)
+zs=s.I*omega*Llc+1/(s.I*omega*Clc)
+zp=1/(1/zs+1/(s.I*omega*Llc)+s.I*omega*Clc)
+assert s.simplify(zp-(1-omega**2*Llc*Clc)/(s.I*omega*Clc*(3-omega**2*Llc*Clc-1/(omega**2*Llc*Clc))))==0
+gold=(1+s.sqrt(5))/2
+assert s.simplify(gold**4-3*gold**2+1)==0
+assert s.simplify(gold**-4-3*gold**-2+1)==0
+w0,w1=s.symbols('w0 w1',positive=True)
+assert s.expand((1-omega**2/w0**2)*(1-omega**2/(2*w0**2))-(1-3*omega**2/(2*w0**2)+omega**4/(2*w0**4)))==0
+assert s.expand((1-omega**2/w0**2)*(1+s.I*omega/w1)-(1-s.I*omega**3/(w0**2*w1)-omega**2/w0**2+s.I*omega/w1))==0
+z=s.I*omega*Md*s.exp(-s.I*omega*tau)
+assert s.simplify(s.re(z)-Md*omega*s.sin(omega*tau))==0
+a_delay,t_delay=s.symbols('a_delay t_delay',positive=True)
+idx=s.symbols('idx',integer=True)
+pole=-(s.log(a_delay)+2*s.pi*s.I*idx)/t_delay
+assert s.simplify(s.exp(-pole*t_delay)-a_delay)==0
+print('PASS: identical-coil characteristic factorization; LC impedance; two golden-ratio poles; two frequency polynomials; delayed mutual real part; exponential pole lattice')
