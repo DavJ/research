@@ -95,3 +95,26 @@ assert s.trigsimp(H.det()**2-R**6*sn**4*s.sin(theta)**2)==0
 assert s.expand(N.det()+h+A0**2-A1**2-A2**2-A3**2)==0
 assert Q.subs({A0:0,A1:0,A2:0,A3:0,h:1}).applyfunc(s.trigsimp)==s.diag(-1,1,R**2*sn**2,R**2*sn**2*s.sin(theta)**2,R**2)
 print('PASS: formal quadratic factorization; inconsistent positive branch residual; hyperspherical pullback; Jacobian determinant squared; Schur determinant; Euclidean spatial limit')
+
+# Installment 6: normalized radial map, projector and induced metric.
+xx,yy,zz,ww,tt,H0,c,a0=s.symbols('xx yy zz ww tt H0 c a0', real=True)
+v=s.Matrix([xx,yy,zz,ww])
+rho=s.sqrt(v.dot(v))
+nv=v/rho
+P=s.eye(4)-nv*nv.T
+a=a0*s.exp(H0*tt)
+F=a*nv
+assert (F.jacobian(v)-a/rho*P).applyfunc(s.simplify)==s.zeros(4)
+assert (F.diff(tt)-H0*F).applyfunc(s.simplify)==s.zeros(4,1)
+assert (P*P-P).applyfunc(s.simplify)==s.zeros(4)
+assert (P*v).applyfunc(s.simplify)==s.zeros(4,1)
+assert s.simplify(s.trace(P)-3)==0
+th,p1,p2=s.symbols('th p1 p2',real=True)
+n3=s.Matrix([s.sin(th)*s.cos(p1),s.sin(th)*s.sin(p1)*s.cos(p2),
+             s.sin(th)*s.sin(p1)*s.sin(p2),s.cos(th)])
+D=(a*n3).jacobian([tt,th,p1,p2])
+g=D.T*D-s.diag(c**2,0,0,0)
+expected=s.diag(-c**2+(H0*a)**2,a**2,a**2*s.sin(th)**2,
+                a**2*s.sin(th)**2*s.sin(p1)**2)
+assert (g-expected).applyfunc(s.trigsimp)==s.zeros(4)
+print('PASS: radial map spatial and time derivatives; projector idempotence, kernel, trace; induced closed cosmological metric')

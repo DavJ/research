@@ -5,14 +5,15 @@
 \hypersetup{colorlinks=true,urlcolor=forest}
 \newcommand{\scan}[2]{\clearpage\section*{Scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1.jpeg}{\texttt{metric-tensor/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\subscan}[3]{\clearpage\section*{Scan #1/#2: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1/#2.jpeg}{\texttt{metric-tensor/#1/#2.jpeg}}\par\medskip\normalsize}
+\newcommand{\coscan}[3]{\clearpage\section*{Cosmology scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/metricky_tensor_rozpinajici_se_vesmir/#2.jpeg}{\texttt{expanding-universe/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 5}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 6}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of thirty-three of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of forty of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; 001--006 and the separate 005 (2) in the expanding-universe subdirectory. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -30,7 +31,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&33\\\hline
+Transcribed (draft)&40\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -937,6 +938,168 @@ $\sigma<0$ gives two, and $\sigma=0$ is true metric degeneracy
 (distinct from chart degeneracy at $R=0$ or the angular poles).
 These algebraic signatures do not determine curvature or dynamics.
 
+
+
+
+
+\coscan{001}{001}{Expanding hypersphere: coordinate map}
+The upper lines give hyperspherical coordinates, with the time factor
+written alongside the first line (its final notation is unclear):
+\begin{align*}
+ W&=R\cos\theta,& X&=R\sin\theta\cos\psi_1,\\
+ Y&=R\sin\theta\sin\psi_1\cos\psi_2,&
+ Z&=R\sin\theta\sin\psi_1\sin\psi_2,\\
+ T&=t,& R&=e^{H_0t}.
+\end{align*}
+The cosine in the expression for $Y$ is overwritten. For compactness
+write $r=\sqrt{x^2+y^2+z^2}$, $q=\sqrt{y^2+z^2}$,
+$\rho=\sqrt{x^2+y^2+z^2+w^2}$ (editorial abbreviations).
+The inverse angular ratios on the sheet are
+\[
+\cos\psi_1=\frac{x}{r},\quad
+\cos\psi_2=\frac{y}{q},\quad \sin\psi_2=\frac{z}{q},\qquad
+\cos\theta=\frac{w}{\rho},\quad \sin\theta=\frac{r}{\rho}.
+\]
+In expanded form the map reads
+\begin{align*}
+ W&=e^{H_0t}\frac{w}{\rho},&
+ X&=e^{H_0t}\frac{r}{\rho}\frac{x}{r},\\
+ Y&=e^{H_0t}\frac{r}{\rho}\frac{q}{r}\frac{y}{q},&
+ Z&=e^{H_0t}\frac{r}{\rho}\frac{q}{r}\frac{z}{q},\qquad T=t.
+\end{align*}
+A bottom note appears to restrict the chart to $x,y,z,w>0$.
+\ed{With $\mathbf u=(x,y,z,w)^T$ and $a(t)=a_0e^{H_0t}$,
+the reduced map is $\mathbf Q=a\mathbf u/\rho$ on $\rho>0$.
+The manuscript implicitly takes $a_0=1$; a length scale is necessary
+if coordinates carry length units. The angular chart has restrictions,
+but the normalized vector map is defined for all nonzero inputs.}
+\coscan{002}{002}{Derivatives of the fourth coordinate}
+With $a=e^{H_0t}$ and the previous definition of $\rho$,
+the sheet differentiates $W=aw/\rho$:
+\begin{align*}
+ \partial_t W&=H_0aw/\rho=H_0w,\\
+ \partial_x W&=-awx/\rho^3=-wx/a^2,\\
+ \partial_y W&=-awy/\rho^3=-wy/a^2,\\
+ \partial_z W&=-awz/\rho^3=-wz/a^2,\\
+ \partial_w W&=a(1/\rho-w^2/\rho^3)=1-w^2/a^2.
+\end{align*}
+An extraneous overwritten factor in the final derivation is not used
+in the boxed answer.
+\ed{The rightmost equalities hold only on $\rho=a$. The preceding
+expressions are the ambient partial derivatives at independent
+$(t,x,y,z,w)$. One must not replace $W$ by $w$ before differentiating
+and then treat these five coordinates as independent.}
+\coscan{003}{003}{Radius identity and inverse time}
+The repeated map is
+\[
+ (X,Y,Z,W)=\frac{e^{H_0t}}{\rho}(x,y,z,w),\qquad T=t .
+\]
+The lower calculation gives
+\[
+ X^2+Y^2+Z^2+W^2=e^{2H_0t},\qquad
+ e^{H_0t}=\sqrt{X^2+Y^2+Z^2+W^2},
+\]
+\[
+ t=\frac{1}{H_0}\ln\sqrt{X^2+Y^2+Z^2+W^2}.
+\]
+A repeated ratio involving $w/\rho$ and $W/a$ has
+ambiguous capitalization. At $t=0$ the sheet records
+$X^2+Y^2+Z^2+W^2=1$.
+\ed{For a dimensional radius use
+$t=H_0^{-1}\ln(|\mathbf Q|/a_0)$ when $H_0\ne0$.
+The output radius is constrained, but the input radius is lost:
+all positive rescalings of the input vector give the same output.
+Thus the radius identity is not an inverse of the five-dimensional map.}
+\coscan{004}{004}{Derivatives of the first spatial coordinate}
+For $X=ax/\rho$, the handwritten simplifications are
+\begin{align*}
+ \partial_t X&=H_0ax/\rho=H_0x,\\
+ \partial_x X&=a(1/\rho-x^2/\rho^3)=1-x^2/a^2,\\
+ \partial_y X&=-xy/a^2,\qquad
+ \partial_z X=-xz/a^2,\\
+ \partial_w X&=-xw/a .
+\end{align*}
+The last denominator appears without the square.
+\ed{On $\rho=a$, the correct final derivative is $-xw/a^2$.
+Before imposing the constraint the off-diagonal derivatives are
+$-axu_j/\rho^3$. The derivatives are checked symbolically in
+\texttt{checks.py}.}
+\coscan{005}{005}{Geometric construction and planar analogy}
+The sheet contains three-axis sketches and a projected spherical arc,
+with $R=e^{H_0t}$ and a notation resembling $x\sim\theta$.
+A logarithmic factor is crossed out next to an exponential.
+The lower sketch gives the three-dimensional analogue
+\[
+ X=R\sin\theta\cos\psi_1,\quad
+ Y=R\sin\theta\sin\psi_1,\quad Z=R\cos\theta,
+\]
+\[
+ \cos\psi_1=\frac{x}{\sqrt{x^2+y^2}},\qquad
+ r\cos\psi'=y,\qquad x^2+y^2=r^2,
+\]
+and a relation resembling $r^2/R^2=\theta^2$. Some primed angles,
+sine/cosine factors and overwritten symbols are unclear.
+\ed{For the projected radius $r=R\sin\theta$ the exact identity
+is $r^2/R^2=\sin^2\theta$; the written relation is valid to
+leading order for small $\theta$. The sketches are described, not redrawn.}
+\coscan{005 (2)}{005\%20(2)}{Column sums of the Jacobian}
+The separate sheet starts with a column-sum condition
+\[
+ J_{11}+J_{21}+J_{31}+J_{41}+J_{51}=1,
+ \qquad J_{11}=1.
+\]
+The next line seems to give
+$J_{21}+J_{31}+J_{41}+J_{51}=1$.
+Other columns ($j=2,3,4,5$) are written as
+\[
+ \sum_{i=2}^{5}J_{ij}=1.
+\]
+At the bottom the first-column terms
+$J_{21},J_{31},J_{41},J_{51}$ are set to zero.
+\ed{The first two equalities imply a sum of zero, not one.
+The column-sum assumptions for the other columns are not consequences
+of the coordinate map. A Jacobian is not generally a stochastic matrix;
+the zero entries in the first column depend on the transposed convention
+used on the next sheet.}
+\coscan{006}{006}{Five-dimensional Jacobian and its rank}
+The matrix on the sheet, in compact block notation, is
+\[
+ J_{\rm ms}=\frac{1}{a^2}
+ \begin{bmatrix}
+ a^2&H_0a^2\mathbf u^T\\
+ \mathbf0&a^2 I_4-\mathbf u\mathbf u^T
+ \end{bmatrix},\qquad a=e^{H_0t}.
+\]
+Here $\mathbf u=(x,y,z,w)^T$, and the matrix is transposed
+relative to the output-by-input convention.
+\ed{For independent input coordinates, put $\mathbf n=\mathbf u/\rho$
+and $P=I_4-\mathbf n\mathbf n^T$. The general Jacobian of
+$(t,\mathbf u)\mapsto(t,a(t)\mathbf n)$ is
+\[
+ J=\begin{bmatrix}1&\mathbf0^T\\
+ \dot a\mathbf n&(a/\rho)P\end{bmatrix}.
+\]
+On $\rho=a$ this equals the transpose of the manuscript matrix.
+Since $P^2=P$, $P\mathbf n=0$ and $\operatorname{tr}P=3$,
+$J$ has rank four, not five. The radial input direction is redundant.}
+\medskip
+\noindent\textbf{Editorial synthesis (2026): induced cosmological metric.}
+Assume a flat five-dimensional ambient metric
+$-c^2dT^2+d\mathbf Q\cdot d\mathbf Q$.
+The pullback to all five input coordinates is degenerate.
+On the four-dimensional image, $\mathbf Q=a(t)\mathbf n$ and
+$\mathbf n\cdot d\mathbf n=0$ instead give
+\[
+ ds^2=-(c^2-\dot a^2)dt^2+a^2d\Omega_3^2,
+ \quad d\Omega_3^2=d\theta^2+\sin^2\theta
+ (d\psi_1^2+\sin^2\psi_1d\psi_2^2).
+\]
+For $|\dot a|<c$, proper time satisfies
+$d\tau=\sqrt{1-\dot a^2/c^2}\,dt$.
+This is a closed FLRW-type induced geometry under the stated
+assumption, not a derivation of Einstein dynamics. Exponential expansion
+was prescribed in the original coordinates and is not generally
+exponential in proper time. Degeneracy at $|\dot a|=c$ is not by itself
+a physical-singularity theorem. This kinematic construction provides
+a concrete rank-reduction benchmark for later research.
 \end{document}
-
-
