@@ -248,3 +248,28 @@ rph=s.sqrt(xp*xp+yp*yp+zp_*zp_)
 assert (grad(1/rph)+s.Matrix([xp,yp,zp_])/rph**3).applyfunc(s.simplify)==s.zeros(3,1)
 assert s.simplify(sum(s.diff(1/rph,vv_,2) for vv_ in coords))==0
 print('PASS: imaginary-time re-expression; Poynting cross terms; zero cycle mean of static-wave cross terms; bidirectional wave curl; Coulomb gradient and vacuum Laplacian')
+# Installment 13: real Poynting flux and mixed-field local energy balance.
+ampl,om,cc,muP,qP=s.symbols('ampl om cc muP qP',positive=True)
+kp=om/cc
+thetaP=om*tp-kp*xp
+Areal=s.Matrix([0,0,ampl*s.cos(thetaP)])
+Er=-Areal.diff(tp)
+Br=curl(Areal)
+Es=qP*s.Matrix([xp,yp,zp_])/rph**3
+pReal=(Es+Er).cross(Br)/muP
+expected=s.Matrix([kp*ampl*s.sin(thetaP)*(om*ampl*s.sin(thetaP)+qP*zp_/rph**3)/muP,0,-kp*ampl*s.sin(thetaP)*qP*xp/rph**3/muP])
+assert (pReal-expected).applyfunc(s.simplify)==s.zeros(3,1)
+phaseP=s.symbols('phaseP',real=True)
+pPhase=expected.subs(s.sin(thetaP),s.sin(phaseP))
+ssin=s.symbols("ssin",real=True)
+def cycle_mean(e):
+    poly=s.Poly(s.expand(e.subs(s.sin(phaseP),ssin)),ssin)
+    return sum(co*s.integrate(s.sin(phaseP)**powers[0],(phaseP,0,2*s.pi))/(2*s.pi) for powers,co in poly.terms())
+assert (pPhase.applyfunc(cycle_mean)-s.Matrix([om*kp*ampl**2/(2*muP),0,0])).applyfunc(s.simplify)==s.zeros(3,1)
+assert curl(Es).applyfunc(s.simplify)==s.zeros(3,1)
+epsP=1/(muP*cc**2)
+assert (curl(Br)-muP*epsP*Er.diff(tp)).applyfunc(s.simplify)==s.zeros(3,1)
+crossP=Es.cross(Br)/muP
+crossU=epsP*Es.dot(Er)
+assert s.simplify(crossU.diff(tp)+sum(crossP[i].diff(coords[i]) for i in range(3)))==0
+print('PASS: real flux components; full-period mean; static curl; wave Ampere relation; local cross-energy continuity')

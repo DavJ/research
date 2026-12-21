@@ -10,13 +10,13 @@
 \newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 12}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 13}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of seventy-eight of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first eighteen scans of \texttt{philadelphia}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of eighty-four of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first twenty-four scans of \texttt{philadelphia}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -34,7 +34,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&78\\\hline
+Transcribed (draft)&84\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -2313,4 +2313,213 @@ This editorial calculation is a useful null test against a
 purported static-field beam-deflection mechanism within linear
 vacuum electrodynamics. It does not cover material response,
 moving charges, gravitational fields or nonlinear constitutive laws.}
+
+\phscan{019}{019.jpeg}{Coulomb gradient and restricted polarization}
+The sheet begins by expanding the gradient
+$\nabla\varphi=\varphi_x\mathbf e_x+\varphi_y\mathbf e_y+
+\varphi_z\mathbf e_z$. For the point-charge potential it writes
+\[
+ \varphi_x=-\frac{Q}{4\pi\varepsilon_0}
+ \frac{x}{\sqrt{(x^2+y^2+z^2)^3}} .
+\]
+The following vector expression appears to lose the cube:
+\[
+ -\nabla\varphi=
+ \frac{Q}{4\pi\varepsilon_0\sqrt{x^2+y^2+z^2}}
+ (x\mathbf e_x+y\mathbf e_y+z\mathbf e_z).
+\]
+The incomplete Poynting calculation combines a bidirectional
+wave term $-j\omega(\mathbf A^+e^{-j\alpha x}
++\mathbf A^-e^{j\alpha x})$ and the point-charge field,
+to be crossed with the curl of the wave potential.
+The lower note restricts the example to the forward plane wave
+with only $E_z$ (or $A_z$) polarization:
+\[
+ \mathbf A=A_z^+ e^{-j\alpha x}\mathbf e_z,\qquad
+ \partial_t\mathbf A=j\omega A_z^+e^{-j\alpha x}\mathbf e_z,\qquad
+ \nabla\times\mathbf A=j\alpha A_z^+e^{-j\alpha x}\mathbf e_y .
+\]
+A final note includes time dependence
+$A_z^+=|A_z^+|e^{j\omega t}$.
+\ed{The full Coulomb gradient has denominator
+$r^3=(x^2+y^2+z^2)^{3/2}$, as in the first component.
+If $A_z^+$ already denotes a time-dependent amplitude,
+the common time factor must not be added a second time.
+The stated curl is correct for a spatially constant forward
+wave amplitude.}
+\phscan{020}{020.jpeg}{Instantaneous transverse flux}
+Put $r=\sqrt{x^2+y^2+z^2}$ and $q=Q/(4\pi\varepsilon_0)$
+(editorial abbreviations). The determinant on this sheet is
+\[
+ \mathbf p=\frac1\mu
+ \begin{vmatrix}
+ \mathbf e_x&\mathbf e_y&\mathbf e_z\\
+ qx/r^3&qy/r^3&-j\omega A_z^+e^{-j\alpha x}+qz/r^3\\
+ 0&j\alpha A_z^+e^{-j\alpha x}&0
+ \end{vmatrix}.
+\]
+The heading below reads \emph{vliv nelinearity interakce}
+(effect of interaction nonlinearity). The component formulas,
+with some signs and a factor $Q$ unclear, appear as
+\[
+ p_x=\omega\alpha(A_z^+)^2e^{-2j\alpha x}
+     -j\alpha A_z^+e^{-j\alpha x}\frac{z}{4\pi\varepsilon_0r^3},
+ \quad p_y=0,\quad
+ p_z=j\alpha A_z^+e^{-j\alpha x}\frac{Qx}{4\pi\varepsilon_0r^3}.
+\]
+The first term is circled as the normal plane-wave Poynting
+vector; the other two terms are marked as interaction effects.
+A concluding note says that the superposition principle does not apply.
+\ed{Direct expansion of the written determinant gives a minus
+sign before $\omega\alpha(A_z^+)^2e^{-2j\alpha x}$ and
+requires $qz/r^3$ in the second term, with $1/\mu$ in all
+components. More importantly, a product of complex fields is
+not the instantaneous real Poynting vector.
+Take real $\mathbf A=a\cos\theta\,\mathbf e_z$ with
+$\theta=\omega t-kx$, $k=\omega/c$. Then
+$\mathbf E_w=\omega a\sin\theta\,\mathbf e_z$,
+$\mathbf B_w=-ka\sin\theta\,\mathbf e_y$. The real total flux is
+\[
+ \mathbf p=\frac{ka}{\mu}\sin\theta
+ \left[(\omega a\sin\theta+qz/r^3)\mathbf e_x
+       -qx/r^3\,\mathbf e_z\right].
+\]
+The transverse component can be nonzero instantaneously.}
+\phscan{021}{021.jpeg}{Question about the oscillatory contribution}
+The paragraph emphasizes that the Poynting vector does not obey
+a simple addition law in the same manner as the potentials
+$\mathbf A$ and $\varphi$. It argues that interaction of a plane wave
+with a point charge makes its energy-flow direction deviate,
+possibly suggesting a change in the energy-ray direction or
+an apparent curvature of space-time.
+The author notes that the influence decreases with distance $r$.
+Crucially, the final two lines question the interpretation:
+\begin{quote}
+ \emph{Problem -- zda se ze jde pouze o urcitou jalovou slozku.
+ Overeni -- nutno vypocitat str. hodnotu.}
+\end{quote}
+Approximate reading: the effect may be only a reactive component;
+verification requires calculation of the mean value.
+A separate expression repeats
+$Qx/(4\pi\varepsilon_0\sqrt{(x^2+y^2+z^2)^3})$.
+\ed{The distinction is essential and was already recognized
+in the original notebook. A transverse instantaneous flux from
+interference is not sufficient evidence that the propagating
+wave's average energy direction changes. At fixed nonzero
+position, the static-wave terms are proportional to $\sin\theta$.
+Their mean over a complete period is zero.
+Their spatial envelope is bounded in magnitude by a constant
+times $1/r^2$ because $|x|,|z|\le r$.
+The phrase reactive component here is qualitative; a full
+reactive-power classification would require an energy balance
+and source/boundary specification.}
+\phscan{022}{022.jpeg}{Attempt to use a cycle-average phasor}
+The first gradient note is crossed out.
+The text then asks about the actual transmitted power and
+writes the familiar harmonic-field average
+\[
+ \mathbf p_{\rm str}=\frac1T\int_0^T\mathbf E\times\mathbf H\,dt
+   =\frac12\operatorname{Re}[\widehat{\mathbf E}\times
+      \widehat{\mathbf H}^{*}].
+\]
+The sheet uses
+\[
+ \widehat{\mathbf E}=-j\omega\widehat{\mathbf A}
+ -\nabla\widehat{\varphi},\qquad
+ \widehat{\mathbf H}^{*}=-\frac1\mu\widehat{\mathbf B}^{*}
+ \ \text{(as written, sign unclear)} .
+\]
+The following curl relation contains $+j\alpha
+\widehat A_z^{+*}e^{j\alpha x}/\mu$.
+A note explicitly includes
+$\widehat A_z^+=|A_z^+|e^{j\omega t}$.
+The lower determinant has a negative outer factor $-1/\mu$,
+a Coulomb row approximately
+\[(qx/r,\ qy/r,\ -j\omega a e^{j\omega t-j\alpha x}+qz/r),\]
+and a third row $(0,j\alpha a e^{-j\omega t+j\alpha x},0)$.
+The omitted powers of $r$ are visible in this later form.
+\ed{The harmonic phasor identity is valid when both phasors
+represent the same nonzero temporal frequency, with no time
+factor inside the phasor. A static electric field is a DC
+component, not a phasor at $\omega$. In SI vacuum with real $\mu_0$,
+$\widehat{\mathbf H}^{*}=\widehat{\mathbf B}^{*}/\mu_0$.
+The conjugated wave curl changes $j$ to $-j$.
+For a mixture of DC and harmonic fields, average the DC,
+harmonic and cross contributions separately. The next page
+shows why this distinction matters.}
+\phscan{023}{023.jpeg.jpeg}{Mixed-frequency averaging attempt}
+The heading refers to components of the Poynting phasor.
+Using $a=|A_z^+|$, $\theta=\omega t-\alpha x$ and $q$ from
+preceding pages, its formulas read approximately
+\[
+ \widehat p_x=\alpha\omega a^2-j\alpha aq\,e^{-j\theta}z/r,
+ \qquad\widehat p_y=0,\qquad
+ \widehat p_z=j\alpha aq\,e^{-j\theta}x/r .
+\]
+The boxed caption refers to real components of transmitted
+power. The manuscript takes one half of the real parts:
+\[
+ \tfrac12\operatorname{Re}\widehat p_z
+ =\tfrac12\alpha aq(x/r)\sin\theta,\qquad
+ \tfrac12\operatorname{Re}\widehat p_x
+ =\tfrac12\alpha\omega a^2
+  -\tfrac12\alpha aq(z/r)\sin\theta .
+\]
+The bottom repeats these with $\alpha=\omega/c$.
+Factors of $1/\mu$ and powers of $r$ are absent or unclear
+in the displayed expressions.
+\ed{The residual explicit $\sin\theta$ is a warning that
+this is not a temporal mean. The factor $1/2$ is valid for
+the mean product of two same-frequency real sinusoids, not
+for converting a DC-times-harmonic phasor to an average.
+Using the real fields from scan 020 gives
+\[
+ \langle p_x\rangle=\frac{\omega k a^2}{2\mu},
+ \quad\langle p_y\rangle=\langle p_z\rangle=0 .
+\]
+This holds at each fixed point outside the prescribed charge,
+for a full period and a constant-amplitude monochromatic
+wave in a homogeneous linear medium. The model omits
+material responses, motion of the charge and self-consistent
+radiation. The result is a negative test of the proposed
+static-field deflection within those assumptions.}
+\phscan{024}{024.jpeg}{Graphical interpretation and far-field limit}
+The upper drawings are labelled $P_z=\tfrac12\operatorname{Re}
+[\widehat p_z]$, $t=\mathrm{const}$, and show oscillations
+with an envelope largest near the central charge.
+The lower sketch appears to show a related longitudinal
+oscillatory contribution near a horizontal baseline.
+The text notes that direction changes with time even at a
+fixed position (the precise wording is partly unclear).
+It further observes that the influence decreases with distance
+from the point charge and that far from it the Poynting vector
+approaches the ordinary plane-wave direction. The final line is
+\[
+ \widehat p_x=\frac{\omega^2}{2c}|A_z^+|^2,\qquad
+ \widehat p_y=0,\qquad\widehat p_z=0 .
+\]
+\ed{The far-field longitudinal formula needs $1/\mu$ in SI.
+For the real fields the DC-wave terms already have zero cycle
+mean at any fixed $r>0$, not only in the far field.
+The oscillating corrections are genuine instantaneous terms,
+and their envelope decays as $r^{-2}$. The singular point
+$r=0$ is excluded. No numerical data accompany the sketches.}
+\medskip
+\noindent\textbf{Editorial synthesis (2026): local energy balance.}
+For a static electrostatic field $\mathbf E_s$ and a free wave
+$\mathbf E_w,\mathbf B_w$ in a homogeneous source-free region,
+the cross terms in energy and flux satisfy
+\[
+ U_{\rm cross}=\varepsilon\,\mathbf E_s\cdot\mathbf E_w,\qquad
+ \mathbf p_{\rm cross}=\frac{\mathbf E_s\times\mathbf B_w}{\mu},
+ \qquad
+ \partial_t U_{\rm cross}+\nabla\cdot\mathbf p_{\rm cross}=0.
+\]
+Indeed $\nabla\times\mathbf E_s=0$ and
+$\nabla\times\mathbf B_w=\mu\varepsilon\partial_t\mathbf E_w$.
+Thus the oscillatory cross flux can be understood as part
+of local energy redistribution, with no net cycle-averaged
+transverse transport in this model. This gives a precise
+baseline against which any proposed nonlinear extension
+must be tested.
 \end{document}
