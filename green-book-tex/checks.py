@@ -226,3 +226,25 @@ E=-Ap.diff(tp)-grad(phip)
 Sx=(E.cross(curl(Ap)))[0]
 assert s.simplify(Sx-((Ap[1].diff(tp)+phip.diff(yp))*(Ap[0].diff(yp)-Ap[1].diff(xp))+(Ap[2].diff(tp)+phip.diff(zp_))*(Ap[0].diff(zp_)-Ap[2].diff(xp))))==0
 print('PASS: phasor frequency sign; ray-chart Jacobian and inverse; metric determinant; two ray derivatives; Poynting x component')
+# Installment 12: imaginary-time algebra, superposition and cycle averaging.
+av=s.Matrix(s.symbols('av1:4',real=True)); gv=s.Matrix(s.symbols('gv1:4',real=True))
+cv=s.symbols('cv',positive=True)
+d4=av/(s.I*cv); g4=s.I*gv/cv
+assert (-s.I*cv*(d4-g4)-(-av-gv)).applyfunc(s.simplify)==s.zeros(3,1)
+E1=s.Matrix(s.symbols('ex1:4',real=True)); E2=s.Matrix(s.symbols('ey1:4',real=True))
+B1=s.Matrix(s.symbols('bx1:4',real=True)); B2=s.Matrix(s.symbols('by1:4',real=True))
+assert ((E1+E2).cross(B1+B2)-E1.cross(B1)-E2.cross(B2)-E1.cross(B2)-E2.cross(B1)).applyfunc(s.expand)==s.zeros(3,1)
+angle=s.symbols('angle',real=True)
+ew=E2*s.cos(angle); bw=B2*s.sin(angle)
+cross_terms=E1.cross(bw)+ew.cross(B1)
+assert cross_terms.applyfunc(lambda e:s.integrate(e,(angle,0,2*s.pi))/(2*s.pi))==s.zeros(3,1)
+kph=s.symbols('kph',real=True)
+ampplus=s.Matrix(s.symbols('ap1:4'))
+ampminus=s.Matrix(s.symbols('am1:4'))
+wpot=ampplus*s.exp(-s.I*kph*xp)+ampminus*s.exp(s.I*kph*xp)
+expected=s.Matrix([0,s.I*kph*(ampplus[2]*s.exp(-s.I*kph*xp)-ampminus[2]*s.exp(s.I*kph*xp)),-s.I*kph*(ampplus[1]*s.exp(-s.I*kph*xp)-ampminus[1]*s.exp(s.I*kph*xp))])
+assert (curl(wpot)-expected).applyfunc(s.simplify)==s.zeros(3,1)
+rph=s.sqrt(xp*xp+yp*yp+zp_*zp_)
+assert (grad(1/rph)+s.Matrix([xp,yp,zp_])/rph**3).applyfunc(s.simplify)==s.zeros(3,1)
+assert s.simplify(sum(s.diff(1/rph,vv_,2) for vv_ in coords))==0
+print('PASS: imaginary-time re-expression; Poynting cross terms; zero cycle mean of static-wave cross terms; bidirectional wave curl; Coulomb gradient and vacuum Laplacian')

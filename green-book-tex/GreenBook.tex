@@ -10,13 +10,13 @@
 \newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 11}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 12}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of seventy-two of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first twelve scans of \texttt{philadelphia}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of seventy-eight of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first eighteen scans of \texttt{philadelphia}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -34,7 +34,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&72\\\hline
+Transcribed (draft)&78\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -2097,4 +2097,220 @@ under $x=u,\ y=vh(u)$:
 This regular metric describes a coordinate transformation of flat
 space and cannot on its own establish a physical curved medium.
 It supplies a concrete benchmark for a covariant wave operator.}
+
+\phscan{013}{013.jpeg}{Imaginary time coordinate in the energy flux}
+The heading says \emph{prilis slozite} (too complicated) and
+proposes an expression in space-time coordinates. The upper
+line rewrites the Poynting vector as
+\[
+ \mathbf p=\mathbf E\times\mathbf H
+ =\left(-\partial_t\mathbf A-\operatorname{grad}\frac{A_4c}{j}\right)
+ \times \frac1\mu\operatorname{rot}\mathbf A .
+\]
+The new definitions are
+\[
+ A_4=\frac{j\varphi}{c},\qquad x_4=jct,\qquad
+ \partial_t=jc\,\partial_{x_4},\quad
+ \partial_{x_4}=\frac1{jc}\partial_t .
+\]
+The bottom line attempts the substitution
+\[
+ \mathbf p=\frac1\mu\left(-jc\,\partial_{x_4}\mathbf A
+ -\frac cj\operatorname{grad}\frac{A_4}{j}\right)
+ \mathbin{\cdot}\operatorname{rot}\mathbf A .
+\]
+The second divisor $j$ and the multiplication symbol are unclear,
+and the next equality is unfinished.
+\ed{With the displayed definitions $\varphi=c A_4/j$,
+there is only one divisor $j$ in the gradient term. Since $j^2=-1$,
+the corrected expression is
+\[
+ \mathbf p=-\frac{jc}{\mu}
+ \bigl(\partial_{x_4}\mathbf A-\nabla A_4\bigr)
+ \times(\nabla\times\mathbf A).
+\]
+The product is a cross product, not a dot product.
+This imaginary-time notation is a re-expression of the Lorentzian
+variables (on the physical real-time slice), not in itself a physical
+extra dimension or change of energy transport. It also uses a
+different normalization of $A_4$ than the preceding sheets.}
+\phscan{014}{014.jpeg}{Energy propagation in a wave and static field}
+The boxed Czech heading reads:
+\begin{quote}
+\emph{Sireni energie pri interakci rovinne elektromagneticke vlny
+a statickeho elektrickeho resp. magnetickeho pole.}
+\end{quote}
+(Propagation of energy in the interaction of a plane electromagnetic
+wave and a static electric or magnetic field.)
+A lower note questions the simplification because the scalar
+potential of a plane wave can also be a function of $x$.
+The symbols are read approximately as
+\[
+ \varphi_2=\varphi_2^+e^{j\omega t}e^{-j\alpha x},\qquad
+ \operatorname{grad}\varphi_2=
+ -j\alpha\varphi_2^+e^{j\omega t}e^{-j\alpha x}.
+\]
+\ed{For a constant amplitude depending on neither space nor time,
+the second equation has the direction $\mathbf e_x$ multiplying
+the right-hand side. With $e^{j\omega t}$ phasors and $k=\alpha$,
+the wave scalar potential may be chosen zero in a suitable
+radiation gauge for a transverse source-free plane wave.
+A nonzero scalar potential is also possible in other gauges.
+Only the resulting $\mathbf E,\mathbf B$ are gauge invariant.
+The static and oscillatory fields superpose in linear vacuum
+electrodynamics; the energy flux nevertheless contains cross terms.}
+\phscan{015}{015.jpeg}{Superposition and quadratic energy flux}
+The heading says \emph{sireni energie -- jednoduseji} (energy
+propagation -- more simply), using $x,y,z,t$. The equations are
+\[
+ \mathbf B=\operatorname{rot}\mathbf A,\qquad
+ \mathbf E=-\partial_t\mathbf A-\nabla\varphi ,
+\]
+\[
+ \Delta\mathbf A-\frac1{c^2}\partial_t^2\mathbf A=-\mu_0\mathbf j,
+ \qquad
+ \Delta\varphi-\frac1{c^2}\partial_t^2\varphi=-\rho/\varepsilon_0 .
+\]
+The boxed energy flux is
+\[
+ \mathbf p=\frac1\mu(-\partial_t\mathbf A-\nabla\varphi)
+ \times\operatorname{rot}\mathbf A.
+\]
+The principle of superposition is emphasized for the two potentials:
+\[
+ \mathbf A_{\rm celk}=\mathbf A_H+\mathbf A_N,\qquad
+ \varphi_{\rm celk}=\varphi_H+\varphi_N ,
+\]
+with $H$ labelled homogeneous and $N$ inhomogeneous.
+The wave equation is repeated with zero source for $\mathbf A_H$
+and the given source for $\mathbf A_N$; likewise for $\varphi$.
+The lower paragraph asks whether superposition also holds for
+the Poynting vector, noting its nonlinear product structure.
+A concluding note suggests that both electric and magnetic fields
+are needed for energy flux.
+\ed{The author's distinction is correct: superposition applies to
+the linear field equations, but the flux obeys
+\[
+ \mathbf p_{1+2}=\mathbf p_1+\mathbf p_2+
+ \frac{\mathbf E_1\times\mathbf B_2+\mathbf E_2\times\mathbf B_1}{\mu}.
+\]
+This follows from bilinearity. Non-additive flux does not
+imply nonlinear propagation of the fields. For source-free vacuum,
+the potential wave equations as written require Lorenz gauge.
+The general local energy balance is
+$\partial_t U+\nabla\cdot\mathbf p=-\mathbf j\cdot\mathbf E$,
+with $U=(\varepsilon_0|\mathbf E|^2+|\mathbf B|^2/\mu_0)/2$.}
+\phscan{016}{016.jpeg}{Five cases of electromagnetic energy flow}
+The heading examines the physical meaning of $\mathbf p$.
+The five cases are:
+\begin{enumerate}
+\item Static magnetic field: $\partial_t\mathbf A=0$,
+$\varphi=0$, so $\mathbf p=0$.
+\item Static electric and static magnetic fields:
+$\partial_t\mathbf A=0$, $\nabla\varphi\ne0$,
+$\operatorname{rot}\mathbf A\ne0$; the sheet states
+$\mathbf p\ne0$ and time-independent energy flow.
+\item Static electric field: $\partial_t\mathbf A=0$,
+$\operatorname{rot}\mathbf A=0$, $\nabla\varphi\ne0$,
+so $\mathbf p=0$.
+\item Time-varying magnetic field: the written conditions appear
+as $\partial_t\mathbf A=0$ and $\operatorname{rot}\mathbf A=0$
+despite the text stating time-dependent energy flow
+$\mathbf p(t)\ne0$, even without free charges.
+\item Time-varying electromagnetic field: $\mathbf p(t)\ne0$
+and a note that energy propagates.
+\end{enumerate}
+\ed{Cases 1 and 3 are valid under their stated potential choices.
+Case 2 requires that $\mathbf E$ and $\mathbf B$ not be parallel;
+nonzero fields individually do not imply nonzero cross product.
+Static crossed fields can have steady local flux, which need
+not correspond to radiation or net power delivery.
+Case 4 as written is inconsistent with $\mathbf B=\nabla\times
+\mathbf A$, since it sets $\mathbf B=0$; the intended conditions
+may have different signs. Time dependence alone (case 5) also
+does not guarantee nonzero flux at every point or time.
+For instance in a standing wave the flux can change sign and
+its cycle average can vanish.}
+\phscan{017}{017.jpeg}{Plane-wave curl with a static point charge}
+The first example describes a one-dimensional plane wave
+along $x$ and a static electric field of a point charge at the
+origin. The source equation is written approximately
+\[
+ \Delta\varphi=-\frac{Q}{\varepsilon_0}\delta(x)\delta(y)\delta(z)
+\]
+(the manuscript appears to use $\rho$ or $Q$ for the charge).
+It writes a bidirectional wave potential
+\[
+ \mathbf A_H=\mathbf A^+e^{-j\alpha x}
+                  +\mathbf A^-e^{j\alpha x},\qquad
+ \alpha=\frac{2\pi}{\lambda}=\frac{\omega}{c}.
+\]
+The margin mentions possible transverse dependence of
+$\mathbf A^\pm$ on $(y,z)$, then restricts the expansion to
+constant amplitudes. The curl determinant is followed by
+\begin{align*}
+ \operatorname{rot}\mathbf A_H
+ &=-(\partial_xA_{H3})\mathbf j
+     +(\partial_xA_{H2})\mathbf k\\
+ &=(j\alpha A_3^+e^{-j\alpha x}
+    -j\alpha A_3^-e^{j\alpha x})\mathbf e_y\\
+ &\quad+(-j\alpha A_2^+e^{-j\alpha x}
+     +j\alpha A_3^-e^{j\alpha x})\mathbf e_z .
+\end{align*}
+The last index appears as 3, not 2. Here the scalar imaginary unit
+$j$ is distinguished from the unit vector $\mathbf e_y$.
+The common time factor $e^{j\omega t}$ is implicit.
+\ed{The last term should be $+j\alpha A_2^-e^{j\alpha x}$.
+If transverse amplitudes vary, additional spatial derivatives
+must be retained. For constant transverse amplitudes and
+$\varphi_H=0$, these are the two usual counterpropagating
+vacuum plane-wave solutions. The point charge must have a
+consistent prescribed static source, not a dynamically
+responding charge assumed to stay at rest without forces.}
+\phscan{018}{018.jpeg}{Coulomb potential and wave energy}
+The heading reads \emph{bodovy naboj} (point charge).
+The upper lines use Gauss's law and Poisson's equation:
+\[
+ \frac{Q}{\varepsilon_0}=\oint_S\mathbf E\cdot d\mathbf S
+       =4\pi r^2 E,\qquad
+ \Delta\varphi=-\rho/\varepsilon .
+\]
+A particular potential integral is written approximately
+$\varphi(r)=(4\pi\varepsilon_0)^{-1}
+\int\rho_0\,dV/r+K$; the separation of source and field
+coordinates is not explicit. The boxed result is
+\[
+ \varphi=-\int\mathbf E\cdot d\mathbf r
+        =\frac{Q}{4\pi\varepsilon_0r}.
+\]
+The lower calculation differentiates the two travelling wave
+potentials in time. Its last line reads
+$j\omega(\mathbf A^+e^{-j\alpha x}+\mathbf A^-e^{j\alpha x})$,
+with the time factor omitted as a phasor convention.
+An incomplete flux expression follows. A Cartesian sketch
+labels $r=\sqrt{x^2+y^2+z^2}$ and repeats
+$\varphi=Q/(4\pi\varepsilon_0\sqrt{x^2+y^2+z^2})$.
+\ed{For a distributed charge, the integral kernel is
+$1/|\mathbf r-\mathbf r'|$; for a point charge,
+$\mathbf E=Q\mathbf r/(4\pi\varepsilon_0 r^3)$ outside the origin.
+The cross flux with an oscillatory magnetic field exists
+instantaneously. In the ideal prescribed-source model,
+take real fields $\mathbf E=\mathbf E_s+\mathbf E_w(t)$,
+$\mathbf B=\mathbf B_s+\mathbf B_w(t)$ with static $s$ and
+zero-mean monochromatic $w$. Over one period,
+\[
+ \langle\mathbf p\rangle=\frac{\mathbf E_s\times\mathbf B_s}{\mu_0}
+       +\frac{\langle\mathbf E_w\times\mathbf B_w\rangle}{\mu_0}.
+\]
+The static-wave cross terms average to zero.
+For an electric point charge alone $\mathbf B_s=0$,
+so the mean flux is that of the unperturbed wave. With complex
+phasors the wave contribution is
+$\operatorname{Re}(\widetilde{\mathbf E}_w
+\times\widetilde{\mathbf B}_w^*)/(2\mu_0)$,
+not the product of two unconjugated phasors.
+This editorial calculation is a useful null test against a
+purported static-field beam-deflection mechanism within linear
+vacuum electrodynamics. It does not cover material response,
+moving charges, gravitational fields or nonlinear constitutive laws.}
 \end{document}
