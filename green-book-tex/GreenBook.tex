@@ -10,13 +10,13 @@
 \newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 16}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 17}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of one hundred and two of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first forty-two scans of \texttt{philadelphia}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of one hundred and eight of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first forty-eight scans of \texttt{philadelphia}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -34,7 +34,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&102\\\hline
+Transcribed (draft)&108\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -3122,4 +3122,223 @@ counterexample, not a Maxwell solution or evidence for
 gravitational curvature. The vacuum electromagnetic
 energy-flux speed is $|\mathbf S|/U$, not an independently
 adjustable local speed of light.}
+\phscan{043}{043.jpeg}{The proposed metric wave}
+The author assumes that spacetime, or its curvature, is
+determined by the propagation of an electromagnetic wave
+specified by frequency, polarization and amplitude.
+The text explicitly entertains different spacetimes for
+different waves, even for a change of polarization.
+The wave is said to measure spacetime and is named
+\emph{metrické pole (vlna)} (metric field or wave).
+
+In the absence of another field the author defines the
+spacetime as \emph{NEZAKŘIVENÝ} (uncurved), with a plane
+wave propagating rectilinearly. For a non-plane metric
+wave, the propagation is to be described by
+$\mathbf p(x,y,z,t)$. Uncurved spacetime is labelled by
+$(x,y,z,t)$; the metric wave is represented by a particular
+function $\mathbf A=\mathbf A(x,y,z,t)$, e.g. a solution of
+\[
+ \Delta\mathbf A=\frac1{c^2}
+ \frac{\partial^2\mathbf A}{\partial t^2}.
+\]
+The lower annotation refers to an arbitrary vector in
+homogeneous form [partly cropped].
+\ed{Using a field as a measuring probe does not imply
+that the metric is determined uniquely by that field.
+The wave equation for potentials also requires a gauge
+choice and consistency with Maxwell constraints.
+A single phase is one scalar, not four independent
+coordinates: a tensor $g=d\theta\otimes d\theta$ has
+rank at most one. Even a single plane wave cannot determine
+a unique Lorentzian metric from its null wave covector.
+Probe-dependent effective geometry and a universal
+spacetime metric would be different hypotheses.}
+\phscan{044}{044.jpeg}{Artificial field and transformed coordinates}
+Add an artificial field $\mathbf A_A$ which solves an
+inhomogeneous wave equation for a prescribed source:
+\[
+ \Delta\mathbf A_A-\mu\varepsilon
+ \frac{\partial^2\mathbf A_A}{\partial t^2}
+ =-\mu\mathbf J_A.
+\]
+The author defines \emph{ZAKŘIVENÝ ČASOPROSTOR}
+(curved spacetime) as one in which the superposed field
+$\mathbf A_{\mathrm{celk}}=\mathbf A_A+\mathbf A$
+has the same functional form as the metric field in
+uncurved spacetime. The new coordinates are
+$(x',y',z',t')$. The proposed equality is
+\[
+ \mathbf A=\mathbf f(x,y,z,t),\qquad
+ \mathbf A_A+\mathbf A=\mathbf f(x',y',z',t').
+\]
+The arrows are labelled \emph{stejná funkce!} (same function).
+The lower line starts comparing second derivatives of a
+component $A_j$ in the two coordinate systems, continuing
+on scan 045; the right edge is cut off.
+\ed{Matching component functions is an inverse-coordinate
+problem, not an invariant definition of curvature.
+For a true one-form potential, components also transform
+with the Jacobian; they are not independent scalar values.
+Moreover $\mathbf A\mapsto\mathbf A+\nabla\chi$ with
+$\varphi\mapsto\varphi-\partial_t\chi$ leaves the
+electromagnetic fields unchanged. Any claimed observable
+geometry based on potential components must address this
+gauge freedom. If the new metric is simply the pullback
+of Minkowski by an invertible coordinate map, its
+Riemann tensor vanishes, regardless of the choice of
+field that motivated the map.}
+\phscan{045}{045.jpeg}{Proposed second-derivative coordinate law}
+The first lines explicitly note the problem of several
+components $A_j$ and different metric waves from different
+directions. The author asks whether the same equation
+must hold for all, or different components would yield
+different spacetimes.
+The proposed relation (suppressing $j$) is approximately
+\[
+ \frac{\partial^2 A}{\partial x_i^2}=
+ \frac{\partial^2 A}{\partial x_i'^2}
+ +\frac{\partial^2 A_A}{\partial x_i'^2}.
+\]
+Treating the differentials algebraically leads to the
+boxed expression
+\[
+ \frac{\partial x'^2}{\partial x^2}
+ =1+\frac{\partial^2 A_A(x,y,z)}{\partial^2 A(x,y,z)}.
+\]
+Below the box the left side is identified with
+$(\partial x'/\partial x)^2$.
+The remaining denominator and overwritten terms are
+uncertain; the last circled derivative of $A_{\mathrm{celk}}$
+is set equal to a function $f(x,y,z,t)$.
+\ed{The manipulation is not a valid general chain rule.
+For a scalar $A=F(X(x))$, even in one dimension,
+\[
+ A_{xx}=F_{XX}(X')^2+F_X X''.
+\]
+For several coordinates $X^a(x)$ the corresponding
+Hessian is
+\[
+ \partial_i\partial_j A
+ =F_{ab}\,\partial_i X^a\,\partial_j X^b
+  +F_a\,\partial_i\partial_j X^a.
+\]
+The omitted term is generally nonzero; the one-dimensional
+ratio could only be justified under additional restrictions,
+including a nonvanishing denominator and consistent choice
+of variables. A nontrivial Jacobian is not itself a
+curvature invariant. For instance $X=x$, $Y=y+x^2$
+gives the pullback of $dX^2+dY^2$:
+\[
+ g=\begin{pmatrix}1+4x^2&2x\\2x&1\end{pmatrix}.
+\]
+It has determinant one and a nonzero connection coefficient
+$\Gamma^y{}_{xx}=2$, yet its full Riemann tensor vanishes.
+The same example extends to four dimensions by adjoining
+unchanged time and spatial coordinates.}
+\phscan{046}{046.jpeg}{Inverse integration and the wave-function idea}
+The page begins with a proposed numerical solution.
+The author writes a derivative of a differentiated total
+potential (prime notation is ambiguous):
+\[
+ \frac{\partial^2 A_{\mathrm{celk}}}{\partial x'^2}
+ =\frac{\partial A'_{\mathrm{celk}}}{\partial x'}
+ =f(x,y,z,t).
+\]
+Treating $A'_{\mathrm{celk}}$ as an integration variable,
+the next expression is of the approximate form
+\[
+ x'=\int_0^{x'}dx'
+ =\int_0^{A'_{\mathrm{celk}}(x)}
+       \frac{1}{f(x,y,z,t)}\,d A'_{\mathrm{celk}}.
+\]
+The lower limit is overwritten. The author considers
+differentiating with respect to the upper limit and notes
+that this appears to yield a recursive expression.
+The margin labels the page a tentative formula for
+calculating spacetime. A bottom note proposes applying
+the idea to $\psi(r)$ instead, in order to have only
+one component [last words clipped].
+\ed{A one-dimensional inversion is legitimate locally
+if $q(x')=A'_{\mathrm{celk}}(x')$ has nonzero derivative
+and $dq/dx'=f$ is evaluated along the inverse solution.
+If $f$ also depends on the unknown coordinates, the
+integral is implicit. In more dimensions a proposed
+coframe $\vartheta^a=J^a{}_i dx^i$ is locally a coordinate
+differential only if $d\vartheta^a=0$ on a sufficiently
+small contractible patch; invertibility is also required.
+For example $e^y dx$ is not closed. A non-exact coframe
+can define a metric, but a curvature calculation,
+signature and dynamical equations are then separate tasks.
+A single real scalar cannot supply a full-rank coframe.}
+\phscan{047}{047.jpeg.jpeg}{Quantum probability and fictitious gravity}
+The heading proposes another possible approach, marked
+\emph{FILOSOFIE}, combining quantum theory, general
+relativity and $E=mc^2$. The text describes light as
+photons with an assigned mass $m$ moving at $c$; it
+suggests that gravitational fields can bend their paths.
+The author proposes using a Schrödinger wave function
+to give a probability density, multiplying it by
+radiated energy to obtain an energy distribution.
+The note mentions $E=P t$ and asks whether the magnitude
+of the Poynting vector $|\mathbf p(x,y,z,t)|$ can
+determine $|\psi(r)|^2$ and hence $|\psi(r)|$.
+It explicitly raises the unresolved question of phase.
+The author then proposes reconstructing a fictitious
+gravitational energy field by inverting the Schrödinger
+equation, converting energy to fictitious mass using
+$E=mc^2$, or using Einstein's gravitational equation.
+These are posed as questions, not completed derivations.
+\ed{A photon has zero invariant rest mass and energy
+$E=\hbar\omega$ in the chosen frame. A nonrelativistic
+massive-particle Schrödinger equation is not a general
+photon wave equation; local energy density and probability
+density are different observables. $E=Pt$ holds for
+constant power, otherwise integrate $P(t)$.
+Even in nonrelativistic scalar quantum mechanics,
+$\psi_\pm=e^{\pm ikx}$ have identical density but
+opposite probability current
+$j_\pm=\pm\hbar k/m$ (in this unnormalized convention).
+Thus density cannot recover the phase or determine the
+current. Gravitational curvature in GR is sourced by a
+stress-energy tensor, not a velocity inferred solely
+from the Poynting magnitude. The proposed inverse
+problem needs a well-defined state, dynamics and sources.}
+\phscan{048}{048.jpeg}{Two wave packets and effective interaction}
+A note proposes applying the spacetime-curvature idea
+to an earlier picture of a photon with a definite
+position and a wave magnitude $|\psi(r)|$.
+Two sketches show localized peaks labelled
+$|\psi_1(x)|$ and $|\psi_2(x)|$.
+The written ansatz is approximately
+\[
+ |\psi_{\mathrm{celk}}(x)|^2=
+ \psi_1^2(x)+\psi_2^2(x)
+ \quad\Longrightarrow\quad
+ x'=\int_0^{\psi_{\mathrm{celk}}}
+     \frac{1}{f(x,y,z)}\,d\psi\;.
+\]
+The integration variable and limit at the right edge
+are partly cropped. The author asks what $f(x,y,z)$
+should be, and suggests that the presence of the
+other particle appears as a fictitious energetic field
+acting on particle 1, or as curved spacetime described
+by the proposed coordinate equation. The final $x'$
+equation is unfinished.
+\ed{For coherent scalar amplitudes the identity is
+\[
+ |\psi_1+\psi_2|^2
+ =|\psi_1|^2+|\psi_2|^2+
+     2\operatorname{Re}(\psi_1^*\psi_2).
+\]
+An incoherent mixture instead has weighted component
+densities; for two distinguishable particles the joint
+state is generally defined on configuration space.
+The historical density sum is therefore not a general
+superposition law. Equal total density need not imply
+equal phase or equal current. Neither an exact coordinate
+change nor this density ansatz generates a physical
+interaction without an additional dynamical law.
+The proposed link to a field-derived metric remains an
+interesting research question, not a validated result.}
 \end{document}

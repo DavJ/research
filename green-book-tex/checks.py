@@ -344,3 +344,38 @@ assert s.simplify(path16.diff(t16).dot(path16.diff(t16)))==a16**2
 center16=s.Matrix([0,a16/O16,0])
 assert s.trigsimp((path16-center16).dot(path16-center16))==a16**2/O16**2
 print('PASS: phasor mean and convention reversal; unchanged vacuum wave equations with static field; mixed flux; time-dependent unit direction, speed and circle radius')
+# Installment 17: field-derived coordinates, Hessian, gauge, curvature, phase.
+q17=s.Matrix(s.symbols('q17_0:4',real=True))
+assert (q17*q17.T).rank()==1
+x17,y17=s.symbols('x17 y17',real=True)
+X17=x17+x17**2
+F17=s.Function('F17')
+f17=F17(X17)
+chain17=s.diff(F17(s.Symbol('X17')),s.Symbol('X17'),2).subs(s.Symbol('X17'),X17)*s.diff(X17,x17)**2+s.diff(F17(s.Symbol('X17')),s.Symbol('X17')).subs(s.Symbol('X17'),X17)*s.diff(X17,x17,2)
+assert s.simplify(s.diff(f17,x17,2)-chain17)==0
+assert s.diff(X17,x17,2)==2
+# Gauge shift changes Hessian of A_x without changing fields.
+chi17=xp**3
+dA17=grad(chi17)
+assert curl(dA17)==s.zeros(3,1)
+assert dA17.diff(tp)==s.zeros(3,1)
+assert s.diff(dA17[0],xp,2)==6
+# Nonlinear invertible shear coordinates on a flat Euclidean section.
+coord17=(x17,y17)
+J17=s.Matrix([x17,y17+x17**2]).jacobian(coord17)
+g17=J17.T*J17
+assert g17.det()==1
+gi17=g17.inv()
+G17=[[[s.simplify(sum(gi17[i,l]*(s.diff(g17[l,k],coord17[j])+s.diff(g17[l,j],coord17[k])-s.diff(g17[j,k],coord17[l]))/2 for l in range(2))) for k in range(2)] for j in range(2)] for i in range(2)]
+R17=[s.simplify(s.diff(G17[i][l][j],coord17[k])-s.diff(G17[i][k][j],coord17[l])+sum(G17[i][k][m]*G17[m][l][j]-G17[i][l][m]*G17[m][k][j] for m in range(2))) for i in range(2) for j in range(2) for k in range(2) for l in range(2)]
+assert all(r==0 for r in R17) and G17[1][0][0]==2
+# Non-exact coframe example.
+assert s.diff(s.exp(y17),y17)==s.exp(y17)
+k17,h17,m17=s.symbols('k17 h17 m17',positive=True)
+psi17p=s.exp(s.I*k17*x17)
+psi17m=s.conjugate(psi17p)
+assert s.simplify(psi17p*s.conjugate(psi17p)-psi17m*s.conjugate(psi17m))==0
+assert s.simplify(h17/m17*s.im(s.conjugate(psi17p)*s.diff(psi17p,x17))-h17/m17*k17)==0 and s.simplify(h17/m17*s.im(s.conjugate(psi17m)*s.diff(psi17m,x17))+h17/m17*k17)==0
+z17,w17=s.symbols('z17 w17',complex=True)
+assert s.expand_complex((z17+w17)*s.conjugate(z17+w17)-z17*s.conjugate(z17)-w17*s.conjugate(w17)-2*s.re(s.conjugate(z17)*w17)).expand()==0
+print('PASS: phase rank; full Hessian chain rule; gauge Hessian counterexample; nonlinear flat pullback; coframe obstruction; equal density opposite currents; interference term')
