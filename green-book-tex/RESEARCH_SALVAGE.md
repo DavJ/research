@@ -46,3 +46,7 @@ Critical path: 34 scan paths not yet inspected in this triage, then complete tra
 ## Quaternion follow-up — 2026-12-21
 
 Six distinct images visually reviewed plus one exact duplicate (7 formerly pending paths). See [QUATERNION_SALVAGE.md](QUATERNION_SALVAGE.md) and [quaternion_salvage_checks.py](quaternion_salvage_checks.py). Complete case classification of two reconstructed sign conventions; exact LC polynomial connection only under unit product normalization. Original complex-prefactor correction excludes orthogonal pure/pure branch; scalar/pure branch still yields phi at unit product. Local SymPy run PASS. No physical interpretation, no Lean/CI, no PDF update. Analytical coverage 127/161 scan paths (114 formal edition, 13 additional triaged including duplicate). Next: remaining 34 scan paths, then audit historical computational notebooks.
+
+## Gradient-coordinate follow-up — 2026-12-21
+
+Twelve additional images visually reviewed: something-insane/002–013. See [GRADIENT_DUALITY_SALVAGE.md](GRADIENT_DUALITY_SALVAGE.md) for pinned sources, corrected 1D reduction, invalid elementwise inverse Jacobian, and local 2D Legendre duality: Delta L = S(grad L)*det Hess L for invertible Hessian. Harmonicity preserved locally in 2D; general sources are not removed. Six local SymPy assertion groups passed (reproducer included). No new physical claim, Lean/CI or PDF change. Analytical coverage 139/161 paths (114 formal draft + 25 additional triaged including duplicate), 22 remain: something-insane/014–031 and something/001–004.
