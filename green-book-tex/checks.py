@@ -207,3 +207,22 @@ g=s.Matrix([[1,-1],[-1,2]])
 assert g.inv()==s.Matrix([[2,1],[1,1]])
 assert s.simplify(sum(g.inv()[i,j]*ff.diff([uu,vv][i],[uu,vv][j]) for i in range(2) for j in range(2))-(2*ff.diff(uu,2)+2*ff.diff(uu,vv)+ff.diff(vv,2)))==0
 print('PASS: gauge invariance of B and E; full transformed Laplacian; missing-mixed-term counterexample; inverse metric and scalar Laplacian in shear chart')
+# Installment 11: frequency sign, ray chart and energy-flow components.
+freq,eps,mu0=s.symbols('freq eps mu0',positive=True)
+phasor=s.exp(s.I*freq*tp)
+assert s.diff(phasor,tp,2)==-freq**2*phasor
+h=(uu**2+2)/(uu**2+1)
+ray=s.Matrix([uu,vv*h])
+Jray=ray.jacobian([uu,vv])
+assert s.simplify(Jray.det()-h)==0
+assert s.simplify((vv*h)*(uu**2+1)/(uu**2+2)-vv)==0
+metric=Jray.T*Jray
+assert s.simplify(metric.det()-h**2)==0
+mr,nr=s.symbols('mr nr',positive=True)
+yr=vv*(uu**2+mr)/(uu**2+nr)
+assert s.simplify(yr.diff(uu)-2*vv*uu*(nr-mr)/(uu**2+nr)**2)==0
+assert s.simplify(yr.diff(uu,2)-2*vv*(nr-mr)*(nr-3*uu**2)/(uu**2+nr)**3)==0
+E=-Ap.diff(tp)-grad(phip)
+Sx=(E.cross(curl(Ap)))[0]
+assert s.simplify(Sx-((Ap[1].diff(tp)+phip.diff(yp))*(Ap[0].diff(yp)-Ap[1].diff(xp))+(Ap[2].diff(tp)+phip.diff(zp_))*(Ap[0].diff(zp_)-Ap[2].diff(xp))))==0
+print('PASS: phasor frequency sign; ray-chart Jacobian and inverse; metric determinant; two ray derivatives; Poynting x component')

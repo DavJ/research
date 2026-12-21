@@ -10,13 +10,13 @@
 \newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 10}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 11}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of sixty-six of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first six scans of \texttt{philadelphia}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of seventy-two of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first twelve scans of \texttt{philadelphia}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -34,7 +34,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&66\\\hline
+Transcribed (draft)&72\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -1910,4 +1910,191 @@ does not represent a physical bent ray in vacuum. A physical
 redirection requires appropriate constitutive properties,
 sources or boundaries; a scalar operator is not the full
 vector electromagnetic transformation.}
+
+\phscan{007}{007.jpeg}{Frequency-domain wave equations}
+The sheet introduces phasors, approximately
+$A_i=\operatorname{Im}(a_ie^{j\omega t})$, followed by the expression
+\[A_i(x,y,z,t)=a_i(x,y,z,\omega)e^{j\omega t}.\]
+The more general transform pair is written
+\[
+ A_i(x,y,z,t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}
+ a_i(x,y,z,\omega)e^{j\omega t}\,dt,\quad
+ a_i(x,y,z,\omega)=\int_{-\infty}^{\infty}A_i(x,y,z,t)e^{-j\omega t}\,dt.
+\]
+The inverse integral appears to have $dt$ instead of $d\omega$.
+The arrows label a spatial spectrum and a spatial signal;
+the Fourier variable is actually temporal frequency.
+The derivative rules include
+\[
+ \partial_x^2 A_i\leftrightarrow\partial_x^2a_i,\qquad
+ \partial_t^2 A_i\leftrightarrow-\omega^2a_i .
+\]
+A nearby first-time-derivative formula seems to have a second
+power in its denominator but gives $j\omega a_i$.
+The substituted equations are written approximately
+\begin{align*}
+ \Delta a'_i+\varepsilon\mu\omega a'_i&=-\mu\hat j_i,\\
+ \partial_x^2a_i-\omega\varepsilon\mu a_i&=0,\\
+ |\nabla u|^2a'_{i,uu}-\omega\varepsilon\mu a'_i&=0,\\
+ |\nabla v|^2a'_{i,vv}+\Delta u\,a'_{i,u}
+   +\Delta v\,a'_{i,v}&=-\mu\hat j_i .
+\end{align*}
+The powers of $\omega$ in the equations appear unsquared
+and several signs are overwritten.
+\ed{For the stated convention the inverse measure is $d\omega$,
+the first time derivative maps to $j\omega a_i$, and the second
+to $-\omega^2 a_i$, under suitable decay or distributional
+interpretation. Thus the scalar Helmholtz equation has
+$(\Delta+\varepsilon\mu\omega^2)a'_i=-\mu\hat j_i$.
+The transformed Laplacian must include the mixed term of scan 006.}
+\phscan{008}{008.jpeg}{Free-field separation}
+This sparse page continues conditions (3) and (4), beginning with
+a relation resembling $a_{i,xx}-\varepsilon\mu\omega a_i=0$.
+With $a_i=a_i(u,v)$ the written expansion is
+\[
+ a_{i,uu}u_x^2+a_{i,vv}v_x^2
+ +a_{i,u}u_{xx}+a_{i,v}v_{xx}-\omega\varepsilon\mu a_i=0 .
+ \tag{3}
+\]
+A fourth condition appears as
+$a_{i,yy}+a_{i,zz}=0$, with the second term crossed out.
+The note says that the field $a_i$ is without the generator.
+A last derivative fraction is unfinished.
+\ed{The missing mixed term is $2a_{i,uv}u_xv_x$;
+the free Helmholtz frequency term is $+\varepsilon\mu\omega^2 a_i$.
+For a plane wave depending only on $x$, the transverse
+derivatives vanish individually. For a general field the
+source-free Helmholtz equation does not imply the separate
+conditions (3) and (4); they are restrictions on an ansatz.}
+\phscan{009}{009.jpeg}{Candidate curved ray families}
+The crossed-out upper example appears to propose a source
+$b_i\delta(\omega)\delta(u)$ and exponential coordinates.
+The legible relations include $y=e^u$, $x=u$, $u=\ln y$,
+$y_u=e^u$, $x_u=1$, $u_y=1/y$, $u_x=1$,
+$u_{yy}=-1/y^2$ and $u_{xx}=0$.
+These are not a consistent independent coordinate chart.
+The lower part is headed approximately
+\emph{zajimave prubehy funkci (krivek)} (interesting curve shapes).
+Two ray families are sketched:
+\[
+    y=\operatorname{sign}(v)\left(\frac1{x^2}+v\right),
+    \qquad
+    y=v\,\frac{x^2+2}{x^2+1}.
+\]
+In the first sketch upper and lower branches diverge near
+$x=0$; labels $v=0^+$, $v=0^-$ and $v=0$ appear,
+with a note near the axial ray. The second sketch shows smooth
+bulges labelled by positive and negative $v$, asymptotically
+parallel to the $x$ axis.
+\ed{The first formula is singular at $x=0$ for nonzero $v$,
+and discontinuous in $v$ at zero for fixed $x\ne0$.
+The second is a regular coordinate construction. In dimensionless
+coordinates let $h(u)=(u^2+2)/(u^2+1)$, $x=u$, $y=vh(u)$.
+Then $1<h(u)\le2$ and $\det\partial(x,y)/\partial(u,v)=h(u)>0$.
+It provides a smooth global chart, but the drawn curves are
+coordinate curves, not automatically physical light trajectories.}
+\phscan{010}{010.jpeg}{Inverse chart and three-equation system}
+The crossed-out upper example takes $u=x$, $u_x=1$, $u_{xx}=0$,
+\[
+ y=v\frac{u^2+2}{u^2+1},\qquad
+ v=\frac{u^2+1}{u^2-1}\,y
+\]
+(the inverse denominator appears to be $u^2-1$, inconsistent
+with the first formula). Solving for $u$ at fixed $v$ gives
+$u^2(y-v)=2v-y$, then
+$u^2=(2v-y)/(y-v)$ and an attempted derivative of
+$u=\sqrt{(2v-y)/(y-v)}$.
+The lower boxed heading reads \emph{3 soustavy rovnic}
+(three systems of equations). It proposes the following
+conditions, using $u=x$:
+\begin{align*}
+ a_{i,xx}-\omega\varepsilon\mu a_i&=0,\\
+ a'_{i,xx}(x_y)^2-\omega\varepsilon\mu a'_i&=0,\\
+ a'_{i,vv}(v_x^2+v_y^2)+a'_{i,x}x_{yy}
+ +a'_{i,v}(v_{xx}+v_{yy})&=-\mu\hat j_i .
+\end{align*}
+Some symbols in the middle equation are overwritten;
+the margin uses $a_{ai}=a'_i-a_i$.
+The text proposes first solving for $a'_i$ then substituting
+into the third equation to determine $\hat j_i$, or attempting
+the reverse problem for a prescribed generator.
+\ed{For the smooth chart, the actual inverse is
+$u=x,\ v=y(x^2+1)/(x^2+2)$. There is no need to invert
+the ray equation for $u$ at fixed $v$. Doing so loses the
+sign of $x$ and fails at a turning point.
+For $u=x$, the corrected Helmholtz equation contains
+$2v_x a'_{i,uv}$ and the coefficient of $a'_{i,uu}$ is one.
+The three equations as written are not equivalent to that PDE.}
+\phscan{011}{011.jpeg}{Asymptotics and swapped coordinates}
+The page begins with a condition resembling
+$\lim_{x\to\infty}a'_i=\lim_{x\to\infty}a_i$.
+It flags a problem with limits of derivatives of $x$ with
+respect to $y$ as $x\to\pm\infty$.
+The author questions the choice $u=x$ and considers a swapped
+description. A boxed proposal appears to set $y=u$ and
+$u=v(x^2+2)/(x^2+1)$, so that $u_y=1$, $u_{yy}=0$.
+The following separated equations involve
+$a'_{i,uu}(u_x)^2-\omega\varepsilon\mu a'_i$ and
+$a'_{i,vv}|\nabla v|^2+a'_{i,u}u_{xx}
++a'_{i,v}\Delta v=-\mu\hat j_i$.
+The bottom generalizes the smooth family to
+\[
+ u=y=v\,\frac{x^2+m}{x^2+n},
+ \qquad |x|=\sqrt{\frac{2v-u}{u-v}}
+\]
+with the square-root expression retaining the earlier $m=2$, $n=1$ case.
+The first derivative is written in quotient form, reducing to
+$2vx(n-m)/(x^2+n)^2$; a second derivative is attempted
+with denominator $(x^2+n)^4$ and overwritten numerator.
+\ed{At fixed ray label $v$ the correct derivatives are
+\[
+ y_x=\frac{2vx(n-m)}{(x^2+n)^2},\qquad
+ y_{xx}=\frac{2v(n-m)(n-3x^2)}{(x^2+n)^3}.
+\]
+For $m,n>0$, $y\to v$ and both derivatives tend to zero.
+The inverse square root is only branchwise valid, whereas
+the original chart $u=x,\ y=vh(u)$ is globally regular.
+Swapping $u$ with $y$ while retaining $v$ alone loses
+the sign of $x$; at $x=0$ the chart determinant vanishes.}
+\phscan{012}{012.jpeg}{Revisiting energy-flow components}
+The heading reads approximately \emph{Blbe (ale ne tak docela)}
+(wrong, but not entirely). A determinant for $\mathbf p$
+is written with the prefactor $-1/\mu$ and rows
+\[
+ \begin{vmatrix}
+ \mathbf i&\mathbf j&\mathbf k\\
+ -A_{1,t}-A_{4,x}&-A_{2,t}-A_{4,y}&-A_{3,t}-A_{4,z}\\
+ A_{3,y}-A_{2,z}&A_{1,z}-A_{3,x}&A_{2,x}-A_{1,y}
+ \end{vmatrix}.
+\]
+Unlike scan 001, the last row is now the ordinary curl,
+so the negative prefactor is inconsistent with $\mathbf E\times\mathbf H$.
+The calculation below expands the first component and groups terms.
+The boxed expression is read approximately as
+\begin{align*}
+ &A_{4,y}A_{1,y}+A_{4,z}A_{1,z}
+ -A_{4,y}A_{2,x}-A_{4,z}A_{3,x}\\
+ &\quad +A_{1,y}A_{2,t}+A_{1,z}A_{3,t}
+ +A_{2,x}A_{2,t}-A_{3,x}A_{3,t}.
+\end{align*}
+The sign before the penultimate term is overwritten;
+the intermediate line appears to give a minus.
+A partially completed numbered list classifies the derivatives
+by shared indices and directions.
+\ed{For $A_4=\varphi$, the correct first energy-flow component is
+\[
+ \mu p_x=(A_{2,t}+\varphi_y)(A_{1,y}-A_{2,x})
+       +(A_{3,t}+\varphi_z)(A_{1,z}-A_{3,x}).
+\]
+Thus both negative squared-component cross-products have a
+minus sign in the expanded form. A useful separate geometric
+result from scans 009--011 is the pullback of the Euclidean metric
+under $x=u,\ y=vh(u)$:
+\[
+ g=\begin{bmatrix}1+v^2h'^2&vhh'\\vhh'&h^2\end{bmatrix},
+ \qquad \det g=h^2 .
+\]
+This regular metric describes a coordinate transformation of flat
+space and cannot on its own establish a physical curved medium.
+It supplies a concrete benchmark for a covariant wave operator.}
 \end{document}
