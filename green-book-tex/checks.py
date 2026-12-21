@@ -292,3 +292,30 @@ assert s.simplify(pstatic.dot(s.Matrix([xp,yp,zp_])))==0
 assert s.simplify(sum(pstatic[i].diff(coords[i]) for i in range(3)))==0
 assert s.simplify(Bdiag[0].diff(xp)-bx*(rph**2-3*xp**2)/rph**5)==0
 print('PASS: diagonal-field divergence and curl; isotropic vacuum divergence; sphere flux; static azimuthal flux and divergence; longitudinal field divergence')
+# Installment 15: flux streamlines versus physical energy-flux velocity.
+pvec=s.Matrix(s.symbols('p1:4',real=True))
+p2=pvec.dot(pvec)
+assert s.simplify((pvec/s.sqrt(p2)).dot(pvec/s.sqrt(p2)))==1
+# Azimuthal static flux is tangent to cylinders and to magnitude levels.
+assert s.simplify(pstatic.dot(grad(yp**2+zp_**2)))==0
+assert s.simplify(pstatic.dot(grad(pstatic.dot(pstatic))))==0
+# In SI vacuum, with D=c B (units of electric field).
+evec=s.Matrix(s.symbols('ee1:4',real=True))
+dvec=s.Matrix(s.symbols('dd1:4',real=True))
+eps,cvel=s.symbols('eps cvel',positive=True)
+U=eps*(evec.dot(evec)+dvec.dot(dvec))/2
+S=eps*cvel*evec.cross(dvec)
+gap=cvel**2*U**2-S.dot(S)
+gap_expected=cvel**2*eps**2*((evec.dot(evec)-dvec.dot(dvec))**2+4*evec.dot(dvec)**2)/4
+assert s.expand(gap-gap_expected)==0
+eamp,damp=s.symbols('eamp damp',positive=True)
+crossed=dict(zip(list(evec)+list(dvec),[0,0,eamp,0,-damp,0]))
+plane={**crossed,dvec[1]:-eamp}
+assert s.simplify(gap.subs(plane))==0
+assert s.simplify(gap.subs(crossed)-cvel**2*eps**2*(eamp**2-damp**2)**2/4)==0
+v_cross=s.simplify(S.subs(crossed)[0]/U.subs(crossed))
+assert s.simplify(v_cross-2*cvel*eamp*damp/(eamp**2+damp**2))==0
+# Equal counterpropagating plane waves: at x=t=0, B=0 but U>0.
+standing=dict(zip(list(evec)+list(dvec),[0,0,2*eamp,0,0,0]))
+assert S.subs(standing)==s.zeros(3,1) and s.simplify(U.subs(standing)-2*eps*eamp**2)==0
+print('PASS: unit streamline norm; static cylindrical and magnitude tangency; energy-flux gap identity; null plane wave; crossed-field gap and velocity; standing-wave counterexample')

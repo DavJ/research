@@ -10,13 +10,13 @@
 \newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 14}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 15}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of ninety of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first thirty scans of \texttt{philadelphia}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of ninety-six of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first thirty-six scans of \texttt{philadelphia}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -34,7 +34,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&90\\\hline
+Transcribed (draft)&96\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -2734,4 +2734,203 @@ is generally not divergence-free; the manuscript's proposed
 nonuniform field would require additional components or modified
 magnetic-source equations. The uniform-field example is
 an editorial consistent replacement, not the written ansatz.}
+\phscan{031}{031.jpeg}{Graphical representation of energy flow}
+The heading reads \emph{Možnosti grafického zobrazení}
+(possibilities for graphical representation). The author lists:
+\begin{enumerate}
+\item The Poynting vector at a given point,
+$\mathbf p=p_x\mathbf e_x+p_y\mathbf e_y+p_z\mathbf e_z$,
+which characterizes the direction of local energy flow.
+Two sketches show vectors at sampled points in 2D and 3D.
+The drawback is that only a finite number of points is represented.
+\item Isoline (or surface) plots, $|\mathbf p|=\mathrm{const}$.
+The notes consider a plane wave in a lossless medium, but point
+out that the plot does not characterize propagation direction
+and has no orientation. A small pencil annotation is partly unclear.
+\item The gradient of $p$; the note mentions three components,
+each possibly changing differently in a different direction.
+\item Lines or surfaces of constant gradient; the final
+parenthetical qualification is partly unclear.
+\end{enumerate}
+\ed{Taking $p=|\mathbf p|$, $\nabla p$ is a vector normal
+to regular magnitude level surfaces, whereas the derivative
+of the full vector field is the matrix $J_{ij}=\partial_j p_i$.
+Neither generally gives the direction of energy flux.
+For example, the static flux of scan 030 is azimuthal,
+while its magnitude is independent of azimuth:
+$\nabla|\mathbf p|\cdot\mathbf p=0$ wherever the magnitude
+is differentiable. A constant-magnitude locus need not be a
+plane, or exist only in a lossless medium.}
+\phscan{032}{032.jpeg}{Energy-flow curves}
+Item 5 is headed \emph{cesta šíření energie} (energy propagation
+path, ray). Choose a finite number of starting points suitably
+placed on a line or curve. A straight seed line should not
+everywhere be parallel to the direction of propagation.
+Some remarks about the extent of the seed curve are cut off.
+From each point construct the tangent of the path, determined
+by the Poynting vector. The boxed equations are
+\[
+ dx=p_x\,du,\qquad dy=p_y\,du,\qquad dz=p_z\,du.
+\]
+Here $u$ parametrizes the path and another parameter $v$
+selects its starting point. The path is to be obtained by
+integration from the selected point:
+\[
+ x=f_1(u,v)=\int p_x\,du,\quad
+ y=f_2(u,v)=\int p_y\,du,\quad
+ z=f_3(u,v)=\int p_z\,du.
+\]
+The side notes about interdependence of variables are partly
+cropped. A footnote says that each path corresponds to one
+starting point on the seed curve.
+\ed{For a frozen smooth field $\mathbf p(\mathbf r,t_0)$,
+this is an autonomous initial-value problem
+$\partial_u\mathbf r=\mathbf p(\mathbf r,t_0)$ with
+$\mathbf r(0,v)=\mathbf r_0(v)$. A local integral surface
+is obtained by sweeping a transverse seed curve along the
+flow. The three integrals are coupled, not independent
+quadratures; initial conditions must be included. A single
+seed curve does not in general fill a three-dimensional volume.}
+\phscan{033}{033.jpeg}{Normalizing the integration direction}
+The boxed question is \emph{ale co se má vlastně integrovat?}
+(what should actually be integrated?). Direct integration of
+the components makes the path increment depend on the
+magnitude of the Poynting vector. Two side-by-side sketches
+compare unequal steps and unit-direction steps:
+\[
+ dx=p_xdu,\quad dy=p_ydu,\quad
+ \sqrt{dx^2+dy^2}=|\mathbf p|du
+\]
+(in 2D and for positive increments), versus
+\[
+ dx=\frac{p_x}{|\mathbf p|}du,\quad
+ dy=\frac{p_y}{|\mathbf p|}du,\quad
+ \sqrt{dx^2+dy^2}=du.
+\]
+The author favors the latter and discusses lossy media.
+Some pencil qualifications are difficult to read.
+Part A is headed \emph{šíření energie v konstantním čase}
+($t=\mathrm{const}$), explicitly annotated
+\emph{NEPOPISUJE SKUTEČNÉ PAPRSKY!}
+(does not describe actual rays). Choose starting points,
+e.g. equidistant on a line, and integrate the normalized
+Poynting vector at fixed time.
+\ed{For a smooth nonvanishing frozen field, normalization
+changes the positive parametrization, not the oriented
+geometrical integral curves. Indeed $ds/du=|\mathbf p|$
+for the unnormalized equation; dividing by $|\mathbf p|$
+makes the new parameter arclength. The normalized field
+is undefined at flux zeros. It does not repair an incorrect
+energy-transport speed or make a snapshot into a trajectory.}
+\phscan{034}{034.jpeg}{Integral notation and coupled variables}
+At the top the manuscript begins a formula at $t=t_0$,
+\[
+ x=x_0+\int_{x_0}^{x}
+ \frac{\mathbf p(x,y,z,t=t_0)}{|\mathbf p(x,y,z,t=t_0)|}\,du,
+ \qquad y=y_0+\int\cdots.
+\]
+The numerator appears vector-valued although the left side
+is scalar; the second line is unfinished.
+A later pencil note (positioned under \emph{POZN}) rejects
+a similar direct integration for case B and then for case A:
+\[
+ x\ne x_0+\int_{u_0}^{u}
+ \frac{p_x(x,y,z,t)}{|\mathbf p(x,y,z,t)|}\,du
+\]
+as an ordinary quadrature in unspecified coordinates.
+The fixed-time version is written again with $t=t_0$.
+There are partly overwritten expressions relating $y,z$
+to $u$ or $x$, suggesting that the curves would have to
+be known already.
+\ed{The correct coupled integral equation is
+\[
+ \mathbf r(s)=\mathbf r_0+
+ \int_{s_0}^{s}
+ \frac{\mathbf p(\mathbf r(\sigma),t_0)}
+ {|\mathbf p(\mathbf r(\sigma),t_0)|}\,d\sigma.
+\]
+It is equivalent to the normalized ODE where the field
+is smooth and nonzero. The argument $\mathbf r(\sigma)$
+is the unknown trajectory evaluated at the integration
+parameter, not a fixed independent point. For an
+evolving field one must also use the evolving time.}
+\phscan{035}{035.jpeg}{Time-dependent ray ansatz}
+Part B is headed \emph{SPRÁVNĚ -- POPIS PAPRSKŮ}
+(correct -- description of rays). It explicitly assumes that
+energy propagates at the speed of light $c$ in the instantaneous
+direction of the Poynting vector. A small boxed speed formula
+appears to read $c=u/t$ (the symbols are not entirely clear).
+The component differentials and boxed ODE are
+\[
+ \begin{aligned}
+ dx&=c\frac{p_x(x,y,z,t)}{|\mathbf p(x,y,z,t)|}\,dt,
+ &\frac{dx}{dt}&=c\frac{p_x}{|\mathbf p|},\\
+ dy&=c\frac{p_y(x,y,z,t)}{|\mathbf p(x,y,z,t)|}\,dt,
+ &\frac{dy}{dt}&=c\frac{p_y}{|\mathbf p|},\\
+ dz&=c\frac{p_z(x,y,z,t)}{|\mathbf p(x,y,z,t)|}\,dt,
+ &\frac{dz}{dt}&=c\frac{p_z}{|\mathbf p|}.
+ \end{aligned}
+\]
+Starting at $(x_0,y_0,z_0)$ at time $t_0$ determines
+$(x,y,z)$ at time $t$. The manuscript denotes the solution
+by $f_i(x_0,y_0,z_0,t_0,t)$ and writes
+$x=x_0+\int_{x_0}^{x}dx$ with analogous $y,z$ equations.
+A pencil note indicates that integration must solve the
+coupled differential equations.
+\ed{The speed-$c$ ansatz is not a general Maxwell
+energy-transport law. In vacuum define
+$U=\varepsilon_0(E^2+c^2B^2)/2$ and
+$\mathbf S=\mathbf E\times\mathbf B/\mu_0$.
+The local energy-flux velocity for $U>0$ is
+$\mathbf v_E=\mathbf S/U$. The exact identity
+\[
+ c^2U^2-|\mathbf S|^2
+ =\frac{c^2\varepsilon_0^2}{4}
+ \big[(E^2-c^2B^2)^2+4c^2(\mathbf E\cdot\mathbf B)^2\big]
+\]
+gives $|\mathbf v_E|\le c$, with equality precisely for
+nonzero null fields ($E^2=c^2B^2$ and $\mathbf E\cdot\mathbf B=0$).
+A pure plane wave satisfies these conditions, but arbitrary
+superpositions or crossed static fields need not.
+Where $U>0$, $\partial_t U+\nabla\cdot(U\mathbf v_E)
+=-\mathbf j\cdot\mathbf E$; this is a local energy balance,
+not a statement about individual photon trajectories.}
+\phscan{036}{036.jpeg}{Proposed numerical workflow}
+The author suggests solving the nonlinear ODE system
+numerically using MATLAB's \texttt{ODE23} or \texttt{ODE45}.
+The proposed workflow for finding energy-propagation rays is:
+\begin{enumerate}
+\item Formulate the physical problem, in particular the
+interacting field; e.g. a static magnetic field together with
+a plane electromagnetic wave.
+\item Obtain the vector potential $\mathbf A$ and scalar
+potential $\varphi$ of the interacting field (or fields).
+A note points to simple examples and addition
+by the superposition principle.
+\item Obtain the analytic spacetime dependence of the
+Poynting vector for a plane wave incident from a specified
+direction, possibly with specified polarization. Use
+superposition of $\mathbf A,\varphi$ or $\mathbf E,\mathbf H$.
+The author emphasizes that the superposition principle
+does not apply directly to Poynting vectors or the inferred
+rays. The last sentence continues beyond this scan.
+\end{enumerate}
+\ed{The workflow is suitable for numerical visualization
+after separating frozen streamlines, the manuscript's
+speed-$c$ ansatz, and the energy-flux ODE
+$\dot{\mathbf r}=\mathbf S(\mathbf r,t)/U(\mathbf r,t)$.
+Check Maxwell consistency and handle zeros before numerical
+integration. Linear field superposition gives
+\[
+ \mathbf S=\mathbf S_1+\mathbf S_2+
+ \frac{\mathbf E_1\times\mathbf B_2+
+       \mathbf E_2\times\mathbf B_1}{\mu_0}.
+\]
+The mixed terms can change the instantaneous direction even
+when their cycle average is zero (scans 019--025).
+For a uniform static $\mathbf B$ plus Coulomb field,
+streamlines can be circles, with subluminal energy-flux
+velocity except at points satisfying the null-field conditions.
+Circulation of static energy flux does not demonstrate
+radiation or anomalous propagation.}
 \end{document}
