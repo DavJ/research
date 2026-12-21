@@ -379,3 +379,44 @@ assert s.simplify(h17/m17*s.im(s.conjugate(psi17p)*s.diff(psi17p,x17))-h17/m17*k
 z17,w17=s.symbols('z17 w17',complex=True)
 assert s.expand_complex((z17+w17)*s.conjugate(z17+w17)-z17*s.conjugate(z17)-w17*s.conjugate(w17)-2*s.re(s.conjugate(z17)*w17)).expand()==0
 print('PASS: phase rank; full Hessian chain rule; gauge Hessian counterexample; nonlinear flat pullback; coframe obstruction; equal density opposite currents; interference term')
+# Installment 18: 18-term scalar chain rule; time shear; magnetostatic source.
+v18=s.Matrix(s.symbols('v18_0:3',real=True))
+H18=s.Matrix(3,3,s.symbols('h18_0:9',real=True))
+M18=s.Matrix(3,3,s.symbols('m18_0:9',real=True))
+g18=s.Matrix(s.symbols('g18_0:3',real=True))
+terms18=[H18[i,j]*v18[i]*v18[j] for i in range(3) for j in range(3)]
+terms18 += [g18[i]*M18[i,j]*v18[j] for i in range(3) for j in range(3)]
+assert len(terms18)==18
+assert s.expand(sum(terms18)-(v18.T*H18*v18)[0]-g18.dot(M18*v18))==0
+u18,z18,w18=s.symbols('u18 z18 w18',real=True)
+map18=s.Matrix([u18**2+z18,w18+u18*z18,z18**2+u18])
+X18,Y18,Z18=s.symbols('X18 Y18 Z18',real=True)
+f18=X18**2*Y18+Y18*Z18+s.sin(X18*Z18)
+sub18=dict(zip((X18,Y18,Z18),map18))
+fcomp18=f18.subs(sub18,simultaneous=True)
+vel18=map18.diff(u18)
+acc18=vel18.diff(u18)
+HF18=s.hessian(f18,(X18,Y18,Z18)).subs(sub18,simultaneous=True)
+GF18=s.Matrix([f18.diff(q) for q in (X18,Y18,Z18)]).subs(sub18,simultaneous=True)
+assert s.simplify(fcomp18.diff(u18,2)-(vel18.T*HF18*vel18)[0]-GF18.dot(acc18))==0
+b18,c18=s.symbols('b18 c18',real=True,nonzero=True)
+t18=s.symbols('t18',real=True)
+Yt18=s.symbols('Yt18',real=True)
+U18=X18**2*Yt18+s.sin(X18+Yt18)
+shear18={X18:u18+b18*t18,Yt18:t18}
+Op18=(1-b18**2/c18**2)*U18.diff(X18,2)-2*b18/c18**2*U18.diff(X18,Yt18)-U18.diff(Yt18,2)/c18**2
+comp18=U18.subs(shear18,simultaneous=True)
+assert s.simplify(comp18.diff(u18,2)-comp18.diff(t18,2)/c18**2-Op18.subs(shear18,simultaneous=True))==0
+assert s.Matrix([u18+b18*t18,t18]).jacobian([u18,t18]).det()==1
+# A concrete decaying static vector potential and its conserved source.
+L18=s.symbols('L18',positive=True)
+A18=s.exp(-rph**2/L18**2)*s.Matrix([-yp,xp,0])
+B18=curl(A18)
+lap18=A18.applyfunc(lambda e:sum(e.diff(q,2) for q in coords))
+J18=curl(B18)/muP
+assert s.simplify(sum(A18[i].diff(coords[i]) for i in range(3)))==0
+assert (curl(B18)+lap18).applyfunc(s.simplify)==s.zeros(3,1)
+assert (J18+lap18/muP).applyfunc(s.simplify)==s.zeros(3,1)
+assert s.simplify(sum(B18[i].diff(coords[i]) for i in range(3)))==0
+assert s.simplify(sum(J18[i].diff(coords[i]) for i in range(3)))==0
+print('PASS: 18-term count and regrouping; nonlinear Hessian chain rule; time-shear wave operator and determinant; decaying static potential, double curl, Poisson source and both divergences')

@@ -10,13 +10,13 @@
 \newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 17}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 18}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of one hundred and eight of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first forty-eight scans of \texttt{philadelphia}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of one hundred and fourteen of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first fifty-four scans of \texttt{philadelphia}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -34,7 +34,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&108\\\hline
+Transcribed (draft)&114\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -3341,4 +3341,206 @@ change nor this density ansatz generates a physical
 interaction without an additional dynamical law.
 The proposed link to a field-derived metric remains an
 interesting research question, not a validated result.}
+\phscan{049}{049.jpeg}{An alternative route}
+The short heading reads \emph{jiný postup} (another procedure).
+The two handwritten steps are:
+\begin{enumerate}
+\item Choose some spacetime (a parenthetical sketch or
+qualification is crossed out).
+\item Calculate, or express, Maxwell's equations in it.
+\end{enumerate}
+No metric or resulting equations are specified on this page.
+\ed{This reverses the earlier inverse-coordinate proposal.
+For a specified Lorentzian metric $g$, one can formulate
+Maxwell's equations using differential forms
+\[
+ dF=0,\qquad d{*_{g}F}=\mathcal J,
+\]
+where $\mathcal J$ denotes the appropriately normalized
+current three-form. The Hodge star depends on $g$.
+This is a consistent forward problem, but a prescribed
+metric is an input rather than a derived gravitational
+field. Metric dynamics and physical sources would have
+to be provided to close the system.}
+\phscan{050}{050.jpeg}{Inhomogeneous and homogeneous vector-potential equations}
+Under \emph{Formulace}, two equations are labelled A and B:
+\[
+ \begin{aligned}
+ \text{A:}\quad
+ \Delta\mathbf A-\mu\varepsilon
+        \frac{\partial^2\mathbf A}{\partial t^2}
+       &=-\mu\mathbf J,\\
+ \text{B:}\quad
+ \Delta\mathbf A'-\mu\varepsilon
+        \frac{\partial^2\mathbf A'}{\partial t^2}&=0 .
+ \end{aligned}
+\]
+The arrow identifies $\mathbf J$ as the source determining
+the form of $\mathbf A$. The time derivative in B
+is overwritten. The author expands the spatial Laplacian
+into $x,y,z$ derivatives and then writes its component form
+\[
+ (A_i)_{xx}+(A_i)_{yy}+(A_i)_{zz}
+       -\mu\varepsilon(A_i)_{tt}=-\mu J_i .
+\]
+A note says that $J_i$ determines $A_i$, unlike the field
+components $E_i,H_i$ which depend on the potentials.
+The matching ansatz is approximately
+\[
+ A_i(x,y,z)=A_i'\bigl(f_1(x,y,z,t),
+ f_2(x,y,z,t),f_3(x,y,z,t)\bigr).
+\]
+The time argument on the left is absent and some of
+the right-hand arguments are overwritten.
+The stated goal is to find $f_1,f_2,f_3$ satisfying B.
+\ed{The potential equation is valid in Lorenz gauge in
+homogeneous flat media with the associated scalar-potential
+equation and compatible sources; boundary and initial
+conditions also matter. The electric field contains the
+scalar potential, and the magnetic field is a curl.
+A genuine invertible coordinate transformation of the
+Maxwell system cannot eliminate a nonzero current:
+$\Phi^*\mathcal J=0$ implies $\mathcal J=0$ on the
+corresponding image because $\Phi^*$ is invertible.
+Replacing the transformed wave operator by a new flat
+operator or changing the metric is a different equation,
+not a covariance identity.}
+\phscan{051}{051.jpeg}{Second-order chain rule, first part}
+The author starts with the chain rule for a function
+of the three spatial coordinates, suppressing the
+component index of $A$:
+\[
+ \frac{\partial A}{\partial x'}=
+ A_x\frac{\partial x}{\partial x'}+
+ A_y\frac{\partial y}{\partial x'}+
+ A_z\frac{\partial z}{\partial x'}.
+\]
+Next the derivative with respect to $x'$ is applied
+again. The original page contains six Hessian terms and
+their companion derivatives of the Jacobian factors
+(for differentiation through $x$ and $y$), with
+overwritten entries and a cropped right edge.
+Using $u=(x,y,z)$ and $v_i=\partial u_i/\partial x'$
+to condense the visible pattern:
+\[
+ \sum_{j=1}^{2}\sum_{i=1}^{3}
+ \left(A_{u_i u_j}v_iv_j+
+ A_{u_i}\frac{\partial v_i}{\partial u_j}v_j\right).
+\]
+The final three pairs continue on scan 052.
+\ed{This expansion includes the term missing in the
+earlier derivation on scan 045. With time fixed, a smooth
+invertible spatial coordinate map makes $v_i$ functions
+of $u$. Applying $\partial_{x'}=\sum_j v_j\partial_{u_j}$
+to the first derivative gives the full formula.
+If time also varies with $x'$, a fourth term is needed
+in the first derivative and in both index sums.
+These are scalar-component chain rules, not yet
+the transformation law for a vector potential.}
+\phscan{052}{052.jpeg}{Eighteen terms and their classification}
+The expansion continues with derivatives through the
+third coordinate $z$. With the notation of scan 051
+the final block has the pattern
+\[
+ \sum_{i=1}^{3}
+ (A_{u_i z}v_i v_3+
+ A_{u_i}\,\partial_z v_i\,v_3).
+\]
+The last derivative of $z_{x'}$ is rewritten after a
+crossed-out expression.
+Below the divider the author counts
+\emph{CELKEM 18} (18 in total) and groups the factors:
+\begin{enumerate}
+\item[A.] The three squares $v_1^2,v_2^2,v_3^2$.
+\item[B.] The three diagonal derivative products
+$(\partial_{u_i}v_i)v_i$.
+\item[C.] Six ordered off-diagonal products $v_i v_j$
+for $i\ne j$. The parenthesis distinguishes the first
+and second derivative factors.
+\end{enumerate}
+The final group D is on the next scan.
+\ed{The count is correct before collecting symmetric
+mixed derivatives: nine Hessian products and nine
+Jacobian-derivative products. For a $C^2$ scalar,
+$A_{u_i u_j}=A_{u_j u_i}$, hence the six off-diagonal
+Hessian products combine into three doubled terms.
+The nine derivative products also regroup into three
+coefficients of the gradient,
+$\sum_j(\partial_{u_j}v_i)v_j=\partial_{x'}^2 u_i$.
+The 18 terms are not 18 independent functions or
+constraints.}
+\phscan{053}{053.jpeg}{Off-diagonal Jacobian derivatives}
+Group D lists the remaining six mixed-coordinate
+derivatives of a Jacobian factor times another Jacobian
+factor. In the compact notation of scans 051--052, the
+intended pattern is
+\[
+  (\partial_{u_j}v_i)v_j,\qquad i\ne j .
+\]
+One repeated-looking numerator in the middle row is
+overwritten; the ordered-pair pattern above is an editorial
+reconstruction, not a claim that every handwritten index
+is correct. The rest of the page is blank.
+\ed{Putting all four groups together gives
+\[
+ \partial_{x'}^2 A
+ =v^T H_A v+\nabla A\cdot\partial_{x'}v.
+\]
+Time-dependent coordinates also modify the time derivative.
+For example $X=x+bt$, $T=t$ with constant $b$, and
+$A(x,t)=U(X,T)$, the scalar flat wave operator becomes
+\[
+ \left(\partial_x^2-c^{-2}\partial_t^2\right)A
+ =(1-b^2/c^2)U_{XX}-2bc^{-2}U_{XT}-c^{-2}U_{TT}.
+\]
+Thus retaining the original time derivative while
+transforming only the spatial part is generally inconsistent.
+This example is an invertible shear of flat spacetime,
+not a new physical geometry.}
+\phscan{054}{054-vytrzeno.jpeg}{Static inverse current and the curl identity}
+This is a torn-out page. After a crossed-out heading
+the notes write a Stokes-type integral
+\[
+ \iint\operatorname{rot}\mathbf A
+ =\oint\mathbf A\,d\ell
+ \quad\text{(followed by a question about residues)}
+\]
+with dot products and measures suppressed, and
+$\lim_{r\to\infty}\mathbf A=0$.
+The vector identity is
+\[
+ \operatorname{rot}\operatorname{rot}\mathbf A
+ =\operatorname{grad}\operatorname{div}\mathbf A
+ -\Delta\mathbf A.
+\]
+A possible procedure starts with
+$\Delta\mathbf A-c^{-2}\partial_t^2\mathbf A=-\mu_0\mathbf J$
+and the Lorenz gauge condition (LKP)
+$\operatorname{div}\mathbf A+\mu\varepsilon\,\partial_t\varphi=0$.
+For a static field the author sets $\partial_t\varphi=0$,
+hence $\operatorname{div}\mathbf A=0$, and also
+$\partial_t^2\mathbf A=0$. Since $\operatorname{rot}\mathbf A$
+is assumed known, the double curl is used to infer the
+source using the boxed relation
+\[
+ \Delta\mathbf A=-\mu_0\mathbf J .
+\]
+The final note restricts the ansatz to divergence-free
+potentials.
+\ed{This is a valid magnetostatic reconstruction for smooth
+fields in a suitable gauge:
+$\mathbf J=\mu_0^{-1}\operatorname{curl}\mathbf B$
+with $\mathbf B=\operatorname{curl}\mathbf A$.
+It automatically gives $\operatorname{div}\mathbf J=0$
+and $\operatorname{div}\mathbf B=0$, consistent with
+static charge conservation. The Stokes integral is
+$\int_\Sigma(\nabla\times\mathbf A)\cdot d\mathbf S
+=\oint_{\partial\Sigma}\mathbf A\cdot d\boldsymbol\ell$;
+complex residue calculus is not implied by this identity.
+Boundary conditions and a physically realizable source
+remain separate requirements. For example
+$\mathbf A=e^{-r^2/L^2}(-y,x,0)$ is a smooth decaying
+divergence-free ansatz (up to a dimensional prefactor);
+its inferred current obeys both curl-curl and Poisson
+forms. This is a mathematical example, not a device design.}
 \end{document}
