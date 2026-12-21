@@ -319,3 +319,28 @@ assert s.simplify(v_cross-2*cvel*eamp*damp/(eamp**2+damp**2))==0
 standing=dict(zip(list(evec)+list(dvec),[0,0,2*eamp,0,0,0]))
 assert S.subs(standing)==s.zeros(3,1) and s.simplify(U.subs(standing)-2*eps*eamp**2)==0
 print('PASS: unit streamline norm; static cylindrical and magnitude tangency; energy-flux gap identity; null plane wave; crossed-field gap and velocity; standing-wave counterexample')
+# Installment 16: phasor average, wave/background distinction and ray parameterization.
+aE,bE,aH,bH=[s.Matrix(s.symbols(prefix+'1:4',real=True)) for prefix in ('aE','bE','aH','bH')]
+qphase=s.symbols('qphase',real=True)
+Eph=aE+s.I*bE; Hph=aH+s.I*bH
+Er16=aE*s.cos(qphase)-bE*s.sin(qphase)
+Hr16=aH*s.cos(qphase)-bH*s.sin(qphase)
+average=Er16.cross(Hr16).applyfunc(lambda e:s.integrate(e,(qphase,0,2*s.pi))/(2*s.pi))
+assert (average-(Eph.cross(s.conjugate(Hph))).applyfunc(s.re)/2).applyfunc(s.simplify)==s.zeros(3,1)
+assert (s.conjugate(Eph).cross(Hph)).applyfunc(s.im)==-Eph.cross(s.conjugate(Hph)).applyfunc(s.im)
+# Plane wave perturbation in prescribed constant longitudinal B: same Maxwell equations.
+Bbase=s.Matrix([bx,0,0]); Btotal=Br+Bbase
+assert (curl(Btotal)-muP*epsP*Er.diff(tp)).applyfunc(s.simplify)==s.zeros(3,1)
+assert (curl(Er)+Btotal.diff(tp)).applyfunc(s.simplify)==s.zeros(3,1)
+assert s.simplify(sum(Btotal[i].diff(coords[i]) for i in range(3)))==0
+# Total flux differs from wave flux, despite unchanged fields of the perturbation.
+assert ((Er.cross(Btotal)-Er.cross(Br))/muP-Er.cross(Bbase)/muP).applyfunc(s.simplify)==s.zeros(3,1)
+assert s.simplify((Er.cross(Btotal)-Er.cross(Br))[1]-bx*om*ampl*s.sin(thetaP))==0
+# Example of time-dependent direction and varying speed.
+a16,O16,t16=s.symbols('a16 O16 t16',positive=True)
+path16=a16/O16*s.Matrix([s.sin(O16*t16),1-s.cos(O16*t16),0])
+assert (path16.diff(t16)-a16*s.Matrix([s.cos(O16*t16),s.sin(O16*t16),0])).applyfunc(s.simplify)==s.zeros(3,1)
+assert s.simplify(path16.diff(t16).dot(path16.diff(t16)))==a16**2
+center16=s.Matrix([0,a16/O16,0])
+assert s.trigsimp((path16-center16).dot(path16-center16))==a16**2/O16**2
+print('PASS: phasor mean and convention reversal; unchanged vacuum wave equations with static field; mixed flux; time-dependent unit direction, speed and circle radius')

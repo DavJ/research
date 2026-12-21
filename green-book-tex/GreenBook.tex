@@ -10,13 +10,13 @@
 \newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 15}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 16}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of ninety-six of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first thirty-six scans of \texttt{philadelphia}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of one hundred and two of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first forty-two scans of \texttt{philadelphia}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -34,7 +34,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&96\\\hline
+Transcribed (draft)&102\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -2933,4 +2933,193 @@ streamlines can be circles, with subluminal energy-flux
 velocity except at points satisfying the null-field conditions.
 Circulation of static energy flux does not demonstrate
 radiation or anomalous propagation.}
+\phscan{037}{037.jpeg}{Instantaneous and complex energy flux}
+The continuation of scan 036 suggests a nonlinear effect
+in energy propagation; a pencil note says it depends on
+the choice [last symbol unclear]. For complicated fields
+the author proposes numerical computation of the
+Poynting vector. The question is which vector to plot:
+\begin{enumerate}
+\item Instantaneous value
+$\mathbf p=\mathbf E\times\mathbf H$, characterizing
+energy flow at a given location and instant.
+The author explicitly asks whether energy really propagates
+at speed $c$, mentions group velocity, and distinguishes
+propagation of a wave from propagation of energy.
+\item Real and imaginary components (active and reactive
+power), requiring a phasor representation:
+\[
+ \widehat{\mathbf p}_{\mathrm{Re}}=
+ \tfrac12\operatorname{Re}(\widehat{\mathbf E}\times
+ \widehat{\mathbf H}^{*}),\qquad
+ \widehat{\mathbf p}_{\mathrm{Im}}=
+ \tfrac12\operatorname{Im}(\widehat{\mathbf E}\times
+ \widehat{\mathbf H}^{*}).
+\]
+A pencil question near the imaginary part asks about propagation.
+\item Both (a) and (b) can be expressed using $\mathbf A,\varphi$:
+\[
+ \mathbf p=\frac1\mu
+ \left(-\frac{\partial\mathbf A}{\partial t}
+       -\operatorname{grad}\varphi\right)
+ \times\operatorname{rot}\mathbf A.
+\]
+\end{enumerate}
+\ed{For real monochromatic fields represented by peak phasors
+with the same convention, the real complex flux equals the
+cycle average. The imaginary part is not an independent
+real energy-transport velocity; it changes sign under reversal
+of the phasor convention. Static fields must be included
+separately rather than treated as the same nonzero-frequency
+phasor. Quadratic cross terms in flux do not make the
+underlying linear Maxwell equations nonlinear.}
+\phscan{038}{038.jpeg}{Questioning the ray speed}
+Step 4: given $\mathbf p(x,y,z,t)$, numerically solve
+ the nonlinear ODE system in MATLAB from chosen starting
+points $(x_0,y_0,z_0,t_0)$ and plot trajectories (e.g. 2D sections). The author then raises question I: is the assumption
+that local energy propagates along the Poynting vector at
+speed $c$ correct? The note emphasizes that the uncertainty
+concerns the speed rather than the direction.
+
+A highlighted alternative assumes the energy travels at $c$
+in the original plane-wave direction and that this velocity
+component remains unchanged in an interacting field.
+A vector sketch adds a transverse component, giving
+$|\mathbf v|>c$, followed by a pencil objection that this
+would exceed light speed. The author asks whether spacetime
+curvature might be hidden in this apparent inconsistency.
+\ed{In a local inertial frame, if $v_x=c$ and any real
+transverse component is nonzero, then
+$|\mathbf v|^2=c^2+v_y^2+v_z^2>c^2$.
+A direction change of a vector of fixed norm $c$ instead
+requires $v_x<c$ (for forward motion). The contradiction
+refutes the simultaneous assumptions, not flat spacetime.
+The energy-flux velocity bound of scan 035 provides a
+consistent alternative where $U>0$. No derivation of a
+metric or of curvature follows from this vector sketch.}
+\phscan{039}{039.jpeg.jpeg}{Polarization and the proposed shortening of distance}
+Question II asks how the polarization of $\mathbf E$ and
+$\mathbf H$ relates to that of $\mathbf A$ (and $\varphi$).
+Below a divider the author speculates that spacetime
+curvature is hidden in the preceding contradiction.
+
+Two sketches compare (1) a plane wave traveling straight
+at $c$, with points 1 and 2 separated by $\Delta x$,
+and (2) a putative curved ray in an interacting field
+(IP), between points $1',2'$ with separation $\Delta x'$.
+The second sketch includes the question $t'=t$?
+The text assumes both paths must take the same time and
+both propagate at $c$, concluding that the second pair of
+points must be closer, i.e. a shortening of distance.
+It asks whether frequency and polarization matter.
+\ed{In a vacuum transverse plane wave, with convention
+$e^{i(\mathbf k\cdot\mathbf r-\omega t)}$, one may choose
+$\widehat\varphi=0$ and $\mathbf k\cdot\widehat{\mathbf A}=0$;
+then $\widehat{\mathbf E}=i\omega\widehat{\mathbf A}$ and
+$\widehat{\mathbf B}=i\mathbf k\times\widehat{\mathbf A}$.
+The potential itself is gauge-dependent.
+For fixed Euclidean endpoints, any differentiable path
+has length $L\ge|\mathbf r_2-\mathbf r_1|$ by the triangle
+inequality for integrals. At constant speed $c$,
+$T=L/c\ge |\mathbf r_2-\mathbf r_1|/c$.
+A genuine detour takes longer; imposing the same arrival
+time does not demonstrate a changed metric.
+Changing endpoints merely changes the comparison.}
+\phscan{040}{040.jpeg}{Speculative moving interaction field}
+The author conjectures that shortening depends on the
+choice of endpoints relative to the curvature, with the
+largest effect near the interacting field. The exclamation
+\emph{IT'S GREAT!} precedes a speculation labelled
+Philadelphia: a ship carrying the interacting field might
+become invisible by deflecting electromagnetic rays and
+might carry a shortened space along with it, arriving
+sooner. A small sketch shows a ship with a surrounding
+region and a direction arrow.
+The author explicitly leaves open whether time is the same
+with and without the interacting field. A boxed qualification
+argues that the supposed curvature should be treated
+differentially; it questions whether the speed of light
+would otherwise be consistent everywhere. The last note
+proposes a small local curvature carried along continuously.
+\ed{This is a historical hypothesis, not an observed effect.
+In fixed flat vacuum with prescribed sources, write
+$F=F_s+f$, $J=J_s+j$ for background and perturbation.
+The linear equations $dF=0$, $d{*F}=J$ give
+\[
+ df=0,\qquad d{*f}=j
+\]
+after subtracting the background equations.
+Here the Hodge star is fixed by the same Minkowski metric.
+For $j=0$ the wave satisfies the free vacuum equations
+independently of the static background; in particular a
+plane wave retains its wave vector. The total Poynting
+vector contains interference terms, but that is not
+deflection of the wave perturbation. Neither cloaking nor
+a spacetime shortcut is derived. A material response,
+nonlinear electrodynamics or dynamical metric would be
+additional physics, requiring independent equations and tests.}
+\phscan{041}{041.jpeg}{Autonomous flux field and finite steps}
+The heading says \emph{Vyskytuje se otázka} (a question arises).
+The author revisits the propagation speed assumed in the
+ray construction. A time-independent field might seem
+insensitive to this speed, but for a time-dependent field
+the resulting trajectory may change.
+For $\mathbf p=\mathbf p(x,y,z)$ the sketches show a
+curved path and a tangent displacement:
+\[
+ d\boldsymbol\ell=c\frac{\mathbf p}{|\mathbf p|}\,dt,
+ \qquad
+ dx=c\frac{p_x(x,y,z)}{|\mathbf p|}\,dt,
+ \quad dy=c\frac{p_y}{|\mathbf p|}\,dt,
+ \quad dz=c\frac{p_z}{|\mathbf p|}\,dt.
+\]
+The finite increment is written
+\[
+ \Delta x=c\frac{p_x(x,y,z)}{|\mathbf p(x,y,z)|}\Delta t.
+\]
+The closing note says that the speed determines how far
+one gets from the point during $dt$.
+\ed{The differential formula is the assumed ODE.
+The finite increment using only the initial field value
+is forward Euler, not an exact integral in a varying field.
+For a smooth nonvanishing autonomous direction field
+$\mathbf n(\mathbf r)$, all equations
+$\dot{\mathbf r}=a(\mathbf r,t)\mathbf n(\mathbf r)$
+with continuous positive speed $a$ and locally unique
+solutions trace the same oriented geometric curve,
+up to reparametrization. The speed affects the point
+reached in a given time and can affect finite-step error.
+For a time-dependent direction, this invariance need
+not hold.}
+\phscan{042}{042.jpeg}{Variable speed and the ray model}
+The author argues that even for $\mathbf p=\mathbf p(x,y,z)$,
+the field at the next point depends on the displacement,
+and therefore interprets $c$ as a multiplicative
+parameter in the ODE determining its solution.
+The note considers $c=f(x,y,z)$ and then the boxed
+generalized expression
+\[
+ d\boldsymbol\ell(x,y,z,t)=
+ c\,\frac{\mathbf p(x,y,z,t)}{|\mathbf p(x,y,z,t)|}\,dt,
+ \qquad c\ \text{possibly }c(x,y,z,t).
+\]
+The final paragraph asks which speed law is correct, noting
+that different solutions would imply different proposed
+curvatures. The author says that curvature should be
+treated locally and that a subsequent theory will be proposed.
+\ed{A position-dependent scalar speed in a frozen direction
+field does not itself change the geometric curve (scan 041).
+For a time-dependent direction field, consider
+$\mathbf n(t)=(\cos\Omega t,\sin\Omega t,0)$ and constant
+speed $a>0$, with $\mathbf r(0)=0$:
+\[
+ \mathbf r(t)=\frac a\Omega
+ (\sin\Omega t,1-\cos\Omega t,0),\qquad \Omega>0.
+\]
+This is a circle of radius $a/\Omega$: different speeds
+give different curves. This is an editorial mathematical
+counterexample, not a Maxwell solution or evidence for
+gravitational curvature. The vacuum electromagnetic
+energy-flux speed is $|\mathbf S|/U$, not an independently
+adjustable local speed of light.}
 \end{document}
