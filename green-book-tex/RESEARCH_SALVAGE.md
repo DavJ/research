@@ -41,4 +41,8 @@ Six wxMaxima documents:
 No standalone .m or .oct scripts found in this tracked tree (not a claim about other branches or ZIP contents). Also identified two .MCD Mathcad files and historical FFT/NMR C++ sources under thesis-1998; separate computational archive candidate.
 Maxima and Octave executables not found on PATH. Do not mark notebooks reproduced until audited; portable Python/SymPy or numerical translations are alternative checks, not native execution.
 
-Critical path: 41 scans not yet inspected in this triage, then complete transcript/edition and audit six notebooks. Do not prioritize unsupported exotic device claims. No new CI, no merge.
+Critical path: 34 scan paths not yet inspected in this triage, then complete transcript/edition and audit six notebooks. Do not prioritize unsupported exotic device claims. No new CI, no merge.
+
+## Quaternion follow-up — 2026-12-21
+
+Six distinct images visually reviewed plus one exact duplicate (7 formerly pending paths). See [QUATERNION_SALVAGE.md](QUATERNION_SALVAGE.md) and [quaternion_salvage_checks.py](quaternion_salvage_checks.py). Complete case classification of two reconstructed sign conventions; exact LC polynomial connection only under unit product normalization. Original complex-prefactor correction excludes orthogonal pure/pure branch; scalar/pure branch still yields phi at unit product. Local SymPy run PASS. No physical interpretation, no Lean/CI, no PDF update. Analytical coverage 127/161 scan paths (114 formal edition, 13 additional triaged including duplicate). Next: remaining 34 scan paths, then audit historical computational notebooks.
