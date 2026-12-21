@@ -118,3 +118,21 @@ expected=s.diag(-c**2+(H0*a)**2,a**2,a**2*s.sin(th)**2,
                 a**2*s.sin(th)**2*s.sin(p1)**2)
 assert (g-expected).applyfunc(s.trigsimp)==s.zeros(4)
 print('PASS: radial map spatial and time derivatives; projector idempotence, kernel, trace; induced closed cosmological metric')
+# Installment 7: constrained inverse, complex spiral and arc length.
+rate=s.symbols('rate',real=True)
+J=s.BlockMatrix([[s.ones(1,1),s.zeros(1,4)],[rate*nv,P]]).as_explicit()
+K=s.diag(1,P)
+assert (K*J-K).applyfunc(s.simplify)==s.zeros(5)
+assert (J*K-J).applyfunc(s.simplify)==s.zeros(5)
+alpha,beta,zeta,phi=s.symbols('alpha beta zeta phi',real=True)
+spiral=s.exp(alpha*zeta)*s.Matrix([s.cos(phi+beta*zeta),s.sin(phi+beta*zeta)])
+speed2=s.simplify(s.trigsimp(spiral.diff(zeta).dot(spiral.diff(zeta))))
+assert s.simplify(speed2-(alpha**2+beta**2)*s.exp(2*alpha*zeta))==0
+B,k=s.symbols('B k',positive=True)
+S=s.sqrt(1+B*s.exp(k*zeta))
+primitive=(2*S+s.log((S-1)/(S+1)))/k
+assert s.simplify(s.diff(primitive,zeta)-S)==0
+velocity=spiral.diff(zeta)
+acceleration=velocity.diff(zeta)
+assert s.simplify(s.trigsimp(velocity[0]*acceleration[1]-velocity[1]*acceleration[0])-beta*speed2)==0
+print('PASS: constrained generalized inverse (two identities); spiral speed; arc-length primitive; tangent phase rate')

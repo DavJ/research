@@ -7,13 +7,13 @@
 \newcommand{\subscan}[3]{\clearpage\section*{Scan #1/#2: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1/#2.jpeg}{\texttt{metric-tensor/#1/#2.jpeg}}\par\medskip\normalsize}
 \newcommand{\coscan}[3]{\clearpage\section*{Cosmology scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/metricky_tensor_rozpinajici_se_vesmir/#2.jpeg}{\texttt{expanding-universe/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 6}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 7}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of forty of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; 001--006 and the separate 005 (2) in the expanding-universe subdirectory. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of forty-six of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -31,7 +31,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&40\\\hline
+Transcribed (draft)&46\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -1102,4 +1102,177 @@ was prescribed in the original coordinates and is not generally
 exponential in proper time. Degeneracy at $|\dot a|=c$ is not by itself
 a physical-singularity theorem. This kinematic construction provides
 a concrete rank-reduction benchmark for later research.
+
+\coscan{008}{008}{Attempted inverse Jacobian}
+With $a=e^{H_0t}$ and $\mathbf u=(x,y,z,w)^T$, the sheet
+labels a matrix $J^{-1}$ and gives the following formal array:
+\[
+ a^2\begin{bmatrix}
+ J_{11}/a^2&J_{12}&J_{13}&J_{14}&J_{15}\\
+ J_{21}/(H_0a^2x)&J_{22}/(a^2-x^2)&J_{23}/xy&J_{24}/xz&J_{25}/xw\\
+ J_{31}/(H_0a^2y)&J_{32}/xy&J_{33}/(a^2-y^2)&J_{34}/yz&J_{35}/yw\\
+ J_{41}/(H_0a^2z)&J_{42}/xz&J_{43}/zy&J_{44}/(a^2-z^2)&J_{45}/zw\\
+ J_{51}/(H_0a^2w)&J_{52}/wx&J_{53}/wy&J_{54}/wz&J_{55}/(a^2-w^2)
+ \end{bmatrix}.
+\]
+Several exponents and factors are overwritten; the powers of $a$
+are read in accordance with the preceding sheet. The off-diagonal
+denominators are written without minus signs.
+\ed{This is not a valid general matrix-inversion algorithm.
+The $J_{ij}$ above are unspecified, and the rank-four map
+of scan 006 admits no ordinary five-by-five inverse.
+For the output-by-input convention on $\rho=a$, write
+$J=\left[\begin{smallmatrix}1&0\\v\mathbf n&P\end{smallmatrix}\right]$,
+where $v=\dot a$. An editorial generalized inverse is
+\[
+ K=\begin{bmatrix}1&0\\0&P\end{bmatrix},
+ \qquad KJ=K,\quad JK=J,\quad JKJ=J,\quad KJK=K.
+\]
+It recovers the time and tangential components, not the lost radial
+component. It need not be the Moore--Penrose inverse. The formula
+assumes the unit-radius constraint in normalized variables.}
+\coscan{009}{009}{Normalized form of the Jacobian}
+The columns are labelled $\partial T/\partial x_i$,
+$\partial X/\partial x_i$, through $\partial W/\partial x_i$;
+the printed row convention is thus the transpose of the usual one.
+The upper matrix has first row
+$(1,H_0x,H_0y,H_0z,H_0w)$ and first column $(1,0,0,0,0)^T$.
+The spatial block is $I_4-\mathbf u\mathbf u^T/a^2$.
+The substitution at the centre reads
+\[
+ x'=x/a,\qquad y'=y/a,\qquad R=H_0a ,
+\]
+with analogous primed variables for $z,w$ in the lower array.
+\[
+ J_{\rm ms}=
+ \begin{bmatrix}
+ 1&Rx'&Ry'&Rz'&Rw'\\
+ 0&1-x'^2&-y'x'&-z'x'&-w'x'\\
+ 0&-x'y'&1-y'^2&-z'y'&-w'y'\\
+ 0&-x'z'&-y'z'&1-z'^2&-w'z'\\
+ 0&-x'w'&-y'w'&-z'w'&1-w'^2
+ \end{bmatrix}.
+\]
+\ed{Here the symbol $R$ denotes a rate, not the radius of scan 001.
+For $\rho=a$, the normalized vector $\mathbf n=(x',y',z',w')^T$
+has unit norm and the spatial block is exactly $P=I_4-\mathbf n\mathbf n^T$.
+The normalization makes the radial null direction explicit.}
+\coscan{010}{010}{Complex spiral and expansion rate}
+Using $j^2=-1$, the initial line is approximately
+\[
+ z=\xi+j\eta=e^{(\alpha\pm j\beta)\zeta}e^{j\varphi_0}.
+\]
+For an expanding distance $D$, the sheet writes
+\[
+ \frac{dD}{dt}=D_0H_0 e^{H_0t}e^{-H_0t_0},\qquad t_0=0,
+\]
+\[
+ \left|\frac{dz}{d\zeta}\right|
+ =e^{(\alpha^2+\beta^2)\zeta/2}\sqrt{\alpha^2+\beta^2}.
+\]
+Matching prefactors and exponents is recorded as
+\[
+ \sqrt{\alpha^2+\beta^2}=D_0H_0,\qquad
+ \frac{\alpha^2+\beta^2}{2}=H_0,\qquad
+ \beta^2=2H_0-\alpha^2.
+\]
+Then $D_0^2H_0^2=2H_0$ leads to the boxed
+$H_0=2/D_0^2$. The lower lines repeat the squared-prefactor
+and exponent comparisons; their left sides appear to denote
+squared derivatives, though the placement of the squares is ambiguous.
+\ed{For real $\alpha,\beta,\zeta$ the actual derivative modulus
+is $\sqrt{\alpha^2+\beta^2}e^{\alpha\zeta}$.
+The written exponent does not follow from the complex exponential.
+The boxed result follows algebraically from the two written matching
+assumptions when $H_0\ne0$, but is not a physical Hubble-rate prediction:
+the coordinate identification and units have not been established.}
+\coscan{011}{011}{Arc length and reparametrization integral}
+An upper crossed-out derivative appears next to $e^{j\varphi_0}$.
+Put $k=(\alpha^2+\beta^2)/2$ for the exponent as written.
+The main equations read
+\begin{align*}
+ dt&=\sqrt{dz^2+d\zeta^2}=d\zeta\sqrt{1+e^{k\zeta}},\\
+ \frac{dD}{dt}&=D_0H_0e^{H_0(t-t_0)},\\
+ \frac{dD}{d\zeta}&=\sqrt{1+e^{k\zeta}}D_0H_0e^{H_0(t-t_0)},\\
+ t-t_0&=\int_{\zeta_0}^{\zeta}\sqrt{1+e^{ks}}\,ds.
+\end{align*}
+Here the integral dummy variable is editorial. A substitution
+$u=(1+e^{k\zeta})^{3/2}$ is circled, and
+$du=\tfrac32\sqrt{1+e^{k\zeta}}ke^{k\zeta}d\zeta$ appears below.
+The attempted antiderivative contains terms
+$\tfrac{4}{3(\alpha^2+\beta^2)}\int(u^{2/3}-1)du$
+and $\tfrac{4}{5(\alpha^2+\beta^2)}[u^{5/3}-u]$
+(the notation is partly overwritten).
+\ed{The substitution requires division by $u^{2/3}-1$, not
+multiplication. In fact, for real $k\ne0$, define
+$S=\sqrt{1+e^{k\zeta}}>1$. A correct primitive of the
+written integrand is
+\[
+ F(\zeta)=\frac1k\left(2S+\ln\frac{S-1}{S+1}\right).
+\]
+The definite time increment is $F(\zeta)-F(\zeta_0)$.
+A Euclidean arc-length construction would use $|dz|^2$, not
+the complex-valued $dz^2$; see the corrected exponent on scan 013.
+It is not a derivation of Lorentzian proper time.}
+\coscan{012}{012}{Spiral sketch and competing parameter relations}
+A sketch shows a tapered circular surface with an axial line.
+The upper calculation repeats
+\[
+ z=e^{(\alpha\pm j\beta)\zeta}e^{j\varphi_0},
+ \qquad z'=(\alpha\pm j\beta)z.
+\]
+It attempts a product with the complex conjugate, followed by
+$|z'|=e^{(\alpha^2+\beta^2)\zeta/2}\sqrt{\alpha^2+\beta^2}$.
+On the right is the expansion law
+\[
+ D=D_0e^{H_0(t-t_0)},\qquad \dot D=D_0H_0e^{H_0(t-t_0)}.
+\]
+A middle group of tentative relations reads
+\[
+ H_0=\alpha,\quad D_0e^{-H_0t_0}=\sqrt{\alpha^2+\beta^2},
+ \quad (\alpha^2+\beta^2)/2=H_0.
+\]
+For $t_0=0$ the sheet obtains $D_0^2=H_0^2+\beta^2$,
+and $\beta=\sqrt{D_0^2-H_0^2}$.
+The lower part contains crossed and alternative algebra,
+including $t\sim\zeta^2$, $\sqrt{\alpha^2+\beta^2}=D_0$,
+$\beta^2=D_0^2-\alpha^2$, and a final expression resembling
+$\alpha^2=(2H_0+D_0^2)/2$. Several signs are unclear.
+\ed{For the stated trajectory,
+$e^{(\alpha+j\beta)\zeta}e^{(\alpha-j\beta)\zeta}
+=e^{2\alpha\zeta}$, not an exponential of the squared modulus
+of $\alpha+j\beta$. The various matching relations on the sheet
+are not mutually justified. Even if $t=\zeta$, matching $|z'|$
+to $\dot D$ requires $D_0H_0$ (for positive $H_0$), not $D_0$.
+An identification of units and a dynamical law remain absent.}
+\coscan{013}{013}{Corrected complex spiral speed and tangent phase}
+The drawings show axes $\xi,\eta,\zeta$, a circular section
+and a tapered surface. The initial point is $z_0=e^{j\varphi_0}$.
+The sheet writes
+\[
+ z(\zeta)=e^{(\alpha\pm j\beta)\zeta}e^{j\varphi_0},\qquad
+ \frac{dz}{d\zeta}=e^{j\varphi_0}(\alpha\pm j\beta)
+ e^{(\alpha\pm j\beta)\zeta}.
+\]
+The finite-difference calculation is
+\begin{align*}
+ dl(\zeta)&=|z(\zeta)-z(\zeta+d\zeta)|\\
+ &=e^{\alpha\zeta}|1-e^{(\alpha\pm j\beta)d\zeta}|,\\
+ |dz|&=\sqrt{\alpha^2+\beta^2}e^{\alpha\zeta}d\zeta,\\
+ \frac{du}{d\zeta}&=\sqrt{1+(\alpha^2+\beta^2)e^{2\alpha\zeta}} .
+\end{align*}
+The lower phase formulas appear to read
+$d\varphi/d\zeta=\varphi_0+\arg(\alpha\pm j\beta)+\beta\zeta$
+and $d\varphi=C\,d\zeta+\beta\zeta\,d\zeta$.
+\ed{The speed and axial arc-length formula on this sheet are correct
+for increasing $\zeta$ and Euclidean geometry.
+For $\lambda=\alpha+j\beta\ne0$, the unwrapped tangent angle is
+$\varphi_{\rm tan}=\varphi_0+\arg\lambda+\beta\zeta$,
+so its derivative is $\beta$, not the angle itself.
+The sign reverses for the conjugate branch.
+The arc-length primitive of scan 011 generalizes with
+$S=\sqrt{1+B e^{k\zeta}}$, $B=\alpha^2+\beta^2$, $k=2\alpha$.
+For $\alpha=0$, the speed is constant and integration is linear.
+This establishes an exact geometric spiral model,
+not a cosmological evolution law.}
 \end{document}
