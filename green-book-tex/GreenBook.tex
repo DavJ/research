@@ -10,13 +10,13 @@
 \newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 13}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 14}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of eighty-four of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first twenty-four scans of \texttt{philadelphia}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of ninety of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first thirty scans of \texttt{philadelphia}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -34,7 +34,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&84\\\hline
+Transcribed (draft)&90\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -2522,4 +2522,216 @@ of local energy redistribution, with no net cycle-averaged
 transverse transport in this model. This gives a precise
 baseline against which any proposed nonlinear extension
 must be tested.
+
+\phscan{025}{025.jpeg}{Plane wave and static magnetic field}
+The second example considers a static magnetic field and a
+plane wave, with a note about spherical symmetry.
+The static potential is
+\[
+ \mathbf A_N=A_1\mathbf e_x+A_2\mathbf e_y+A_3\mathbf e_z,
+ \quad \partial_t\mathbf A_N=0,\quad\nabla\varphi=0 .
+\]
+The usual curl is expanded into $B_x,B_y,B_z$.
+For the forward wave polarized along $z$, with amplitude $a=|A_z^+|$,
+$\theta=\omega t-\alpha x$, the determinant appears as
+\[
+ \mathbf p=\frac1\mu
+ \begin{vmatrix}
+ \mathbf e_x&\mathbf e_y&\mathbf e_z\\
+ 0&0&-j\omega a e^{j\theta}\\
+ B_x&B_y+j\alpha a e^{-j\theta}&B_z
+ \end{vmatrix}.
+\]
+The last row mixes a static field with a conjugated wave factor.
+The handwritten components are approximately
+\[
+ p_x=-\omega\alpha a^2-j\omega a B_y e^{j\theta},\quad
+ p_y=j\omega a B_x e^{j\theta},\quad p_z=0.
+\]
+Signs are partly overwritten; the $1/\mu$ prefactor is not
+repeated in the component equations.
+\ed{Direct expansion of the written determinant reverses the signs
+of the two static-wave cross terms, but retains the negative
+wave-only term.
+For the real fields from scan 020 and a prescribed static field
+$\mathbf B_s$, the instantaneous flux is instead
+\[
+ \mathbf p=\frac{\omega a\sin\theta}{\mu}
+ \bigl[(ka\sin\theta-B_y)\mathbf e_x+B_x\mathbf e_y\bigr].
+\]
+The cross terms again average to zero over a full period.
+A static magnetic field by itself does not make this linear
+vacuum plane wave change its mean propagation direction.}
+\phscan{026}{026.jpeg}{Attempted spherical magnetic field}
+The heading says \emph{pozadavek -- sfericky magneticke pole}
+(requirement: a spherically symmetric magnetic field),
+so that a wave from every direction behaves identically.
+The sheet proposes the analogy to the field of a point electric
+charge:
+\[
+ B_x=b_xx/r^3,\qquad B_y=b_yy/r^3,\qquad B_z=b_zz/r^3,
+ \qquad r=\sqrt{x^2+y^2+z^2}.
+\]
+The powers in several radicals are written ambiguously; the
+$r^{-3}$ reading agrees with the subsequent differentiation.
+A sketch shows outward arrows from a point.
+A note asks whether this is nonsense. The curl equations
+for an unknown vector potential are written
+\[
+ A_{3,y}-A_{2,z}=B_x,\quad
+ A_{1,z}-A_{3,x}=B_y,\quad
+ A_{2,x}-A_{1,y}=B_z .
+\]
+The author asks how to generate such a field, by recovering
+the vector potential $\mathbf A$ or its current source $\mathbf j$.
+\ed{A necessary local condition for any smooth magnetic field
+of the form $\nabla\times\mathbf A$ is $\nabla\cdot\mathbf B=0$.
+For the proposed diagonal coefficients,
+\[
+ \nabla\cdot\mathbf B=
+ \frac{(b_x+b_y+b_z)r^2-3(b_xx^2+b_yy^2+b_zz^2)}{r^5}.
+\]
+For this to vanish at every nonzero point, evaluating along
+the three coordinate axes gives $b_x=b_y=b_z=b$.
+The isotropic field $b\,\mathbf r/r^3$ is locally divergence-free
+away from the origin, but has a global flux obstruction,
+analyzed on scan 029. Unequal coefficients generally violate
+even the local condition.}
+\phscan{027}{027.jpeg}{Recovering current from the vector potential}
+At the top the manuscript writes an integral form of Stokes's
+theorem, approximately
+\[\iint\operatorname{rot}\mathbf A=\oint\mathbf A\,dl,\]
+and a boundary condition
+$\lim_{r\to\infty}\mathbf A=0$.
+Then comes the identity
+\[
+ \operatorname{rot}\operatorname{rot}\mathbf A
+ =\operatorname{grad}\operatorname{div}\mathbf A-\Delta\mathbf A .
+\]
+The author proposes recovering the current density from
+\[
+ \Delta\mathbf A-\frac1{c^2}\partial_t^2\mathbf A=-\mu_0\mathbf j,
+ \qquad \operatorname{div}\mathbf A+
+ \varepsilon\mu\partial_t\varphi=0 .
+\]
+The latter is labelled Lorentz calibration condition (LKP).
+For a static magnetic field the sheet sets
+$\partial_t\varphi=0$, so $\operatorname{div}\mathbf A=0$,
+and also $\partial_t^2\mathbf A=0$. The boxed result is
+\[
+ \Delta\mathbf A=-\mu_0\mathbf j.
+\]
+The lower text notes that many different potentials can
+produce the same curl, and proposes restricting the
+solutions to those satisfying the calibration condition.
+\ed{Here the usual name is Lorenz gauge.
+The curl-curl identity and static reduction are correct for
+smooth fields. Gauge transformations
+$\mathbf A\mapsto\mathbf A+\nabla\chi$ preserve the curl;
+in the static divergence-free gauge, residual transformations
+must satisfy $\Delta\chi=0$. Boundary and regularity
+conditions matter for uniqueness.
+The integral equation requires the oriented surface element
+$d\mathbf S$ and its boundary line element $d\boldsymbol\ell$.
+A potential with the stated decay is not automatically
+guaranteed for an arbitrarily prescribed magnetic field.}
+\phscan{028}{028.jpeg}{Curl of the proposed anisotropic field}
+Continuing scan 027, the text uses the gauge condition to
+obtain, for static fields,
+\[
+ \operatorname{rot}\mathbf B
+ =\operatorname{rot}\operatorname{rot}\mathbf A
+ =-\Delta\mathbf A .
+\]
+It then inserts the spherical-field ansatz into a negative curl
+determinant and obtains
+\[
+ \Delta\mathbf A=
+ \frac{3}{r^5}\left[
+ (b_z-b_y)yz\,\mathbf e_x+
+ (b_x-b_z)xz\,\mathbf e_y+
+ (b_y-b_x)xy\,\mathbf e_z\right].
+\]
+The heading describes determination of the Laplacian of the
+static vector potential and then the current density.
+\ed{The displayed algebra equals $-\nabla\times\mathbf B$.
+A formal current can always be calculated as
+$\mathbf j_{\rm formal}=\mu_0^{-1}\nabla\times\mathbf B$,
+but this cannot establish existence of $\mathbf A$.
+For unequal $b_i$, the divergence condition in scan 026 fails.
+Thus the calculation of a curl alone is insufficient to
+solve the magnetostatic inverse problem. A valid candidate
+must satisfy both $\nabla\times\mathbf B=\mu_0\mathbf j$
+and $\nabla\cdot\mathbf B=0$.}
+\phscan{029}{029.jpeg}{Symmetry and recognition of a monopole}
+The author observes that $b_x=b_y=b_z$ implies the boxed
+$\Delta\mathbf A=0$ and $\mathbf j=0$, and asks how the field
+could then be made without a current.
+A quasi-spherical alternative (from only one direction) sets
+$b_z=0$, $b_x=b_y$ and gives
+\[
+ \mathbf j=\frac{3}{\mu_0r^5}
+ (-b_y yz\,\mathbf e_x+b_xxz\,\mathbf e_y).
+\]
+There are notes about one polarization and the challenge
+of realizing the current distribution.
+A pencil annotation headed \emph{mnohem pozdejsi pozn}
+(much later note) is dated 1.9.2013.
+It discusses rotations of the coordinate axes and requires
+the resulting vector to have the same form. Among the written
+relations are
+$(b_z-b_y)yz=(b_x-b_z)xz$ and
+$(b_x-b_z)xz=-(b_z-b_y)yz$, followed by
+$b_x=b_y=b_z$. The final annotation explicitly recognizes
+the proposed field as a magnetic monopole analogous to a point charge.
+\ed{The later monopole observation is mathematically decisive.
+For $b_x=b_y=b_z=b$, the field
+$\mathbf B=b\,\mathbf r/r^3$ has
+\[
+ \int_{S_R}\mathbf B\cdot d\mathbf S=4\pi b
+\]
+for every sphere of radius $R>0$.
+If a smooth, single-valued $\mathbf A$ existed on a neighborhood
+of the entire sphere with $\mathbf B=\nabla\times\mathbf A$,
+Stokes's theorem on the closed surface would instead give zero.
+Hence such a global potential is impossible for $b\ne0$.
+In distributional notation the divergence is
+$4\pi b\,\delta^{(3)}(\mathbf r)$.
+This obstruction is independent of taking the curl away
+from the origin; vanishing curl there does not rule out
+a singular source or global topological flux.
+This is a mathematical monopole ansatz, not evidence that
+a physical monopole was observed.}
+\phscan{030}{030.jpeg}{Static crossed fields}
+The heading proposes a point charge and a static magnetic field
+only in the $B_x$ direction. The potential is
+$\varphi=Q/(4\pi\varepsilon_0r)$. The next line writes
+$\nabla\varphi=Q\mathbf r/(4\pi\varepsilon_0r^3)$,
+omitting the actual minus sign. Then
+\[
+ \mathbf B=\operatorname{rot}\mathbf A
+ =\frac{b_xx}{\sqrt{(x^2+y^2+z^2)^2}}\,\mathbf e_x
+ =B_x\mathbf e_x .
+\]
+The exponent of the denominator is unclear (it looks like 2
+rather than the 3 of the previous field). The Poynting
+determinant uses the positive electric Coulomb row and the
+magnetic row $(B_x,0,0)$, yielding
+\[
+ \mathbf p=\frac{QB_x}{4\pi\varepsilon_0\mu_0r^3}
+              (z\mathbf e_y-y\mathbf e_z).
+\]
+A lower sketch shows the three coordinate axes.
+\ed{The electric row is $-\nabla\varphi$, not $\nabla\varphi$.
+The final cross-product expression is correct for the specified
+local field. For a uniform prescribed $B_x$ it describes
+azimuthal static energy flux about the $x$ axis, with
+$\mathbf p\cdot\mathbf e_x=0$ and
+$\mathbf p\cdot\mathbf r=0$. The flux is divergence-free
+away from the charge and does not imply outgoing radiation.
+A field purely in the $x$ direction with $B_x$ depending on $x$
+is generally not divergence-free; the manuscript's proposed
+nonuniform field would require additional components or modified
+magnetic-source equations. The uniform-field example is
+an editorial consistent replacement, not the written ansatz.}
 \end{document}

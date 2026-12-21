@@ -273,3 +273,22 @@ crossP=Es.cross(Br)/muP
 crossU=epsP*Es.dot(Er)
 assert s.simplify(crossU.diff(tp)+sum(crossP[i].diff(coords[i]) for i in range(3)))==0
 print('PASS: real flux components; full-period mean; static curl; wave Ampere relation; local cross-energy continuity')
+# Installment 14: static magnetic fields and global monopole obstruction.
+bx,by,bz=s.symbols('bx by bz',real=True)
+Bdiag=s.Matrix([bx*xp,by*yp,bz*zp_])/rph**3
+divB=sum(Bdiag[i].diff(coords[i]) for i in range(3))
+expected_div=((bx+by+bz)*rph**2-3*(bx*xp**2+by*yp**2+bz*zp_**2))/rph**5
+assert s.simplify(divB-expected_div)==0
+expected_curl=-3*s.Matrix([(bz-by)*yp*zp_,(bx-bz)*xp*zp_,(by-bx)*xp*yp])/rph**5
+assert (curl(Bdiag)-expected_curl).applyfunc(s.simplify)==s.zeros(3,1)
+assert s.simplify(divB.subs({by:bx,bz:bx}))==0
+ang1,ang2=s.symbols('ang1 ang2',real=True)
+Rm=s.symbols('Rm',positive=True)
+# Sphere radial flux integrand: (b/R^2) R^2 sin(theta).
+assert s.integrate(bx*s.sin(ang1),(ang1,0,s.pi),(ang2,0,2*s.pi))==4*s.pi*bx
+Buniform=s.Matrix([bx,0,0])
+pstatic=Es.cross(Buniform)/muP
+assert s.simplify(pstatic.dot(s.Matrix([xp,yp,zp_])))==0
+assert s.simplify(sum(pstatic[i].diff(coords[i]) for i in range(3)))==0
+assert s.simplify(Bdiag[0].diff(xp)-bx*(rph**2-3*xp**2)/rph**5)==0
+print('PASS: diagonal-field divergence and curl; isotropic vacuum divergence; sphere flux; static azimuthal flux and divergence; longitudinal field divergence')
