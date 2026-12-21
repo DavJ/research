@@ -8,14 +8,15 @@
 \newcommand{\coscan}[3]{\clearpage\section*{Cosmology scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/metricky_tensor_rozpinajici_se_vesmir/#2.jpeg}{\texttt{expanding-universe/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\wavescan}[2]{\clearpage\section*{Wave packet scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/hyperspace-waves-packets/#1.jpeg}{\texttt{hyperspace-waves-packets/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
+\newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 9}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 10}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of sixty of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of sixty-six of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first six scans of \texttt{philadelphia}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -33,7 +34,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&60\\\hline
+Transcribed (draft)&66\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -1698,4 +1699,215 @@ self-impedance, loss, radiation or distributed electromagnetic
 dynamics consistent with energy conservation.
 The pure-delay pole structure is mathematically useful;
 it is not evidence for nonlocal energy transfer.
+
+\phscan{001}{001.jpeg}{Poynting vector in potentials}
+The upper pencil lines start with the curl of the vector potential:
+\[
+ \mathbf B=\operatorname{rot}\mathbf A
+ =\begin{vmatrix}
+ \mathbf i&\mathbf j&\mathbf k\\
+ \partial_x&\partial_y&\partial_z\\
+ A_1&A_2&A_3
+ \end{vmatrix}.
+\]
+The two readable components are
+$(\partial_yA_3-\partial_zA_2)\mathbf i+
+(\partial_zA_1-\partial_xA_3)\mathbf j$; the expansion is incomplete.
+The lower ink section labels the energy-flow vector and writes
+\[
+ \mathbf p=\mathbf E\times\mathbf H
+ =(-\partial_t\mathbf A-\operatorname{grad}\varphi)
+ \times\frac{1}{\mu}\operatorname{rot}\mathbf A .
+\]
+An arrow marks the time derivative as related to induction, and
+$A_4$ is written above $\varphi$. A boxed Czech note emphasizes
+nonlinearity. Another note appears to say that the result depends
+on the distribution of $\mathbf A$ in four-dimensional space.
+The determinant below is written with an overall minus sign
+and with the curl row reversed:
+\[
+ \mathbf p=-\frac1\mu
+ \begin{vmatrix}
+ \mathbf i&\mathbf j&\mathbf k\\
+ -A_{1,t}-A_{4,x}&-A_{2,t}-A_{4,y}&-A_{3,t}-A_{4,z}\\
+ A_{2,z}-A_{3,y}&A_{3,x}-A_{1,z}&A_{1,y}-A_{2,x}
+ \end{vmatrix}.
+\]
+The component expansion at the bottom contains crossed-out,
+unfinished and repeated terms, including a duplicated $\mathbf k$.
+\ed{The determinant is consistent: the reversed curl row cancels
+the outer minus. The Poynting vector is bilinear in the fields,
+not evidence for nonlinear Maxwell equations. For two field
+solutions, its cross-terms describe interference. Under
+$\mathbf A\mapsto\mathbf A+\nabla\chi$,
+$\varphi\mapsto\varphi-\partial_t\chi$, both fields and
+$\mathbf p$ are unchanged. The potentials alone are gauge dependent.}
+\phscan{002}{002.jpeg}{Plane wave and ray coordinates}
+The heading reads \emph{Jak odchylit paprsek elmag. pole
+(vytvorenim svetelneho tunelu)} (how to deflect an electromagnetic
+beam by creating a light tunnel).
+The first paragraph proposes a compact wave equation for potentials:
+\[
+ \partial_x^2 A_i+\partial_y^2 A_i+\partial_z^2 A_i
+ -\varepsilon\mu\partial_t^2 A_i=-\mu j_i,\quad i=1,\ldots,4.
+ \tag{1}
+\]
+It defines $A_1,A_2,A_3$ as the vector potential components,
+$A_4=\varphi$, $\mathbf B=\operatorname{rot}\mathbf A$,
+$\mathbf E=-\partial_t\mathbf A-\operatorname{grad}\varphi$,
+and $j_1,j_2,j_3$ as current-density components.
+The fourth source appears as $j_4=-\rho/\varepsilon_0$;
+the subscript and sign are faint. $\rho$ is charge density.
+The left margin cites a physics text (page 97 and equations
+resembling (5.8.4), (5.8.5)).
+\par\medskip
+Section (1.1) considers a plane wave travelling along $x$ in
+free space. It gives
+\[
+ \partial_x^2 A_i-\varepsilon\mu\partial_t^2 A_i=0
+ \tag{1.1}
+\]
+and straight ray trajectories
+$x=u,\quad y=v=\mathrm{const}_1,\quad z=w=\mathrm{const}_2$.
+A sketch shows the parallel rays labelled by $v,w$ and the
+parameter $u$ tracing positions along a ray.
+\ed{In a homogeneous medium and Lorenz gauge, the scalar-potential
+source equation is
+$(\Delta-\varepsilon\mu\partial_t^2)\varphi=-\rho/\varepsilon$.
+To use the common $-\mu j_i$ convention with $A_4=\varphi$,
+one needs $j_4=\rho/(\varepsilon\mu)$; the manuscript's
+fourth source is not consistent with that convention.
+The plane-wave reduction also requires the appropriate gauge
+and electromagnetic source constraints.}
+\phscan{003}{003.jpeg.jpeg}{Generator and field superposition}
+Section (1.2) proposes describing a deflected field produced
+by a generator with a general space-time distribution of
+$\mathbf j=(j_1,j_2,j_3,j_4)$. The deflected potential is $A'_i$:
+\[
+ (\Delta-\varepsilon\mu\partial_t^2)A'_i=-\mu j_i
+ \tag{1.2.1}
+\]
+with
+\[
+ A'_i=A_i+A_{ai}.
+\]
+Here $A_i$ is the undisturbed free field and $A_{ai}$ the field
+due to the generator. The text correctly observes the linearity
+of equation (1) and writes an equation for $A_{ai}$:
+\[
+ \Delta A_{ai}-\varepsilon\mu\partial_t^2 A_{ai}=-\mu j_i.
+\]
+(The lower time derivative is difficult to read, and is
+typeset in the form of the preceding wave equation.)
+The author notes that neither $A_{ai}$ nor $j_i$ is known.
+A closing Czech paragraph considers a region with $A'_i=0$
+and a generator producing an opposite field, then asks whether
+such cancellation can be realized over a wider frequency band
+and what could be done about the superposition principle.
+Some prose is overwritten.
+\ed{The addition and subtraction of solutions are legitimate for
+a prescribed linear wave operator. Cancellation of physical fields
+in a chosen region can occur by interference, but that does not
+by itself imply bending of the original rays or elimination of
+energy everywhere. A condition on the potential alone is not a
+gauge-invariant physical specification. The inverse-source problem
+also requires boundary conditions and conservation of charge.}
+\phscan{004}{004.jpeg}{Lorentz transformation and linearity}
+The handwritten heading asks how to overcome the superposition
+principle and considers Lorentz transformations as a possible
+origin of nonlinearity. With $\beta=v/c$ the page writes
+\[
+ x'=\frac{x-vt}{\sqrt{1-\beta^2}},\qquad
+ t'=\frac{t-vx/c^2}{\sqrt{1-\beta^2}},
+\]
+and the inverse
+\[
+ x=\frac{x'+vt'}{\sqrt{1-\beta^2}},\qquad
+ t=\frac{t'+vx'/c^2}{\sqrt{1-\beta^2}}.
+\]
+For constant $v$ it notes that $\partial x'/\partial x$ and
+$\partial t'/\partial x$ are constants; the latter is written
+with a positive $v/c^2$ numerator despite the forward formula.
+The chain rule is recorded as
+\[
+ \partial_x A_i=(\partial_{x'} A_i)\partial_x x'
+                  +(\partial_{t'} A_i)\partial_x t'.
+\]
+The author concludes that no nonlinearity in the vector wave
+equation seems to arise when $\mu,\varepsilon$ are constant.
+The lower paragraph suggests $v=f(t,x)$ and spatially varying
+motion relative to the frame of the desired deflected field.
+\ed{The forward derivative is
+$\partial_x t'=-\gamma v/c^2$, not positive.
+For constant $v$, the wave operator $\partial_x^2-c^{-2}\partial_t^2$
+is invariant. A nonlinear but prescribed smooth change of
+coordinates yields a linear PDE with variable coefficients,
+not a field-dependent nonlinearity. Also a variable $v(t,x)$
+cannot simply be substituted into a global inertial Lorentz map
+without differentiating its position-dependent factors.}
+\phscan{005}{005.jpeg}{Curvilinear ray coordinates}
+The sheet proposes
+$x=f(u,v),\ y=g(u,v),\ z=w$, then reduces to two dimensions
+($z$ constant). The inverse chart is
+$u=F(x,y),\ v=G(x,y)$. A crossed-out paragraph attempts to
+retain a one-dimensional propagation equation along $u$:
+\[
+ A'_{i,uu}-\varepsilon\mu A'_{i,tt}=0.
+\]
+Nearby conditions $A'_{i,vv}=0$, $A'_{i,ww}=0$ are also
+crossed or marked with exclamation signs.
+For brevity put $a=A'_i(u,v,t)$. The manuscript then gives
+\[
+ a_x=a_u u_x+a_v v_x,\quad a_y=a_u u_y+a_v v_y,
+\]
+\begin{align*}
+ a_{xx}&=a_{uu}u_x^2+a_{vv}v_x^2+a_u u_{xx}+a_v v_{xx},\\
+ a_{yy}&=a_{uu}u_y^2+a_{vv}v_y^2+a_u u_{yy}+a_v v_{yy}.
+\end{align*}
+\ed{The second derivatives omit the mixed terms
+$2a_{uv}u_xv_x$ and $2a_{uv}u_yv_y$ respectively.
+A counterexample is $u=x+y,\ v=x,\ a=uv$:
+the true $a_{xx}=2$ whereas the written expression is zero.
+An orthogonal chart cancels the mixed term in the sum of
+second derivatives, but not generally in each separately.
+The reduction to a one-dimensional wave equation also
+depends on the chart's metric coefficients.}
+\phscan{006}{006.jpeg}{Transformed wave operator and source}
+Substitution into equation (1.2.1) gives the following equation
+in compact notation ($a=A'_i$):
+\[
+ |\nabla u|^2a_{uu}+|\nabla v|^2a_{vv}
+ +(\Delta u)a_u+(\Delta v)a_v-\varepsilon\mu a_{tt}
+ =-\mu j_i .
+\]
+The manuscript argues that propagation along parameter $u$,
+not $v$, should obey an analogue of (1.1):
+\[
+ |\nabla u|^2a_{uu}-\varepsilon\mu a_{tt}=0 .
+ \tag{2.2.3}
+\]
+Then it assigns the remaining terms to the generator:
+\[
+ |\nabla v|^2a_{vv}+(\Delta u)a_u+(\Delta v)a_v=-\mu j_i .
+ \tag{2.2.4}
+\]
+The right end of (2.2.4) is partly clipped.
+\ed{The corrected full scalar operator is
+\[
+ \Delta_{xy}a=|\nabla u|^2a_{uu}
+ +2\nabla u\cdot\nabla v\,a_{uv}
+ +|\nabla v|^2a_{vv}+(\Delta u)a_u+(\Delta v)a_v.
+\]
+Equivalently, if $q=(u,v)$ and $g$ is the Euclidean metric
+expressed in the new chart, then
+$\Delta a=(\sqrt{\det g})^{-1}
+\partial_i(\sqrt{\det g}\,g^{ij}\partial_j a)$.
+This establishes a mathematical link to the earlier metric-tensor
+section. Splitting the corrected equation into two independent
+conditions is an additional ansatz, not a consequence of the
+coordinate transformation. An arbitrary curved coordinate line
+does not represent a physical bent ray in vacuum. A physical
+redirection requires appropriate constitutive properties,
+sources or boundaries; a scalar operator is not the full
+vector electromagnetic transformation.}
 \end{document}

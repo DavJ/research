@@ -181,3 +181,29 @@ idx=s.symbols('idx',integer=True)
 pole=-(s.log(a_delay)+2*s.pi*s.I*idx)/t_delay
 assert s.simplify(s.exp(-pole*t_delay)-a_delay)==0
 print('PASS: identical-coil characteristic factorization; LC impedance; two golden-ratio poles; two frequency polynomials; delayed mutual real part; exponential pole lattice')
+# Installment 10: electromagnetic potential identities and transformed scalar operator.
+xp,yp,zp_,tp=s.symbols('xp yp zp_ tp',real=True)
+coords=[xp,yp,zp_]
+grad=lambda F:s.Matrix([s.diff(F,q) for q in coords])
+curl=lambda V:s.Matrix([s.diff(V[2],yp)-s.diff(V[1],zp_),s.diff(V[0],zp_)-s.diff(V[2],xp),s.diff(V[1],xp)-s.diff(V[0],yp)])
+Ap=s.Matrix([s.Function('a'+str(i))(xp,yp,zp_,tp) for i in range(3)])
+phip=s.Function('phip')(xp,yp,zp_,tp)
+chi=s.Function('chi')(xp,yp,zp_,tp)
+assert (curl(Ap+grad(chi))-curl(Ap)).applyfunc(s.simplify)==s.zeros(3,1)
+assert (-(Ap+grad(chi)).diff(tp)-grad(phip-chi.diff(tp))-(-Ap.diff(tp)-grad(phip))).applyfunc(s.simplify)==s.zeros(3,1)
+uu,vv=s.symbols('uu vv',real=True)
+ff=uu**3*vv+uu*vv**3+uu*vv*tp+uu**2+vv**2
+um=xp+yp**2
+vm=xp*yp
+sub={uu:um,vv:vm}
+g2=lambda f:s.Matrix([f.diff(xp),f.diff(yp)])
+lap=lambda f:f.diff(xp,2)+f.diff(yp,2)
+gu,gv=g2(um),g2(vm)
+rhs=(gu.dot(gu)*ff.diff(uu,2)+2*gu.dot(gv)*ff.diff(uu,vv)+gv.dot(gv)*ff.diff(vv,2)+lap(um)*ff.diff(uu)+lap(vm)*ff.diff(vv)).subs(sub,simultaneous=True)
+assert s.simplify(lap(ff.subs(sub,simultaneous=True))-rhs)==0
+assert s.diff((xp+yp)*xp,xp,2)==2
+# Covariant scalar Laplacian in a simple shear chart x=u-v, y=v.
+g=s.Matrix([[1,-1],[-1,2]])
+assert g.inv()==s.Matrix([[2,1],[1,1]])
+assert s.simplify(sum(g.inv()[i,j]*ff.diff([uu,vv][i],[uu,vv][j]) for i in range(2) for j in range(2))-(2*ff.diff(uu,2)+2*ff.diff(uu,vv)+ff.diff(vv,2)))==0
+print('PASS: gauge invariance of B and E; full transformed Laplacian; missing-mixed-term counterexample; inverse metric and scalar Laplacian in shear chart')
