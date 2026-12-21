@@ -6,14 +6,15 @@
 \newcommand{\scan}[2]{\clearpage\section*{Scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1.jpeg}{\texttt{metric-tensor/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\subscan}[3]{\clearpage\section*{Scan #1/#2: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1/#2.jpeg}{\texttt{metric-tensor/#1/#2.jpeg}}\par\medskip\normalsize}
 \newcommand{\coscan}[3]{\clearpage\section*{Cosmology scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/metricky_tensor_rozpinajici_se_vesmir/#2.jpeg}{\texttt{expanding-universe/#1.jpeg}}\par\medskip\normalsize}
+\newcommand{\wavescan}[2]{\clearpage\section*{Wave packet scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/hyperspace-waves-packets/#1.jpeg}{\texttt{hyperspace-waves-packets/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 7}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 8}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of forty-six of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory. This is a partial edition.
+\noindent\textbf{Scope.} Working edition of fifty of the 161 archived scans.\par
+001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}. This is a partial edition.
 Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
 Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
 
@@ -31,7 +32,7 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&46\\\hline
+Transcribed (draft)&50\\\hline
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -1275,4 +1276,141 @@ $S=\sqrt{1+B e^{k\zeta}}$, $B=\alpha^2+\beta^2$, $k=2\alpha$.
 For $\alpha=0$, the speed is constant and integration is linear.
 This establishes an exact geometric spiral model,
 not a cosmological evolution law.}
+
+\wavescan{1}{Gaussian packet and transformed signs}
+The heading appears to read \emph{vlnovy paket (nedisperzni)}
+(nondispersive wave packet), with references resembling (7.9) and [31].
+The upper expression, with overwritten signs and a partially ambiguous
+normalization, is read as
+\[
+ \psi(x,t)=\frac{1}{\pi^{1/4}\sqrt{\sigma}}
+ e^{-(x\pm ct)^2/(2\sigma^2)}e^{\pm i\omega(\pm x/c-t)} .
+\]
+The uncertainties are written
+$\Delta x=\sigma/\sqrt2$ and $\Delta p=\hbar/(\sqrt2\sigma)$
+(the latter radical/denominator is not completely clear).
+There are marginal phase calculations and a crossed-out note
+about the photon relation $p_0=E/c$.
+\par\medskip
+The lower part, headed \emph{second term -- already known}, attempts
+to substitute Lorentz-like expressions into the Gaussian factor.
+With editorial abbreviation $b=v/c$ and sign variables
+$s_1,s_2=\pm1$, the legible numerator is
+\[
+ L=s_1(x-vt)+s_2(ct-bx)
+   =x(s_1-bs_2)+ct(s_2-bs_1).
+\]
+The intermediate continuation uses imaginary factors and
+$\sqrt{b^2-1}$ in the denominator; several signs and powers
+are overwritten. The final square is expanded as
+\[
+ L^2=x^2(s_1-bs_2)^2+(ct)^2(s_2-bs_1)^2+2xct\,C,
+\quad C=(s_1-bs_2)(s_2-bs_1).
+\]
+An earlier line appears to give
+$C=s_1s_2-b(s_1^2+s_2^2)+s_1s_2b$,
+with the final power of $b$ unclear; the following line has
+$C=s_1s_2(1+b)-2b$.
+\ed{The correct coefficient is
+$C=s_1s_2(1+b^2)-b(s_1^2+s_2^2)$.
+The standard normalized real-width Gaussian at fixed time gives
+$\Delta x\Delta p=\hbar/2$. For consistently correlated signs
+the envelope and carrier can depend on one null coordinate,
+and thus solve the one-dimensional wave equation. Independent
+sign choices do not in general have that property.}
+\wavescan{2}{Two branches and large-velocity limit}
+The sheet separates two sign cases (using $b=v/c$):
+\begin{align*}
+ s_2=s_1:\qquad & A=B=(1-b)^2,\quad C=(1-b)^2,\\
+ &L^2=(x+ct)^2(1-b)^2;\\
+ s_2=-s_1:\qquad & A=B=(1+b)^2,\quad C=-(1-b)^2,\\
+ &L^2=(x-ct)^2(1+b)^2.
+\end{align*}
+The second written $C$ appears to retain the minus in $(1-b)$
+despite the final factored result.
+The central expression is marked \emph{VZDY} (always):
+\[
+ \exp\left(\frac{+(x\mp ct)^2(1\pm b)^2}
+ {2\sigma(b^2-1)}\right).
+\]
+Here the handwritten width appears as $\sigma$, without a clear square.
+The two quotients are reduced to $(b+1)/(b-1)$ and
+$(b-1)/(b+1)$, followed by a large-$v$ limit.
+At the bottom the manuscript equates them and obtains
+\[
+ (b-1)^2=(b+1)^2,\qquad b^2-2b+1=b^2+2b+1.
+\]
+The notes reject $b=0$ under $|b|>1$ and mention $b=\infty$.
+\ed{The second mixed coefficient must be $C=-(1+b)^2$.
+For $|b|<1$, the real Lorentz map gives the null-coordinate
+scale factors $(1\mp b)/\sqrt{1-b^2}$.
+Formal analytic continuation beyond $|b|=1$ makes the squared
+scale negative and a decaying Gaussian becomes growing.
+Both displayed quotients are positive for $|b|>1$; the resulting
+positive Gaussian exponent is not square-integrable on the real line.
+The quotients approach one as $|b|\to\infty$, but are equal
+only at finite $b=0$ (excluding $b=\pm1$).
+This is a formal continuation, not a physical superluminal boost.}
+\wavescan{3}{Photon phase and signed speed}
+The diagonal notes repeat the spatial phase $e^{ip_0x/\hbar}$,
+the relation $p_0=E/c$ (for photons), and compare
+positive and negative signs of $c$ with those of $p_0$.
+An upper phase expression appears to be
+$e^{i2\pi\nu(x/c-t)}$; a second nearby line is partly illegible.
+The lower part distinguishes a larger symbol $C$ and a smaller
+$c$ with arrows, apparently $C=\pm c$. It gives
+\[
+ p_0=\frac{E}{C},\qquad
+ e^{ip_0x/\hbar}=e^{iEx/(C\hbar)},
+\]
+\[
+ e^{iE(x-Ct)/(C\hbar)}
+ =e^{i2\pi\nu(x/C-t)}
+ =e^{i2\pi\nu(\pm x/c-t)} .
+\]
+Some signs and the capitalization of $C$ are editorial readings
+of the overwritten notation.
+\ed{Use $c>0$ for the invariant speed and $C=s c$,
+$s=\pm1$, for signed propagation velocity. With $E=h\nu>0$,
+the signed one-dimensional photon momentum is $p=sE/c$,
+and the phase is $(px-Et)/\hbar$. Reversing propagation does
+not require negative energy or an imaginary speed.
+These phases are the two ordinary travelling-wave branches.}
+\wavescan{4}{Balanced exponential factors}
+The short final sheet circles $e^{-x^2}e^{+x^2}$ and labels
+the product $1$. The remaining expression, whose nested
+signs are partly overwritten, reads approximately
+\[
+ \psi=e^{-x^2}e^{+x^2}\,
+ e^{\pm i(kx\pm\omega t)}e^{\pm(kx\pm\omega t)} ,
+\]
+\[
+ \psi=e^{\pm(1\pm i)kx\,\pm(1\pm i)\omega t}.
+\]
+\ed{For a consistently chosen real phase $q=kx\pm\omega t$,
+$e^{-x^2}e^{x^2}e^{iq}e^{q}=e^{(1+i)q}$.
+Cancellation removes the Gaussian localization. A nonzero real
+linear exponent grows in one spatial direction and a pure
+plane wave has constant modulus; neither is an $L^2(\mathbb R)$
+packet. The calculation does not establish a finite-energy
+balanced propagating signal.}
+\medskip
+\noindent\textbf{Editorial research connection (2026): periodic Gaussian.}
+A mathematically controlled way to retain the original Gaussian
+while introducing theta-like periodicity is to periodize it.
+For $L,\sigma>0$ and real null coordinate $r=x-ct$, define
+\[
+ G_L(r)=\sum_{n\in\mathbb Z}e^{-(r-nL)^2/(2\sigma^2)}
+ =\frac{\sqrt{2\pi}\sigma}{L}
+ \sum_{m\in\mathbb Z}e^{-2\pi^2\sigma^2m^2/L^2}
+ e^{2\pi imr/L}.
+\]
+The second expression follows by integrating the Gaussian over
+the real line to obtain each Fourier coefficient of the periodized
+function. This is a Jacobi-theta series with positive decaying
+coefficients. The periodic function has finite norm per period,
+not on the whole real line. It solves the ordinary wave equation
+as a smooth function of $x-ct$. This is new editorial mathematics,
+not present in the four scans and not proof of a hyperspace
+communication mechanism or of the UBT theta transform.
 \end{document}

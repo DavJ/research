@@ -136,3 +136,26 @@ velocity=spiral.diff(zeta)
 acceleration=velocity.diff(zeta)
 assert s.simplify(s.trigsimp(velocity[0]*acceleration[1]-velocity[1]*acceleration[0])-beta*speed2)==0
 print('PASS: constrained generalized inverse (two identities); spiral speed; arc-length primitive; tangent phase rate')
+# Installment 8: Gaussian packets, null branches and balanced factors.
+b,ct=s.symbols('b ct', real=True)
+Xw=s.symbols('Xw',real=True)
+Lplus=(Xw-b*ct)+(ct-b*Xw)
+Lminus=(Xw-b*ct)-(ct-b*Xw)
+assert s.expand(Lplus**2-(Xw+ct)**2*(1-b)**2)==0
+assert s.expand(Lminus**2-(Xw-ct)**2*(1+b)**2)==0
+assert s.factor((b-1)**2-(b+1)**2)==-4*b
+sigma,cw=s.symbols('sigma cw',positive=True)
+kw,tw=s.symbols('kw tw',real=True)
+r=Xw-cw*tw
+packet=s.exp(-r**2/(2*sigma**2)+s.I*kw*r)/(s.pi**s.Rational(1,4)*s.sqrt(sigma))
+assert s.simplify(packet.diff(tw,2)-cw**2*packet.diff(Xw,2))==0
+density=s.exp(-Xw**2/sigma**2)/(s.sqrt(s.pi)*sigma)
+assert s.integrate(density,(Xw,-s.oo,s.oo))==1
+assert s.integrate(Xw**2*density,(Xw,-s.oo,s.oo))==sigma**2/2
+q=s.symbols('q',real=True)
+assert s.simplify(s.exp(-Xw**2)*s.exp(Xw**2)*s.exp(s.I*q)*s.exp(q)-s.exp((1+s.I)*q))==0
+ellw=s.symbols('ellw',positive=True)
+m=s.symbols('m',integer=True)
+coeff=s.integrate(s.exp(-Xw**2/(2*sigma**2))*s.cos(2*s.pi*m*Xw/ellw),(Xw,-s.oo,s.oo))/ellw
+assert s.simplify(coeff-s.sqrt(2*s.pi)*sigma/ellw*s.exp(-2*s.pi**2*sigma**2*m**2/ellw**2))==0
+print('PASS: two null branches; quotient equality; Gaussian wave equation, norm and variance; balanced envelope cancellation; periodic Gaussian Fourier coefficient')
