@@ -10,15 +10,12 @@
 \newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
 \newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
 \newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
-\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Digital transcription -- installment 18}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Complete annotated working edition}
 \author{David Jaroš (original manuscript)}
 \date{21 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Scope.} Working edition of one hundred and fourteen of the 161 archived scans.\par
-001, 002, 004--014, 016--030 in \texttt{metric-tensor}; 001--005 in its \texttt{buhvico} subdirectory; all 13 scans (001--006, 005 (2), 008--013) in the expanding-universe subdirectory; all four scans in \texttt{hyperspace-waves-packets}; all ten scans in \texttt{non-local-transformer}; the first fifty-four scans of \texttt{philadelphia}. This is a partial edition.
-Original scans remain unchanged in \href{https://github.com/DavJ/research/tree/master/green-book}{DavJ/research}.
-Numbers 003 and 015 are absent from this directory. The typesetting abbreviates repeated matrix entries, describes drawings and flags ambiguous or unfinished fragments. Editorial notes are separate from the manuscript. No physical validation is implied.
+\noindent\textbf{Scope.} All 161 archived scan paths are represented in this working edition: 114 detailed draft transcriptions, 46 condensed mathematical annotations and one exact duplicate annotation. The latter 47 pages consolidate the previously reviewed salvage ledgers; they are not line-by-line transcriptions. Unclear and unfinished fragments are not silently reconstructed. The original Czech handwritten sources remain unchanged and linked at their pinned revision. Editorial notes distinguish corrections and later mathematical results from the manuscript. This edition has not been independently reviewed; no physical validation is implied.
 
 \bigskip
 \begin{center}
@@ -34,7 +31,10 @@ scanned-calculations&8\\
 something-insane&31\\
 something&4\\\hline
 Total&161\\
-Transcribed (draft)&114\\\hline
+Detailed draft transcriptions&114\\
+Condensed annotations&46\\
+Exact duplicate annotation&1\\
+Unrepresented paths&0\\
 \end{tabular}
 \end{center}
 The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
@@ -3543,4 +3543,5 @@ $\mathbf A=e^{-r^2/L^2}(-y,x,0)$ is a smooth decaying
 divergence-free ansatz (up to a dimensional prefactor);
 its inferred current obeys both curl-curl and Poisson
 forms. This is a mathematical example, not a device design.}
+\input{remaining_scans.tex}
 \end{document}

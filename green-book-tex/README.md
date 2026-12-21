@@ -1,12 +1,40 @@
 # Green Book digitization
 
-Draft installment 18: 114/161 scans (all 28 top-level metric-tensor scans plus all five metric-tensor/buhvico scans plus all thirteen expanding-universe scans (001–006, 005 (2), 008–013), plus all four hyperspace-waves-packets scans and all ten non-local-transformer scans and the first fifty-four philadelphia scans). Original scans are untouched. inventory.tsv records the pinned source blob SHA and status for every scan, including pending pages. Editorial notes are in English; original Czech passages are retained where transcribed. Sketches are described rather than redrawn; ambiguous and crossed-out fragments are flagged. This is not a complete or independently reviewed edition.
+Complete annotated working edition, 21 December 2026: **161/161 archival scan paths**, 160 distinct source blobs. No unrepresented scan paths remain in the edition. The original scan files are untouched.
+
+| Source folder | Paths |
+|---|---:|
+| metric-tensor (top-level) | 28 |
+| metric-tensor/buhvico | 5 |
+| metric-tensor/metricky_tensor_rozpinajici_se_vesmir | 13 |
+| hyperspace-waves-packets | 4 |
+| non-local-transformer | 10 |
+| philadelphia | 58 |
+| scanned-calculations | 8 |
+| something-insane | 31 |
+| something | 4 |
+| **Total** | **161** |
+
+The earlier 114 detailed draft transcriptions are preserved. The final 47 entries consolidate the prior page-specific visual reviews: 46 condensed mathematical annotations and one exact duplicate annotation. Each entry points to its original image; inventory.tsv records the exact source SHA and edition status. The missing top-level metric-tensor numbers 003 and 015 are not archived files, and the expanding-universe folder uses 005 (2) rather than 007. The duplicate quaternion path and the doubled filename extension are intentionally preserved. This is coverage-complete, not a fully diplomatic or independently reviewed transcription. Original Czech fragments, condensed descriptions, editorial repairs and uncertain readings must not be conflated.
 
 ## Build and verification
 
-Run `tectonic GreenBook.tex` from this directory (or run `pdflatex GreenBook.tex` twice). The committed 115-page PDF was compiled locally with pdfTeX 1.40.26 and visually inspected. Run `python checks.py` with SymPy 1.14.0 to reproduce the 123 checks of spherical, angular, rotating, scaled and hyperspherical metric pullbacks, radial identity, determinants, Lorentz boosts, null and rest curves, quadratic polynomials, normalized radial maps, projection matrices, an induced closed cosmological metric, a constrained generalized inverse, spiral speed, arc length, tangent phase, Gaussian packet identities periodic Gaussian Fourier coefficients, delayed characteristic factorization, LC impedance and resonance, exponential pole lattices, electromagnetic gauge invariance transformed scalar Laplacian identities, frequency-domain sign, ray charts Poynting components, static-wave cycle averages, wave curl Coulomb gradient, real energy-flux averaging cross-energy continuity, magnetic divergence and curl, monopole sphere flux and static azimuthal flux, streamline normalization and magnitude tangency, vacuum energy-flux velocity bound and null-field equality, crossed static fields and standing-wave counterexample, phasor cycle average and convention reversal, exact Maxwell perturbation in a prescribed static field, transverse mixed flux, and time-dependent direction circle, phase rank, Hessian chain rule, gauge dependence of potential Hessian, nonlinear flat pullback and coframe integrability, density/current ambiguity, quantum interference, 18-term scalar chain rule and regrouping, time-dependent coordinate shear, and static current reconstruction. All 123 passed on 2026-12-21. These are mathematical checks of the transcribed identities, not a validation of UBT or physical hypotheses. No Lean compilation was attempted.
+Run `tectonic GreenBook.tex` or `pdflatex GreenBook.tex` twice from this directory. The edition includes `remaining_scans.tex` and the committed PDF has 162 pages (cover plus 161 scan entries). The PDF is a typeset edition, not a facsimile; source photographs are linked at the archived revision.
 
-The metric-tensor, hyperspace-waves-packets and non-local-transformer sections are complete in draft. Next: philadelphia/055 onward; reconcile uncertain lines with original scans; eventually transcribe all other folders. Do not silently correct the manuscript.
+Run `python edition_checks.py` to validate the 161-path inventory, source references, duplicate and edition statuses. In a checkout containing the original scan directory, it also compares every original file's Git blob SHA. Run all mathematical checks with SymPy:
 
+```sh
+for f in *checks.py; do python "$f" || exit; done
+```
 
+All nine scripts (eight mathematical scripts and the edition audit) passed locally on 2026-12-21; the 123 checks in checks.py are supplemented by the salvage and reconstruction scripts. The source inventory was independently compared to the Git tree (161 matching paths and SHAs). No new CI, Lean proof, empirical validation, or physical novelty claim is made.
 
+## Analytical ledgers
+
+- [Research salvage](RESEARCH_SALVAGE.md): static Maxwell constraints and archive triage.
+- [Quaternion salvage](QUATERNION_SALVAGE.md), [Lorentz reconstruction](LORENTZ_RECONSTRUCTION.md): distinguish real/complex branches, parent equations and the conditional golden-ratio identity.
+- [Gradient duality](GRADIENT_DUALITY_SALVAGE.md): inverse-function correction and local Legendre transform.
+- [Final scan salvage](FINAL_SCAN_SALVAGE.md): coordinate singularity, separability, radial projector, curvature, Clifford closure.
+- [Single-phase metric](SINGLE_PHASE_METRIC.md) and [gauge obstruction](SINGLE_PHASE_GAUGE_OBSTRUCTION.md): limitations of particular scalar phase metric ansatzes.
+
+These documents retain historical installment counts as dated analytical records; this README and inventory supersede their earlier backlog/status statements. The next phase is an audit of the historical computational notebooks and reconciliation of unclear handwritten lines if a diplomatic edition is desired.
