@@ -1,0 +1,17 @@
+6 original wxMaxima blob hashes verified.
+Lorentz: all 25 historical table equations hold symbolically on 0<|beta|<1.
+Lorentz: Hamilton matrices, full action, reduced-system determinant, wave branches PASS.
+Cavity: 8 Biot-Savart comparisons PASS; max original absolute error 0.028724769
+radius, corrected Z, historical-argument Z, residual (corrected integral)
+0.000,1.000000000,1.000000000,-5.55e-17
+0.100,0.996242350,0.938273049,5.55e-17
+0.250,0.976256684,0.895577986,2.48e-14
+0.500,0.900895565,0.808681635,5.55e-17
+0.750,0.756354525,0.668474900,0.00e+00
+0.900,0.612468520,0.533344324,0.00e+00
+0.950,0.545624522,0.470423179,2.11e-15
+0.990,0.478817959,0.406782214,-2.22e-16
+0.999,0.461221427,0.389782909,4.55e-15
+Circuit: exact star-delta, partial root, cubic and full loaded transfer PASS.
+Loaded denominator: G*G0 + s**4*(C0*C1*C2*L + C0*C1*Cb*L + C0*C2*Ca*L + C0*Ca*Cb*L + C1*C2*Ca*L + C1*C2*Cb*L + C1*Ca*Cb*L + C2*Ca*Cb*L) + s**3*(C0*C1*G0*L + C0*Ca*G0*L + C1*C2*G*L + C1*C2*G0*L + C1*Ca*G0*L + C1*Cb*G*L + C2*Ca*G*L + C2*Ca*G0*L + Ca*Cb*G*L) + s**2*(C0*C2 + C0*Cb + C1*C2 + C1*Cb + C1*G*G0*L + C2*Cb + Ca*G*G0*L) + s*(C0*G0 + C1*G0 + C2*G + C2*G0 + Cb*G)
+Circuit: all 50 positive-parameter loaded stability examples PASS.

@@ -1,0 +1,10 @@
+Chapter 2 and appendix C: exact historical document hashes verified.
+Symbolic checks PASS: characteristic polynomial, steady state,
+Cardano radicand, and all three Laplace residue numerators after A_z sign correction.
+rates only: pass/finite fail/nonfinite = [0, 487, 13]; max passing L2 error=0
+rates + A_z: pass/finite fail/nonfinite = [487, 0, 13]; max passing L2 error=1.09428e-12
+rates + A_z + complex sqrt: pass/finite fail/nonfinite = [500, 0, 0]; max passing L2 error=1.09428e-12
+Edge case repeated pole: trial finite=True; reference finite=True; L2 error=1.41526e-16
+Edge case zero equilibrium: trial finite=False; reference finite=True; L2 error=nan
+Edge case zero RF: trial finite=False; reference finite=True; L2 error=nan
+Original ANALYT.HPP unchanged.

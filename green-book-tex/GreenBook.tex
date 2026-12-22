@@ -1,0 +1,3547 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{forest}{RGB}{27,83,60}
+\hypersetup{colorlinks=true,urlcolor=forest}
+\newcommand{\scan}[2]{\clearpage\section*{Scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1.jpeg}{\texttt{metric-tensor/#1.jpeg}}\par\medskip\normalsize}
+\newcommand{\subscan}[3]{\clearpage\section*{Scan #1/#2: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/#1/#2.jpeg}{\texttt{metric-tensor/#1/#2.jpeg}}\par\medskip\normalsize}
+\newcommand{\coscan}[3]{\clearpage\section*{Cosmology scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/metric-tensor/metricky_tensor_rozpinajici_se_vesmir/#2.jpeg}{\texttt{expanding-universe/#1.jpeg}}\par\medskip\normalsize}
+\newcommand{\wavescan}[2]{\clearpage\section*{Wave packet scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/hyperspace-waves-packets/#1.jpeg}{\texttt{hyperspace-waves-packets/#1.jpeg}}\par\medskip\normalsize}
+\newcommand{\nlscan}[2]{\clearpage\section*{Transformer scan #1: #2}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/non-local-transformer/#1.jpeg}{\texttt{non-local-transformer/#1.jpeg}}\par\medskip\normalsize}
+\newcommand{\phscan}[3]{\clearpage\section*{Philadelphia scan #1: #3}\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/#2}{\texttt{philadelphia/#2}}\par\medskip\normalsize}
+\newcommand{\ed}[1]{\par\medskip\noindent\textbf{Editorial note (2026).} #1\par}
+\title{\textcolor{forest}{Green Book}\\Historical mathematical notebooks\\\large Complete annotated working edition}
+\author{David Jaroš (original manuscript)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} All 161 archived scan paths are represented in this working edition: 114 detailed draft transcriptions, 46 condensed mathematical annotations and one exact duplicate annotation. The latter 47 pages consolidate the previously reviewed salvage ledgers; they are not line-by-line transcriptions. Unclear and unfinished fragments are not silently reconstructed. The original Czech handwritten sources remain unchanged and linked at their pinned revision. Editorial notes distinguish corrections and later mathematical results from the manuscript. This edition has not been independently reviewed; no physical validation is implied.
+
+\bigskip
+\begin{center}
+\begin{tabular}{lr}
+\hline Folder & Files\\\hline
+metric-tensor (top-level)&28\\
+metric-tensor/buhvico&5\\
+metric-tensor/metricky\_tensor\_rozpinajici\_se\_vesmir&13\\
+hyperspace-waves-packets&4\\
+non-local-transformer&10\\
+philadelphia&58\\
+scanned-calculations&8\\
+something-insane&31\\
+something&4\\\hline
+Total&161\\
+Detailed draft transcriptions&114\\
+Condensed annotations&46\\
+Exact duplicate annotation&1\\
+Unrepresented paths&0\\
+\end{tabular}
+\end{center}
+The handwritten $\mathrm{tg}$ and $\mathrm{arctg}$ are typeset as $\tan$ and $\arctan$.
+\scan{001}{Jacobian and five-dimensional metric}
+\[
+J=\begin{bmatrix}
+\frac{\partial x_0}{\partial x'_0}&\frac{\partial x_0}{\partial r}&\cdots\\
+\vdots&&\\
+\frac{\partial x_4}{\partial x'_0}&\cdots&
+\end{bmatrix}
+\]
+\[
+J=\begin{bmatrix}
+1&0&0&0&0\\
+0&\sin\theta\cos\psi&R\cos\theta\cos\psi&-R\sin\theta\sin\psi&0\\
+0&\sin\theta\sin\psi&R\cos\theta\sin\psi&R\sin\theta\cos\psi&0\\
+0&\cos\theta&-R\sin\theta&0&0\\
+0&0&0&0&1
+\end{bmatrix}.
+\]
+\[
+G=\begin{bmatrix}
+-1&0&0&0&A_0\\
+0&1&0&0&A_1\\
+0&0&1&0&A_2\\
+0&0&0&1&A_3\\
+A_0&A_1&A_2&A_3&G_{55}
+\end{bmatrix}.
+\]
+\ed{The initial derivative sketch is incomplete. The explicit matrix is a spherical spatial Jacobian with time and the fifth coordinate unchanged. The label $G_{55}$ is retained as written.}
+\scan{002}{Transformation of the metric}
+\[
+G'=J^TGJ,\quad
+J^T=\begin{bmatrix}
+1&0&0&0&0\\
+0&\sin\theta\cos\psi&\sin\theta\sin\psi&\cos\theta&0\\
+0&R\cos\theta\cos\psi&R\cos\theta\sin\psi&-R\sin\theta&0\\
+0&-R\sin\theta\sin\psi&R\sin\theta\cos\psi&0&0\\
+0&0&0&0&1
+\end{bmatrix}.
+\]
+Abbreviations for the manuscript's expanded last row:
+\begin{align*}
+A_R&=A_1\sin\theta\cos\psi+A_2\sin\theta\sin\psi+A_3\cos\theta,\\
+A_\theta&=R(A_1\cos\theta\cos\psi+A_2\cos\theta\sin\psi-A_3\sin\theta),\\
+A_\psi&=R(-A_1\sin\theta\sin\psi+A_2\sin\theta\cos\psi).
+\end{align*}
+\[
+GJ=\begin{bmatrix}
+-1&0&0&0&A_0\\
+0&\sin\theta\cos\psi&R\cos\theta\cos\psi&-R\sin\theta\sin\psi&A_1\\
+0&\sin\theta\sin\psi&R\cos\theta\sin\psi&R\sin\theta\cos\psi&A_2\\
+0&\cos\theta&-R\sin\theta&0&A_3\\
+A_0&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix}.
+\]
+Expanded spatial entries of $J^T(GJ)$ (repeated entries condensed):
+\begin{align*}
+g'_{RR}&=\sin^2\theta(\cos^2\psi+\sin^2\psi)+\cos^2\theta=1,\\
+g'_{R\theta}&=R\cos\theta\sin\theta(\cos^2\psi+\sin^2\psi-1)=0,\\
+g'_{R\psi}&=-R\sin^2\theta\sin\psi\cos\psi+R\sin^2\theta\sin\psi\cos\psi=0,\\
+g'_{\theta\theta}&=R^2[\cos^2\theta(\cos^2\psi+\sin^2\psi)+\sin^2\theta]=R^2,\\
+g'_{\theta\psi}&=-R^2\cos\theta\sin\theta\cos\psi\sin\psi\\
+&\quad+R^2\cos\theta\sin\theta\sin\psi\cos\psi=0,\\
+g'_{\psi\psi}&=R^2\sin^2\theta.
+\end{align*}
+The sketch shows axes $A_1,A_2,A_3$; annotations identify spherical projections.
+\ed{Angular components are coordinate covector components; the factors $R$ and $R\sin\theta$ distinguish them from unit-vector projections.}
+\scan{004}{Resulting metric}
+\[
+G'=\begin{bmatrix}
+-1&0&0&0&A_0\\
+0&1&0&0&A_R\\
+0&0&R^2&0&A_\theta\\
+0&0&0&R^2\sin^2\theta&A_\psi\\
+A_0&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix}.
+\]
+\textit{Manuscript (Czech, normalized):} metrika plochého prostoru ve sférickém vyjádření (metrický tensor).
+
+\medskip
+The note appears to say that if $(A_1,A_2,A_3)$ is nonzero, at least one of $(A_R,A_\theta,A_\psi)$ must be nonzero, e.g.\ $A_R$. The line ending is obscured.
+\ed{The observation holds away from spherical coordinate singularities. The upper-left block is the flat Minkowski metric in spherical coordinates; mixed components may give a curved five-dimensional metric. No field equations follow just from this identity.}
+\scan{005}{Coordinate sketch}
+\[
+\frac{v}{\sqrt{1-v^2/c^2}}
+\qquad
+\begin{array}{c|l}
+f&f'\\\hline
+ct&ct\\
+x&x=R\sin\theta\cos\psi\\
+y&y=R\sin\theta\sin\psi\\
+z&z=R\cos\theta\\
+m&\text{[blank]}
+\end{array}
+\]
+The page shows a three-axis diagram with an angle in the $x,y$ plane and a second drawing of two approximately concentric curves with a vertical line and arrow.
+\ed{The label of the final row appears to be $m$; the right entry is blank. The second sketch is not interpreted.}
+\scan{006}{Polar half-angle and radial compactification}
+Circle diagram in the $(x,y)$ plane with angles $\alpha$ and $\psi$;
+$y/x=\tan\psi$.
+\[
+\alpha=\frac{\psi}{2},\qquad
+\alpha=\arctan\frac{y}{x+|R|},\qquad
+\boxed{\psi=2\arctan\frac{y}{x+|R|}}.
+\]
+\[
+\boxed{\eta=\arctan|R|}=\arctan\sqrt{x^2+(ct)^2},
+\qquad \boxed{\psi=2\arctan\frac{ct}{x+|R|}}.
+\]
+\begin{align*}
+R&=\tan\eta,\\
+(x+\tan\eta)\tan(\psi/2)&=ct,\\
+x\tan(\psi/2)+\tan\eta\tan(\psi/2)&=ct,\\
+x\frac{\sin(\psi/2)}{\cos(\psi/2)}+\tan\eta\tan(\psi/2)&=ct.
+\end{align*}
+Final line (uncertain reading, apparently inconsistent):
+\[
+x^2\frac{\sin^2(\psi/2)}{\cos^2(\psi/2)}
+-2ct\frac{\sin(\psi/2)}{\cos(\psi/2)}
++c^2t^2=-\tan\eta\tan(\psi/2).
+\]
+\ed{The last line as read lacks a factor $x$ in its cross term and does not square the right-hand side. It is not validated. A length scale is required if dimensional coordinates appear inside an arctangent.}
+\scan{007}{Solving the inverse transformation}
+The top fragment continues scan 006 with an incomplete right-hand side; it is not used as a premise.
+\begin{align*}
+\eta&=\arctan\sqrt{x^2+(ct)^2},\quad \tan\eta=\sqrt{x^2+(ct)^2}=|R|,\\
+\tan(\psi/2)&=\frac{ct}{x+\tan\eta},\qquad (ct)^2=\tan^2\eta-x^2,\\
+(x+\tan\eta)\tan(\psi/2)&=ct,\\
+(ct)^2&=(x^2+2x\tan\eta+\tan^2\eta)\tan^2(\psi/2).
+\end{align*}
+\begin{align*}
+&x^2(1+\tan^2(\psi/2))+2x\tan\eta\tan^2(\psi/2)\\
+&\qquad+\tan^2\eta(\tan^2(\psi/2)-1)=0.
+\end{align*}
+The coefficients are labelled $a,b,c$:
+\[
+x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a},
+\qquad 4ac=4\tan^2\eta(\tan^4(\psi/2)-1).
+\]
+Adjacent calculation (apparent plus sign):
+\[
+x=\pm\sqrt{\tan^2\eta+(ct)^2}.
+\]
+A trigonometric expression at the bottom is crossed out, followed by unfinished $b^2=4\tan\ldots$.
+\ed{The adjacent square root should have a minus sign. The discriminant of the displayed quadratic is $4\tan^2\eta$. The root $x=-\tan\eta$ is excluded by the denominator in the original half-angle relation.}
+\scan{008}{Alternative inverse transformation}
+\[
+\eta\in[0,\pi/2),\quad
+\eta=\arctan\sqrt{x^2+(ct)^2},\qquad
+\tan\psi=\frac{ct}{x}.
+\]
+\begin{align*}
+\tan\eta&=\sqrt{x^2+(ct)^2}\geq0,\\
+\tan^2\eta&=x^2+(ct)^2,\quad x^2\tan^2\psi=(ct)^2,\\
+\tan^2\eta-x^2&=x^2\tan^2\psi,\\
+\tan^2\eta&=x^2(\tan^2\psi+1),\\
+x^2&=\frac{\tan^2\eta}{\tan^2\psi+1}\geq0,\\
+x&=\pm\frac{\tan\eta}{\sqrt{\tan^2\psi+1}},\\
+ct&=x\tan\psi.
+\end{align*}
+\ed{The sign depends on the quadrant. With a full polar angle, the equivalent inverse is $x=\tan\eta\cos\psi$, $ct=\tan\eta\sin\psi$. This remains valid at $x=0$ (except angle ambiguity at the origin). These equations parameterize a coordinate plane, not a Lorentzian compactification by themselves.}
+
+\scan{009}{Quadratic roots}
+\begin{align*}
+a&=1+\tan^2(\psi/2)=1/\cos^2(\psi/2),\\
+b&=2\tan\eta\tan^2(\psi/2),\\
+c&=\tan^2\eta(\tan^2(\psi/2)-1),\\
+b^2-4ac&=4\tan^2\eta\tan^4(\psi/2)\\
+&\quad-4(1+\tan^2(\psi/2))\tan^2\eta(\tan^2(\psi/2)-1)\\
+&=4\tan^2\eta,\\
+\sqrt{b^2-4ac}&=2|\tan\eta|=2\tan\eta,\\
+x&=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\\
+&=\cos^2(\psi/2)\tan\eta(-\tan^2(\psi/2)\pm1).
+\end{align*}
+The two numbered solutions:
+\begin{align*}
+(1)\quad x&=\cos^2(\psi/2)\tan\eta(1-\tan^2(\psi/2)),\\
+(2)\quad x&=-\cos^2(\psi/2)\tan\eta(1+\tan^2(\psi/2))=-\tan\eta,\\
+(ct)^2&=\tan^2\eta-(-\tan\eta)^2=0.
+\end{align*}
+\ed{The intermediate discriminant expansion has overwritten signs. The displayed result is consistent with the coefficients. The square-root simplification uses the domain of scan 008. Root (2) is extraneous for the original finite half-angle ratio, except as a limiting coordinate value.}
+\scan{010}{Trigonometric reduction of solution 1}
+\textit{Manuscript:} beru \v{r}e\v{s}en\'i (1).
+\begin{align*}
+x&=\cos^2(\psi/2)
+ \frac{\cos^2(\psi/2)-\sin^2(\psi/2)}{\cos^2(\psi/2)}\tan\eta\\
+&=(\cos^2(\psi/2)-\sin^2(\psi/2))\tan\eta,\\
+\cos^2(\psi/2)-\sin^2(\psi/2)&=\cos\psi,\\
+\boxed{x=\tan\eta\cos\psi}.
+\end{align*}
+The manuscript notes that for $\psi=\pi$ solution 2 is also obtained.
+\begin{align*}
+ct&=\tan(\psi/2)(x+\tan\eta)\\
+&=\tan(\psi/2)(\tan\eta\cos\psi+\tan\eta)\\
+&=\tan\eta\tan(\psi/2)(\cos\psi+1),\\
+\cos\psi+1&=2\cos^2(\psi/2),\\
+ct&=2\tan\eta\sin(\psi/2)\cos(\psi/2),\\
+\cos(\alpha\pm\beta)&=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta.
+\end{align*}
+A small oscillatory sketch and several cancelled trigonometric attempts appear on the page; the bottom line starts with sin.
+\ed{The final sine-product expression extends continuously to $\psi=\pi$; the unsimplified half-angle formula itself is not defined there.}
+\scan{011}{Angular coordinates in higher dimensions}
+\begin{align*}
+\sin(\alpha\pm\beta)&=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta,\\
+2\sin(\psi/2)\cos(\psi/2)&=\sin\psi.
+\end{align*}
+\[
+\boxed{\begin{aligned}
+x&=\tan\eta\cos\psi\\ ct&=\tan\eta\sin\psi
+\end{aligned}}
+\]
+The following are labelled by dimension in the notebook.
+\paragraph{1D in 2D.} Circle sketch, vertical segment labelled $1$, angle $\eta$,
+horizontal coordinate $x=\tan\eta$.
+\paragraph{2D in 3D.} The boxed pair above is repeated.
+\paragraph{3D in 4D.}
+\[
+ct=\tan\eta\sin\psi,\quad
+x=\tan\eta\cos\psi\cos\xi,\quad
+y=\tan\eta\cos\psi\sin\xi.
+\]
+\paragraph{4D in 5D.}
+\begin{align*}
+ct&=\tan\eta\sin\psi,\\
+x&=\tan\eta\cos\psi\cos\xi,\\
+y&=\tan\eta\cos\psi\sin\xi\cos\zeta,\\
+z&=\tan\eta\cos\psi\sin\xi\sin\zeta.
+\end{align*}
+\paragraph{5D in 6D.} Heading only.
+\ed{The last angular symbol is read as $\zeta$ (uncertain handwriting); an extra factor after $\cos\xi$ in the $x$ line is cancelled. These formulas are hyperspherical coordinate parameterizations; they do not establish an embedding metric or an extra physical dimension.}
+\scan{012}{Jacobian for the angular coordinates}
+A cancelled coordinate list maps $(ct,x,y,z,w)$ to a list of angles and $w$.
+The derivative reminder at the top reads
+\[
+\frac{d\tan x}{dx}=\frac{d}{dx}\left(\frac{\sin x}{\cos x}\right)
+=\frac{\cos x+\sin x}{\cos^2 x}\quad\text{(as written)}.
+\]
+Under 2D in 3D:
+\[
+J=\begin{bmatrix}
+\frac{\partial x}{\partial\eta}&\frac{\partial x}{\partial\psi}\\
+\frac{\partial ct}{\partial\eta}&\frac{\partial ct}{\partial\psi}
+\end{bmatrix}
+=\begin{bmatrix}
+\frac{\cos\psi}{\cos^2\eta}&-\tan\eta\sin\psi\\
+\frac{\sin\psi}{\cos^2\eta}&\tan\eta\cos\psi
+\end{bmatrix},\quad
+G=\begin{bmatrix}-1&0\\0&1\end{bmatrix}.
+\]
+\[
+J^T=\begin{bmatrix}
+\frac{\cos\psi}{\cos^2\eta}&\frac{\sin\psi}{\cos^2\eta}\\
+-\tan\eta\sin\psi&\tan\eta\cos\psi
+\end{bmatrix},\quad
+GJ=\begin{bmatrix}
+-\frac{\cos\psi}{\cos^2\eta}&\tan\eta\sin\psi\\
+\frac{\sin\psi}{\cos^2\eta}&\tan\eta\cos\psi
+\end{bmatrix}.
+\]
+The proposed factorizations on the right and the unfinished product $J^T(GJ)$ at the bottom are crossed out.
+\ed{The derivative reminder is erroneous: the quotient rule gives
+$(\cos^2 x+\sin^2 x)/\cos^2 x=\sec^2 x$. The displayed Jacobian itself is correct. Its rows are ordered $(x,ct)$, so $G$ corresponds to $-dx^2+d(ct)^2$ rather than the time-negative convention.}
+\scan{013}{Expanded metric product}
+The opening Czech note calls attention to the sign of the metric or exchanged coordinate rows (end of note partly obscured).
+The Jacobian and $GJ$ of scan 012 are repeated.
+The manuscript rewrites the factors using the double angle:
+\[
+GJ=\frac{1}{2\cos^2\eta}
+\begin{bmatrix}
+-2\cos\psi&\sin(2\eta)\sin\psi\\
+2\sin\psi&\sin(2\eta)\cos\psi
+\end{bmatrix},
+\]
+\[
+J^T=\frac{1}{2\cos^2\eta}
+\begin{bmatrix}
+2\cos\psi&2\sin\psi\\
+-\sin(2\eta)\sin\psi&\sin(2\eta)\cos\psi
+\end{bmatrix}.
+\]
+The bottom expression (retaining the manuscript's prefactor and signs) is
+\[
+G'=J^TGJ=\frac{1}{4\cos^2\eta}
+\begin{bmatrix}
+-4\cos^2\psi+4\sin^2\psi&
+4\sin(2\eta)\sin\psi\cos\psi\\
+4\sin(2\eta)\sin\psi\cos\psi&
+\sin^2(2\eta)(\sin^2\psi+\cos^2\psi)
+\end{bmatrix}.
+\]
+\ed{The leading sign before some intermediate matrices is ambiguous; the displayed $GJ$ uses the sign dictated by its explicit entries. The final handwritten product has two algebraic errors: multiplication of the prefactors gives $1/(4\cos^4\eta)$, and its lower-right entry must contain $\cos^2\psi-\sin^2\psi$ rather than their sum. See the corrected calculation after scan 014.}
+\scan{014}{Metric in the angular coordinate plane}
+The top matrix continues scan 013:
+\[
+G'=\frac{1}{4\cos^2\eta}
+\begin{bmatrix}
+-4\cos(2\psi)&2\sin(2\eta)\sin(2\psi)\\
+2\sin(2\eta)\sin(2\psi)&\sin^2(2\eta)
+\end{bmatrix}.
+\]
+A second version, incorporating apparent sign changes, reads approximately
+\[
+G'=-\begin{bmatrix}
+\frac{\cos(2\psi)}{\cos^2\eta}&
+\frac{\sin(2\eta)\sin(2\psi)}{2\cos^2\eta}\\
+\frac{\sin(2\eta)\sin(2\psi)}{2\cos^2\eta}&
+\frac{\sin^2(2\eta)}{4\cos^2\eta}
+\end{bmatrix}.
+\]
+The side annotation warns of exchanged coordinate rows and shows $(ct,x)$;
+$(x,ct)$ is written on the left. A further factored matrix is unfinished.
+\textit{Manuscript:} DIVERGUJE PRO $\eta=\pi/2$!!!
+METRIKA V PROSTORU $\eta,\psi$; note concerning a factor $1/\cos^2\eta$.
+The lower matrix is crossed out, with $\eta=\pi/4$ nearby and fragmented trigonometric calculations.
+\ed{The manuscript's second matrix has uncertain overall and entry signs. It is not a valid pullback of either consistent Lorentz-sign convention. A coordinate divergence near $\eta=\pi/2$ is expected since $\tan\eta$ diverges; this does not demonstrate a curvature singularity.}
+\medskip
+\noindent\textbf{Editorial calculation (2026): corrected pullback.}
+For $(x,ct)$ in that order, $G=\mathrm{diag}(-1,1)$, the correct product is
+\[
+J^TGJ=\begin{bmatrix}
+-\sec^4\eta\cos(2\psi)&\sec^2\eta\tan\eta\sin(2\psi)\\
+\sec^2\eta\tan\eta\sin(2\psi)&\tan^2\eta\cos(2\psi)
+\end{bmatrix}.
+\]
+Its determinant is $-\sec^4\eta\tan^2\eta$, negative for $0<\eta<\pi/2$.
+For the time-negative convention in the same row order, negate the entire matrix. Both are flat on regular coordinate patches, because they are pullbacks of constant flat metrics by a locally invertible coordinate map. A length scale must be restored if $x$ and $ct$ are dimensional.
+
+\scan{016}{Limits of the angular metric}
+The manuscript evaluates the preceding metric at two radial endpoints:
+\[
+\eta=0:\quad G'=\begin{bmatrix}\cos(2\psi)&0\\0&0\end{bmatrix},
+\qquad
+\eta\to\pi/2:\quad
+G'=\begin{bmatrix}\operatorname{sign}(\cos(2\psi))\infty&\infty\\
+\infty&\infty\end{bmatrix}.
+\]
+It then applies the quotient rule for limits:
+\[
+\lim_{\eta\to\pi/2}\frac{\sin(2\eta)}{\cos^2\eta}
+=\lim_{\eta\to\pi/2}\frac{2\cos(2\eta)}{-2\cos\eta\sin\eta}
+=\infty.
+\]
+At the bottom a crossed-out line element begins
+\[
+ds^2=\frac{\cos(2\psi)}{\cos^2\eta}\,d\eta^2+
+\frac{2\sin(2\eta)\sin(2\psi)}{\cos^2\eta}\,d\eta\,d\psi
++\cdots
+\]
+(the right edge is obscured). An unfinished integral for $s$ has limits $0$ and $\eta$, with $d\psi=0$ indicated.
+\ed{The one-sided limit from below is indeed positive infinity since the ratio is $2\tan\eta$. The handwritten matrix of divergent entries is not generally valid: exceptional angles can make components vanish; the previous manuscript's lower-right expression $\sin^2(2\eta)/(4\cos^2\eta)$ actually tends to $1$. With the corrected metric of scan 014 and the opposite overall sign, the endpoint $\eta=0$ is consistent with the first displayed matrix. It is the coordinate origin, not a physical degeneracy.}
+\scan{017}{Rescaling and attempted line integral}
+For $\psi\to\pi/4,\ \eta\to\pi/2$, the manuscript circles the entries
+\[
+\begin{bmatrix}
+0/\cos^2\eta&\sin(2\eta)/(2\cos^2\eta)\\
+\sin(2\eta)/(2\cos^2\eta)&\frac14\,\text{[overwritten]}
+\end{bmatrix}
+\]
+and marks the off-diagonal entries and lower-right entry as divergent.
+Next comes the rescaled matrix
+\[
+\cos^2\eta\,G'=
+\begin{bmatrix}
+\cos(2\psi)&\frac12\sin(2\eta)\sin(2\psi)\\
+\frac12\sin(2\eta)\sin(2\psi)&\frac14\sin^2(2\eta)
+\end{bmatrix}.
+\]
+The three examples below it are transcribed as written:
+\[
+\begin{array}{c|c|c}
+\psi=0&\psi=\pi/4&\psi=\pi/2\\[2pt]
+\begin{bmatrix}1&0\\0&\tfrac14\sin^2(2\eta)\end{bmatrix}&
+\begin{bmatrix}0&\tfrac12\sin(2\eta)\\
+\tfrac12\sin(2\eta)&\tfrac14\sin^2(2\eta)\end{bmatrix}&
+\begin{bmatrix}1&0\\0&0\end{bmatrix}
+\end{array}
+\]
+More examples with $\eta=0,\pi/2$ and overwritten labels follow:
+\[
+\begin{bmatrix}1&0\\0&0\end{bmatrix},\quad
+\begin{bmatrix}0&1/2\\1/2&1/4\end{bmatrix},\quad
+\begin{bmatrix}1&0\\0&1/4\end{bmatrix},\quad
+\begin{bmatrix}1&0\\0&0\end{bmatrix}.
+\]
+Small geometrical doodles appear above the last calculation:
+\[
+ds^2=\frac{\cos^2\psi}{\cos^2\eta}\,d\eta^2+
+\frac{\sin(2\eta)\sin(2\psi)}{\cos^2\eta}\,d\eta\,d\psi+
+\frac14\tan^2\eta\,d\psi^2,\quad
+s=\int_a^b\frac{\cos^2\psi}{\cos^2\eta}\ \cdots
+\]
+Czech note (normalized): one can integrate only along a curve specified parametrically.
+\ed{Several special-angle substitutions and the last line element are inconsistent with the manuscript's own matrix. The true two-variable limit requires a specified path; setting $\psi=\pi/4$ first is not equivalent to a general joint limit. For a curve $q(\lambda)$ the invariant length/proper-time integral uses $\sqrt{|g_{ij}\dot q^i\dot q^j|}$ on a non-null segment, not a single metric component.}
+\scan{018}{Lorentz transformation and inverse}
+\[
+\beta=v/c,\qquad \gamma=\frac{1}{\sqrt{1-\beta^2}},
+\qquad
+\begin{bmatrix}ct'\\x'\end{bmatrix}
+=\begin{bmatrix}\gamma&-\beta\gamma\\-\beta\gamma&\gamma\end{bmatrix}
+\begin{bmatrix}ct\\x\end{bmatrix}.
+\]
+The matrix is also expanded in $v,c$ (right edge cut off), then factored as
+$\gamma\bigl[\begin{smallmatrix}1&-\beta\\-\beta&1\end{smallmatrix}\bigr]$.
+\[
+t'=\gamma(t-vx/c^2),\quad ct'=\gamma ct-\gamma vx/c,
+\quad v/c=\beta.
+\]
+\[
+\lim_{v\to\pm c}\beta=\pm1,\qquad
+\lim_{\beta\to\pm1}\frac{1}{\sqrt{1-\beta^2}}=\infty .
+\]
+Under the note \textit{obr\'acen\v{e} (asi)} (inverse, probably):
+\[
+\begin{bmatrix}ct\\x\end{bmatrix}
+=\begin{bmatrix}\gamma&\beta\gamma\\\beta\gamma&\gamma\end{bmatrix}
+\begin{bmatrix}ct'\\x'\end{bmatrix},\qquad
+\gamma^2(1-\beta^2)=1,
+\]
+\[
+\Gamma^{-1}\Gamma=
+\begin{bmatrix}\gamma^2-\beta^2\gamma^2&0\\
+0&\gamma^2-\beta^2\gamma^2\end{bmatrix}=I_2 .
+\]
+\ed{The limit notation is overwritten and has been normalized to the dimensionless $\beta\to\pm1$ approached from inside $(-1,1)$. The inverse is correct on this domain.}
+\scan{019}{Lorentz invariance and mixed fifth-coordinate terms}
+\[
+J=\begin{bmatrix}
+\partial x/\partial x'&\partial x/\partial(ct)'\\
+\partial(ct)/\partial x'&\partial(ct)/\partial(ct)'
+\end{bmatrix}
+=\begin{bmatrix}\gamma&\beta\gamma\\\beta\gamma&\gamma\end{bmatrix}=J^T,
+\qquad G=\begin{bmatrix}1&0\\0&-1\end{bmatrix}.
+\]
+\[
+GJ=\begin{bmatrix}\gamma&\beta\gamma\\-\beta\gamma&-\gamma\end{bmatrix},
+\qquad G'=J^TGJ=
+\begin{bmatrix}\gamma^2-\beta^2\gamma^2&0\\
+0&\beta^2\gamma^2-\gamma^2\end{bmatrix}=G .
+\]
+\textit{Manuscript:} LORENTZOVA TRANSFORMACE ZACHOV\'AV\'A METRIKU.
+\[
+ds^2=\begin{bmatrix}dx&d(ct)&dw\end{bmatrix}
+\begin{bmatrix}1&0&A_x\\0&-1&A_{ct}\\A_x&A_{ct}&G_{55}\end{bmatrix}
+\begin{bmatrix}dx\\d(ct)\\dw\end{bmatrix}
+\]
+\[
+=dx^2-d(ct)^2+2A_x\,dx\,dw+2A_{ct}\,d(ct)\,dw+G_{55}dw^2.
+\]
+\ed{The handwritten expansion has overwritten terms; the expression above retains the surviving terms with the cross-term coefficients implied by the displayed symmetric matrix. The $2\times2$ Lorentz sector is invariant, while the mixed components generally transform.}
+\scan{020}{Five-dimensional rotating spherical coordinates}
+\textit{Manuscript heading (normalized):} 5 rozm\v{e}rn\'e sou\v{r}adnice sf\'erick\'e $\to$ rota\v{c}n\'i sf\'erick\'e.
+\[
+\begin{array}{c|c}
+f&f'\\\hline
+x_0=ct&x_0'=ct'=ct\\
+x_1=r&x_1'=r'=r\\
+x_2=\theta=\theta'+\Omega t'&x_2'=\theta'=\theta-\Omega t\\
+x_3=\psi&x_3'=\psi'=\psi\\
+x_4=w&x_4'=w
+\end{array}
+\]
+An unfinished derivative matrix $J_{ij}=\partial x_i/\partial x_j'$ and reciprocal partial-derivative arguments follow. The handwritten attempt is
+\[
+J=\begin{bmatrix}
+1&0&-c/\Omega&0&0\\
+0&1&0&0&0\\
+\Omega/c&0&1&0&0\\
+0&0&0&1&0\\
+0&0&0&0&1
+\end{bmatrix}.
+\]
+The entry $-c/\Omega$ is overwritten and annotated as divergent (the limit label is unclear). At the bottom:
+\[
+\frac{\partial x_2}{\partial x'_0}=
+\frac{\partial\theta}{\partial(ct')}=
+\frac{\partial(\theta'+\Omega t')}{\partial(ct')}
+=\underbrace{\frac1c\frac{\partial\theta'}{\partial t'}}_{0}
++\frac{\Omega}{c}.
+\]
+\ed{The reciprocal-partial-derivative step does not apply to a multivariable inverse Jacobian. Because $ct=ct'$ independently of $\theta'$, the entry $J_{02}$ is zero, not $-c/\Omega$. The handwritten $\Omega/c$ entry is correct. The notebook itself later removes the erroneous reciprocal entry (scan 023).}
+\scan{021}{First attempt at the rotating metric}
+Abbreviate the spherical metric repeated in the manuscript by
+\[
+G=\begin{bmatrix}
+-1&0&0&0&A_0\\
+0&1&0&0&A_R\\
+0&0&R^2&0&A_\theta\\
+0&0&0&R^2\sin^2\theta&A_\psi\\
+A_0&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix},\quad k=\Omega/c .
+\]
+The symbols $G$ and $k$ here are used to compress the repeated products.
+The notebook starts $G'=J^TGJ$, with the transpose of the attempted
+$J$ from scan 020 (one entry is overwritten). A crossed-out intermediate product before multiplication by $J$ appears as
+\[
+\begin{bmatrix}
+-1&0&kR^2&0&A_0\\
+0&1&0&0&A_R\\
+1/k&0&R^2&0&A_\theta\\
+0&0&0&R^2\sin^2\theta&A_\psi\\
+A_0&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix}.
+\]
+A final matrix is begun with first row $(-1,0,+c/\Omega,\ldots)$ and left incomplete.
+The circled side calculation reads
+\[
+R^2\sin^2\theta=R^2\sin^2(\theta'+\Omega t').
+\]
+\ed{The crossed-out product omits mixed terms and uses the erroneous reciprocal entry discussed above. The angular substitution on the side is correct for the stated coordinate transformation; it is not a new field equation.}
+\scan{022}{Completed product of the first attempt}
+With $k=\Omega/c$ (editorial abbreviation), the first product on the page is
+\[
+\begin{bmatrix}
+-1&0&kR^2&0&A_0+kA_\theta\\
+0&1&0&0&A_R\\
+1/k&0&R^2&0&A_\theta-A_0/k\\
+0&0&0&R^2\sin^2\theta&A_\psi\\
+A_0&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix}J ,
+\]
+where $J$ is the attempted matrix of scan 020. The handwritten result is
+\[
+G'=\begin{bmatrix}
+-1+k^2R^2&0&1/k+kR^2&0&A_0+kA_\theta\\
+0&1&0&0&A_R\\
+1/k+kR^2&0&1/k^2+R^2&0&A_\theta-A_0/k\\
+0&0&0&R^2\sin^2\theta&A_\psi\\
+A_0+kA_\theta&A_R&A_\theta-A_0/k&A_\psi&G_{55}
+\end{bmatrix}.
+\]
+The last angular diagonal component is annotated with
+$R^2\sin^2(\theta'+\Omega t')$.
+\ed{All $1/k$ terms arise from the incorrect Jacobian entry, and even for that attempted matrix the $(2,2)$ entry (zero-based indexing) should be $R^2-1/k^2$, not $R^2+1/k^2$. The next scan resolves the Jacobian error.}
+\scan{023}{Revised rotating metric and Kaluza--Klein notation}
+The manuscript recomputes $G'=J^TGJ$ with the revised matrix
+\[
+J=\begin{bmatrix}
+1&0&0&0&0\\0&1&0&0&0\\
+k&0&1&0&0\\0&0&0&1&0\\0&0&0&0&1
+\end{bmatrix},\quad k=\Omega/c .
+\]
+The spherical metric of scan 021 and the intermediate $J^TG$ product are repeated. The final handwritten matrix reads approximately
+\[
+\begin{bmatrix}
+-1+k^2R^2&0&kR^2&0&A_0+kA_R\\
+0&1&0&0&RA_R\\
+kR^2&0&R^2&0&RA_\theta\\
+0&0&0&R^2\sin^2\theta&RA_\psi\\
+A_0+kA_R&A_R&RA_\theta&RA_\psi&G_{55}
+\end{bmatrix}.
+\]
+The right-side annotation appears to say metric of a rotating sphere in
+Kaluza--Klein; abbreviation MRS. Some $R$ factors and the subscript of the top-right term are uncertain.
+\ed{The revised Jacobian is correct. The apparent extra $R$ factors and the $A_R$ in the temporal mixed term do not follow from the displayed input, unless separately redefining the components. The asymmetric radial entry is transcribed as read, not repaired in place.}
+\smallskip
+\noindent\textbf{Editorial calculation (2026): corrected rotating metric.}
+For the stated map and unchanged component definitions, direct multiplication gives
+\[
+\boxed{G'=\begin{bmatrix}
+-1+k^2R^2&0&kR^2&0&A_0+kA_\theta\\
+0&1&0&0&A_R\\
+kR^2&0&R^2&0&A_\theta\\
+0&0&0&R^2\sin^2(\theta'+\Omega t')&A_\psi\\
+A_0+kA_\theta&A_R&A_\theta&A_\psi&G_{55}
+\end{bmatrix}.}
+\]
+All fields are evaluated at the inverse coordinate map. Since $\det J=1$, the determinant of the metric is preserved at corresponding points; the four-dimensional block remains locally flat. The angular shift in $\theta$ is a local coordinate change, not the usual rigid azimuthal rotation about an axis. The mixed fifth-coordinate terms alone do not supply dynamics or demonstrate unification.
+
+\scan{024}{Two angular shifts in spherical coordinates}
+\textit{Manuscript:} ROTACE KOLEM 2 OS, SF. SOU\v{R}. (rotation about two axes, spherical coordinates).
+Using the manuscript's notation $\Phi$ for the second angular rate:
+\[
+ct'=ct,\quad r'=r,\quad \theta'=\theta-\Omega t,\quad
+\psi'=\psi-\Phi t.
+\]
+Write $k=\Omega/c$, $\ell=\Phi/c$ and $S=r^2\sin^2\theta$
+(editorial abbreviations). The inverse Jacobian and its product are
+\[
+J=\begin{bmatrix}1&0&0&0\\0&1&0&0\\k&0&1&0\\\ell&0&0&1\end{bmatrix},
+\quad G=\operatorname{diag}(-1,1,r^2,S),
+\]
+\[
+G'=J^TGJ=
+\begin{bmatrix}1&0&k&\ell\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{bmatrix}
+GJ
+=\begin{bmatrix}
+-1+k^2r^2+\ell^2S&0&kr^2&\ell S\\
+0&1&0&0\\kr^2&0&r^2&0\\\ell S&0&0&S
+\end{bmatrix}.
+\]
+\ed{The matrix agrees with the inverse coordinate map, with
+$\theta=\theta'+\Omega t'$ in $S$. The two angular shifts are not in general a rigid Euclidean rotation about two fixed axes; a shift in the polar angle is only a local change of coordinates. The four-dimensional metric remains flat on its regular chart.}
+\scan{025}{Line element and radial information signal}
+The upper line expands the matrix of scan 024 (primed radial coordinate
+$r'=r$):
+\begin{align*}
+ds'^2={}&
+\left(-1+\frac{\Omega^2r'^2}{c^2}
++\frac{\Phi^2r'^2\sin^2(\theta'+\Omega t)}{c^2}\right)c^2dt'^2\\
+&+2r'^2\Omega\,dt'\,d\theta'
++2r'^2\sin^2\theta\,\Phi\,dt'\,d\psi'\\
+&+dr'^2+r'^2d\theta'^2+
+r'^2\sin^2(\theta'+\Omega t)d\psi'^2,\\
+ds^2={}&-c^2dt^2+dr^2+r^2d\theta^2+r^2\sin^2\theta\,d\psi^2.
+\end{align*}
+The first example concerns information propagating in the non-rotating system:
+$\theta=0,\ \psi=0,\ d\theta=d\psi=0,\ r=ct,\ dr=c\,dt$.
+The manuscript writes (with inconsistent use of $ds$ and $ds^2$)
+\[
+ds=-dt^2+dr^2,\qquad ds=-c^2dt^2+c^2dt^2=0,\qquad ds'^2=ds^2.
+\]
+The angles obey
+\[
+\theta'=\theta-\Omega t,\quad d\theta'=-\Omega dt,\qquad
+\psi'=\psi-\Phi t,\quad d\psi'=-\Phi dt.
+\]
+The unfinished substitution at the bottom contains terms of the form
+\[
+-2r^2\Omega^2dt'^2/c,\qquad -2r^2\sin^2\theta\,\Phi^2dt'^2/c
+\]
+(with overwritten factors), followed by $c^2dt'^2+c^2t^2\Omega^2dt'^2$.
+\ed{The expanded upper line is correct with $\theta=\theta'+\Omega t'$. In the lower substitution, retaining the factors of $c$ consistently cancels the rate-dependent terms exactly. For a regular radial null ray one may take any fixed interior polar angle rather than the coordinate pole $\theta=0$.}
+\scan{026}{Events at fixed coordinates and time comparisons}
+\paragraph{2. Event at the same place in $(r,\theta,\psi)$.}
+The manuscript starts $ds^2=-c^2dt^2$, with $\theta'=\theta-\Omega t$
+and $\psi'=\psi-\Phi t$. It substitutes the angular differential terms into
+$ds'^2$; several coefficients are overwritten.
+An abandoned $\Phi=0$ calculation reads
+\[
+ds'^2=(\Omega^2r^2/c^2-1)c^2dt'^2,\qquad
+\Omega^2r^2=2,\quad |\Omega|r=\sqrt{2}.
+\]
+The last equalities are crossed out in part and dimensionally inconsistent.
+The next ratio calculation is heavily cancelled, but the final $\Phi=0$
+line reads approximately
+\[
+\left(\frac{dt'}{dt}\right)^2
+=\frac{1}{1+\Omega^2r'^2/c^2}.
+\]
+\paragraph{3. Event at the same place in $(r',\theta',\psi')$.}
+\[
+\theta=\Omega t,\quad \psi=\Phi t,\quad
+d\theta=\Omega dt,\quad d\psi=\Phi dt
+\]
+(the first angle label appears overwritten).
+\begin{align*}
+ds'^2&=(-c^2+\Omega^2r'^2+\Phi^2r'^2\sin^2(\theta'+\Omega t))dt'^2,\\
+ds^2&=-c^2dt^2+r^2\Omega^2dt^2+
+\Phi^2r^2\sin^2(\Omega t)dt^2,\\
+ds'^2&=ds^2,\qquad (dt'/dt)^2=1.
+\end{align*}
+\ed{For the map in scan 024, $t'=t$ identically, not just in example 3. A worldline fixed in the inertial chart is not fixed in the shifted chart. A different proper-time rate for a moving observer follows from the invariant line element, not from changing the time coordinate.}
+\scan{027}{Generalized angular shifts with coordinate scaling}
+\textit{Manuscript:} ZOBECN\v{E}N\'A ROTACE KOLEM 2 OS.
+Here $\alpha'=1/\alpha,\ \beta'=1/\beta$ and
+\[
+ct'=\alpha ct,\quad r'=\beta r,\quad
+\theta'=\theta-\Omega t,\quad\psi'=\psi-\Phi t .
+\]
+The manuscript expands the inverse Jacobian and $J^TGJ$:
+\[
+J=\begin{bmatrix}\alpha'&0&0&0\\0&\beta'&0&0\\
+\alpha'k&0&1&0\\\alpha'\ell&0&0&1\end{bmatrix},
+\qquad G=\operatorname{diag}(-1,1,r^2,S),
+\]
+\[
+G'=\begin{bmatrix}
+\alpha'^2(-1+k^2r^2+\ell^2S)&0&\alpha'kr^2&\alpha'\ell S\\
+0&\beta'^2&0&0\\
+\alpha'kr^2&0&r^2&0\\
+\alpha'\ell S&0&0&S
+\end{bmatrix}.
+\]
+An attempted common factor $\alpha'^2$ at the lower left is cancelled.
+\ed{This product is correct for nonzero constant $\alpha,\beta$, with
+$r=\beta'r'$ and $\theta=\theta'+\Omega\alpha't'$ in every coefficient.
+The determinant equals $(\alpha'\beta')^2\det G$.
+If either scale depends on the coordinates, its derivatives would have to be included.}
+\scan{028}{Attempt to determine the time scale}
+\textit{Manuscript:} 1. ud\'alost na jednom m\'ist\v{e} (event at one place).
+\[
+ds^2=-c^2dt^2
+\quad\text{(apparently labelled as the non-rotating system)},\qquad
+r^2=\beta'^2r'^2
+\]
+(the latter is written as arrows above the radial factors).
+\[
+ds'^2=\alpha'^2\left(-1+\frac{\Omega^2r^2}{c^2}
++\frac{\Phi^2r^2\sin^2\theta}{c^2}\right)c^2dt'^2 .
+\]
+The notebook demands $ds^2=ds'^2$ and writes
+\[
+\left(\frac{dt'}{dt}\right)^2=
+\frac{-c^2}{\alpha'^2(-c^2+\Omega^2r^2+
+\Phi^2r^2\sin^2\theta)}\stackrel{!}{=}\frac{1}{\alpha'^2}.
+\]
+A final equivalence arrow has no following calculation.
+\ed{The equality of intervals must compare the same worldline, not a rest worldline in each chart. If $dt'/dt=1/\alpha'$ as defined, the displayed equation forces $\Omega^2r^2+\Phi^2r^2\sin^2\theta=0$; no nonzero physical rotation rate is determined by this argument.}
+\scan{029}{Unfinished radial and angular distance calculation}
+The heading sets $\theta,\psi=0$ and $\Phi=0$, with
+\[
+\theta'=-\Omega t=-\Omega\alpha't',\quad
+d\theta'=-\Omega\alpha'dt',\qquad r'=ct',\quad r=ct .
+\]
+The next lines contain a spatial differential denoted approximately by $dl$:
+\[
+dl^2=c^2dt'^2+r'^2d\theta'^2+\text{[cancelled term]},
+\qquad dl^2=c^2dt'^2+\Omega^2\alpha'^2r'^2dt'^2 .
+\]
+The ratio line is written as $dl^2/dt^2=c^2+\Omega^2r^2$
+(primes on some symbols are ambiguous). On the right:
+\[
+ds^2/dt^2=-c^2,\qquad ds^2=-c^2dt^2-\cdots.
+\]
+The last two lines start
+\[
+\frac{ds'^2}{dt'^2}=\alpha'^2(-c^2+\Omega^2\beta'^2r'^2),
+\qquad ds'^2=\alpha'^2(-c^2+\Omega^2\beta'^2r'^2)-\cdots.
+\]
+\ed{This is incomplete and mixes coordinate spatial distance with invariant spacetime interval. If both $r=ct$ and $r'=ct'$ describe the same nontrivial radial ray under constant scaling, $\beta=\alpha$. The invariant null condition does not itself fix their common value.}
+\scan{030}{Proposed determination of scale functions}
+\textit{Manuscript:} Hled\'an\'i $\alpha,\beta$ resp.\ $\alpha',\beta'$.
+\[
+\alpha=\frac1{\alpha'}=f(\Omega,\Phi)
+\xrightarrow{\Phi=0}f_1(\Omega),\qquad
+\beta=\frac1{\beta'}=f(\Omega,\Phi)
+\xrightarrow{\Phi=0}f_2(\Omega).
+\]
+The rest of the page is blank. The same symbol $f$ is written for both
+functions, despite their different subscripts in the special case.
+\ed{No functions are determined on this page. The coordinate scaling is arbitrary (nonzero constants) unless independent physical or coordinate-normalization conditions are supplied. A dimensionless rate-dependent scale would also require an appropriate dimensionless combination of the rates with other parameters.}
+\medskip
+\noindent\textbf{Editorial synthesis (2026): invariant interval.}
+The geometry of scans 024--030 is summarized exactly by the pullback
+\[
+ds^2=-c^2dt^2+dr^2+
+r^2(d\theta'+\Omega dt)^2+
+r^2\sin^2(\theta'+\Omega t)(d\psi'+\Phi dt)^2 .
+\]
+For a radial null ray, $dr=c\,dt$ and the angular brackets vanish.
+For a timelike observer at fixed shifted spatial coordinates, by contrast,
+\[
+\frac{d\tau}{dt}=\sqrt{1-\frac{r^2}{c^2}
+(\Omega^2+\Phi^2\sin^2\theta)} .
+\]
+This holds only where the radicand is positive. It is special-relativistic
+proper time along an actual moving worldline, not a new gravitational law.
+The determinant of the unscaled metric is $-r^4\sin^2\theta$ in
+$(ct',r',\theta',\psi')$ coordinates. Local invertibility and flatness
+preclude interpreting the sign change of $g'_{00}$ alone as a curvature
+singularity.
+
+
+\subscan{buhvico}{001}{Quadratic time-coordinate branches}
+The loose sheet begins with a two-coordinate line element:
+\[
+-dx_0^2+r^2dx_2^2=
+(-1+\Omega^2r^2/c^2)dx_0'^2+
+2r^2(\Omega/c)dx'_0dx'_2+r^2dx_2'^2 .
+\]
+Under case (1), $dx_2=0$, the manuscript substitutes
+\[
+dx_2=dx_2'-(\Omega/c)dx_0=0,\qquad dx'_2=(\Omega/c)dx_0 .
+\]
+Introduce $u=r^2\Omega^2/c^2$ for the repeated coefficient. The resulting
+quadratic and root calculation, as written, are
+\begin{align*}
+(u-1)dx_0'^2+2u\,dx'_0dx_0+(u+1)dx_0^2&=0,\\
+dx_0'&=\frac{-2u\,dx_0\pm\sqrt{4u^2dx_0^2-4(u^2-1)dx_0^2}}{2(u-1)}\\
+&=\frac{-u\,dx_0\pm|dx_0|}{u-1}.
+\end{align*}
+A case split by the sign of $dx_0$ leads to two labelled solutions:
+\[
+(1)\quad dx'_0=-dx_0,\qquad
+(2)\quad dx'_0=-dx_0\,\frac{u+1}{u-1}.
+\]
+Limits listed for solution (2), implicitly with $dx_0>0,\ \Omega>0$:
+\[
+\begin{array}{ll}
+r\to0:\ dx'_0\to dx_0,&r\to\infty:\ dx'_0\to-dx_0,\\
+r\to(c/\Omega)^-:\ dx'_0\to+\infty,&
+r\to(c/\Omega)^+:\ dx'_0\to-\infty.
+\end{array}
+\]
+\ed{The quadratic factorization is correct for its written coefficients, but the assumptions are inconsistent with the metric on this sheet. Its positive mixed term requires $x_2=x_2'+(\Omega/c)x'_0$, hence $dx'_2=-(\Omega/c)dx'_0$ when $dx_2=0$. With $x'_0=x_0$ as in scan 020, no new time-coordinate branch exists. The pole of the formal solution is not evidence of reversed time.}
+\subscan{buhvico}{002}{Diagonal five-dimensional metric}
+The sheet tabulates a diagonal metric:
+\[
+G=\operatorname{diag}\left(
+1,\ \sin^2\nu+G_{55}\cos^2\nu,\ 
+R^2\sin^2\nu,\ R^2\sin^2\nu\sin^2\theta,\
+R^2(\cos^2\nu+G_{55}\sin^2\nu)\right).
+\]
+The third angular factor $\sin^2\nu$ is overwritten, but the lower matrix
+clarifies the intended reading. Under the Czech note \textit{je-li}
+(if) $G_{55}=1$:
+\[
+G=\operatorname{diag}
+(1,1,R^2\sin^2\nu,R^2\sin^2\nu\sin^2\theta,R^2).
+\]
+\ed{The first diagonal entry is positive as written, unlike the time-negative convention of scan buhvico/004. For $G_{55}=1$ and vanishing original mixed components, the spatial block is the usual four-dimensional Euclidean hyperspherical metric. For a general $G_{55}$, a radial--angular cross term must also be retained under the reconstructed map below; a diagonal matrix alone is not the full pullback.}
+\subscan{buhvico}{003}{Radial coefficient with mixed fifth-coordinate terms}
+The expanded expression is transcribed in compact form using
+\[
+\mathbf n=(\sin\theta\cos\psi,\sin\theta\sin\psi,\cos\theta)^T,\qquad
+\mathbf A=(A_1,A_2,A_3)^T.
+\]
+Reading the indices as $g'_{22}$ (one-based radial coordinate), the top
+calculation is
+\begin{align*}
+g'_{22}={}&\sin^2\nu(\sin^2\theta\cos^2\psi+
+ \sin^2\theta\sin^2\psi+\cos^2\theta)\\
+&+\cos\nu\sin\nu(A_1n_1+A_2n_2+A_3n_3)\\
+&+\sin\nu\cos\nu(A_1n_1+A_2n_2+A_3n_3)+G_{55}\cos^2\nu\\
+={}&\sin^2\nu+G_{55}\cos^2\nu+
+A_1\sin(2\nu)\sin\theta\cos\psi\\
+&+A_2\sin(2\nu)\sin\theta\cos\psi+
+A_3\sin(2\nu)\cos\theta .
+\end{align*}
+The second $\cos\psi$ in the simplified line appears as written, although
+the corresponding expanded term has $\sin\psi$. The boxed result is
+\[
+\boxed{g'_{22}=\sin^2\nu+G_{55}\cos^2\nu+
+\frac{\mathbf A\cdot\mathbf r}{|\mathbf r|}\sin(2\nu).}
+\]
+The bottom contains the sine addition formula and the double-angle identity
+$\sin(2\nu)=2\sin\nu\cos\nu$ with abandoned intermediate lines.
+\ed{For $\mathbf r=R\sin\nu\,\mathbf n$ and $R\sin\nu>0$, the boxed expression is correct for the metric and map reconstructed from scan buhvico/004. The $A_2$ term in the simplified component expression should be $\sin\theta\sin\psi$ rather than $\sin\theta\cos\psi$.}
+\subscan{buhvico}{004}{Five-dimensional product and unfinished pullback}
+The handwritten $GJ$ is given here with its repeated vector factors grouped.
+Let $\mathbf n_\theta=\partial_\theta\mathbf n$,
+$\mathbf n_\psi=\partial_\psi\mathbf n$, $a=\mathbf A\cdot\mathbf n$,
+$b=\mathbf A\cdot\mathbf n_\theta$, $d=\mathbf A\cdot\mathbf n_\psi$,
+$s=\sin\nu$, $q=\cos\nu$, and $h=G_{55}$.
+These are editorial abbreviations, with the three middle rows combined:
+\[
+GJ=\begin{bmatrix}
+-1&A_0q&0&0&-A_0Rs\\
+\mathbf 0&s\mathbf n+q\mathbf A&Rs\mathbf n_\theta&
+ Rs\mathbf n_\psi&R(q\mathbf n-s\mathbf A)\\
+A_0&sa+hq&Rsb&Rsd&R(qa-hs)
+\end{bmatrix}.
+\]
+The lower, incomplete $G'$ grid on the page contains only
+\[
+G'_{1,:}=(-1,A_0q,0,0,-A_0Rs),\quad G'_{21}=A_0q.
+\]
+\ed{The product suggests the coordinate map
+\[
+(ct,R,\theta,\psi,\nu)\longmapsto
+(ct,R\sin\nu\,\mathbf n,R\cos\nu)
+\]
+and input metric
+$G=\left[\begin{smallmatrix}
+-1&\mathbf0^T&A_0\\
+\mathbf0&I_3&\mathbf A\\
+A_0&\mathbf A^T&h
+\end{smallmatrix}\right]$.
+This reconstruction explains the entries, but the coordinate map itself is not explicitly written on the sheet.}
+\smallskip
+\noindent\textbf{Editorial completion (2026):} taking the same definitions,
+\[
+J^TGJ=
+\begin{bmatrix}
+-1&A_0q&0&0&-A_0Rs\\
+A_0q&s^2+hq^2+2asq&Rsqb&Rsqd&B\\
+0&Rsqb&R^2s^2&0&-R^2s^2b\\
+0&Rsqd&0&R^2s^2\sin^2\theta&-R^2s^2d\\
+-A_0Rs&B&-R^2s^2b&-R^2s^2d&C
+\end{bmatrix},
+\]
+\[
+B=R\bigl[(1-h)sq+a(q^2-s^2)\bigr],\qquad
+C=R^2(q^2+hs^2-2asq).
+\]
+This completion is new editorial mathematics, not a claim that the
+missing entries were in the original manuscript.
+\subscan{buhvico}{005}{Fifth angular coefficient}
+The single coefficient calculation reads
+\begin{align*}
+g_{55}={}&R^2\cos^2\nu\sin^2\theta\cos^2\psi+
+ R^2\cos^2\nu\sin^2\theta\sin^2\psi\\
+&+R^2\cos^2\nu\cos^2\theta+R^2\sin^2\nu\\
+={}&R^2\cos^2\nu\sin^2\theta+R^2\cos^2\nu\cos^2\theta+R^2\sin^2\nu\\
+={}&R^2\cos^2\nu+R^2\sin\nu=R^2.
+\end{align*}
+The last sine appears without its square. An overwritten factor after
+$\cos^2\theta$ in the first expansion is cancelled.
+\ed{The conclusion is correct when the final sine is squared, for the special case $h=1,\ \mathbf A=0$ of the preceding reconstructed metric. The general coefficient is $C$ from scan buhvico/004.}
+\medskip
+\noindent\textbf{Editorial synthesis (2026): determinant and signature.}
+For the time-negative input in scan buhvico/004, the Schur complement of
+$\operatorname{diag}(-1,I_3)$ is
+\[
+\sigma=h+A_0^2-|\mathbf A|^2,\qquad \det G=-\sigma.
+\]
+Its hyperspherical pullback has determinant
+\[
+\det(J^TGJ)=-R^6\sin^4\nu\sin^2\theta\,\sigma .
+\]
+On a regular chart, $\sigma>0$ gives one negative metric direction,
+$\sigma<0$ gives two, and $\sigma=0$ is true metric degeneracy
+(distinct from chart degeneracy at $R=0$ or the angular poles).
+These algebraic signatures do not determine curvature or dynamics.
+
+
+
+
+
+\coscan{001}{001}{Expanding hypersphere: coordinate map}
+The upper lines give hyperspherical coordinates, with the time factor
+written alongside the first line (its final notation is unclear):
+\begin{align*}
+ W&=R\cos\theta,& X&=R\sin\theta\cos\psi_1,\\
+ Y&=R\sin\theta\sin\psi_1\cos\psi_2,&
+ Z&=R\sin\theta\sin\psi_1\sin\psi_2,\\
+ T&=t,& R&=e^{H_0t}.
+\end{align*}
+The cosine in the expression for $Y$ is overwritten. For compactness
+write $r=\sqrt{x^2+y^2+z^2}$, $q=\sqrt{y^2+z^2}$,
+$\rho=\sqrt{x^2+y^2+z^2+w^2}$ (editorial abbreviations).
+The inverse angular ratios on the sheet are
+\[
+\cos\psi_1=\frac{x}{r},\quad
+\cos\psi_2=\frac{y}{q},\quad \sin\psi_2=\frac{z}{q},\qquad
+\cos\theta=\frac{w}{\rho},\quad \sin\theta=\frac{r}{\rho}.
+\]
+In expanded form the map reads
+\begin{align*}
+ W&=e^{H_0t}\frac{w}{\rho},&
+ X&=e^{H_0t}\frac{r}{\rho}\frac{x}{r},\\
+ Y&=e^{H_0t}\frac{r}{\rho}\frac{q}{r}\frac{y}{q},&
+ Z&=e^{H_0t}\frac{r}{\rho}\frac{q}{r}\frac{z}{q},\qquad T=t.
+\end{align*}
+A bottom note appears to restrict the chart to $x,y,z,w>0$.
+\ed{With $\mathbf u=(x,y,z,w)^T$ and $a(t)=a_0e^{H_0t}$,
+the reduced map is $\mathbf Q=a\mathbf u/\rho$ on $\rho>0$.
+The manuscript implicitly takes $a_0=1$; a length scale is necessary
+if coordinates carry length units. The angular chart has restrictions,
+but the normalized vector map is defined for all nonzero inputs.}
+\coscan{002}{002}{Derivatives of the fourth coordinate}
+With $a=e^{H_0t}$ and the previous definition of $\rho$,
+the sheet differentiates $W=aw/\rho$:
+\begin{align*}
+ \partial_t W&=H_0aw/\rho=H_0w,\\
+ \partial_x W&=-awx/\rho^3=-wx/a^2,\\
+ \partial_y W&=-awy/\rho^3=-wy/a^2,\\
+ \partial_z W&=-awz/\rho^3=-wz/a^2,\\
+ \partial_w W&=a(1/\rho-w^2/\rho^3)=1-w^2/a^2.
+\end{align*}
+An extraneous overwritten factor in the final derivation is not used
+in the boxed answer.
+\ed{The rightmost equalities hold only on $\rho=a$. The preceding
+expressions are the ambient partial derivatives at independent
+$(t,x,y,z,w)$. One must not replace $W$ by $w$ before differentiating
+and then treat these five coordinates as independent.}
+\coscan{003}{003}{Radius identity and inverse time}
+The repeated map is
+\[
+ (X,Y,Z,W)=\frac{e^{H_0t}}{\rho}(x,y,z,w),\qquad T=t .
+\]
+The lower calculation gives
+\[
+ X^2+Y^2+Z^2+W^2=e^{2H_0t},\qquad
+ e^{H_0t}=\sqrt{X^2+Y^2+Z^2+W^2},
+\]
+\[
+ t=\frac{1}{H_0}\ln\sqrt{X^2+Y^2+Z^2+W^2}.
+\]
+A repeated ratio involving $w/\rho$ and $W/a$ has
+ambiguous capitalization. At $t=0$ the sheet records
+$X^2+Y^2+Z^2+W^2=1$.
+\ed{For a dimensional radius use
+$t=H_0^{-1}\ln(|\mathbf Q|/a_0)$ when $H_0\ne0$.
+The output radius is constrained, but the input radius is lost:
+all positive rescalings of the input vector give the same output.
+Thus the radius identity is not an inverse of the five-dimensional map.}
+\coscan{004}{004}{Derivatives of the first spatial coordinate}
+For $X=ax/\rho$, the handwritten simplifications are
+\begin{align*}
+ \partial_t X&=H_0ax/\rho=H_0x,\\
+ \partial_x X&=a(1/\rho-x^2/\rho^3)=1-x^2/a^2,\\
+ \partial_y X&=-xy/a^2,\qquad
+ \partial_z X=-xz/a^2,\\
+ \partial_w X&=-xw/a .
+\end{align*}
+The last denominator appears without the square.
+\ed{On $\rho=a$, the correct final derivative is $-xw/a^2$.
+Before imposing the constraint the off-diagonal derivatives are
+$-axu_j/\rho^3$. The derivatives are checked symbolically in
+\texttt{checks.py}.}
+\coscan{005}{005}{Geometric construction and planar analogy}
+The sheet contains three-axis sketches and a projected spherical arc,
+with $R=e^{H_0t}$ and a notation resembling $x\sim\theta$.
+A logarithmic factor is crossed out next to an exponential.
+The lower sketch gives the three-dimensional analogue
+\[
+ X=R\sin\theta\cos\psi_1,\quad
+ Y=R\sin\theta\sin\psi_1,\quad Z=R\cos\theta,
+\]
+\[
+ \cos\psi_1=\frac{x}{\sqrt{x^2+y^2}},\qquad
+ r\cos\psi'=y,\qquad x^2+y^2=r^2,
+\]
+and a relation resembling $r^2/R^2=\theta^2$. Some primed angles,
+sine/cosine factors and overwritten symbols are unclear.
+\ed{For the projected radius $r=R\sin\theta$ the exact identity
+is $r^2/R^2=\sin^2\theta$; the written relation is valid to
+leading order for small $\theta$. The sketches are described, not redrawn.}
+\coscan{005 (2)}{005\%20(2)}{Column sums of the Jacobian}
+The separate sheet starts with a column-sum condition
+\[
+ J_{11}+J_{21}+J_{31}+J_{41}+J_{51}=1,
+ \qquad J_{11}=1.
+\]
+The next line seems to give
+$J_{21}+J_{31}+J_{41}+J_{51}=1$.
+Other columns ($j=2,3,4,5$) are written as
+\[
+ \sum_{i=2}^{5}J_{ij}=1.
+\]
+At the bottom the first-column terms
+$J_{21},J_{31},J_{41},J_{51}$ are set to zero.
+\ed{The first two equalities imply a sum of zero, not one.
+The column-sum assumptions for the other columns are not consequences
+of the coordinate map. A Jacobian is not generally a stochastic matrix;
+the zero entries in the first column depend on the transposed convention
+used on the next sheet.}
+\coscan{006}{006}{Five-dimensional Jacobian and its rank}
+The matrix on the sheet, in compact block notation, is
+\[
+ J_{\rm ms}=\frac{1}{a^2}
+ \begin{bmatrix}
+ a^2&H_0a^2\mathbf u^T\\
+ \mathbf0&a^2 I_4-\mathbf u\mathbf u^T
+ \end{bmatrix},\qquad a=e^{H_0t}.
+\]
+Here $\mathbf u=(x,y,z,w)^T$, and the matrix is transposed
+relative to the output-by-input convention.
+\ed{For independent input coordinates, put $\mathbf n=\mathbf u/\rho$
+and $P=I_4-\mathbf n\mathbf n^T$. The general Jacobian of
+$(t,\mathbf u)\mapsto(t,a(t)\mathbf n)$ is
+\[
+ J=\begin{bmatrix}1&\mathbf0^T\\
+ \dot a\mathbf n&(a/\rho)P\end{bmatrix}.
+\]
+On $\rho=a$ this equals the transpose of the manuscript matrix.
+Since $P^2=P$, $P\mathbf n=0$ and $\operatorname{tr}P=3$,
+$J$ has rank four, not five. The radial input direction is redundant.}
+\medskip
+\noindent\textbf{Editorial synthesis (2026): induced cosmological metric.}
+Assume a flat five-dimensional ambient metric
+$-c^2dT^2+d\mathbf Q\cdot d\mathbf Q$.
+The pullback to all five input coordinates is degenerate.
+On the four-dimensional image, $\mathbf Q=a(t)\mathbf n$ and
+$\mathbf n\cdot d\mathbf n=0$ instead give
+\[
+ ds^2=-(c^2-\dot a^2)dt^2+a^2d\Omega_3^2,
+ \quad d\Omega_3^2=d\theta^2+\sin^2\theta
+ (d\psi_1^2+\sin^2\psi_1d\psi_2^2).
+\]
+For $|\dot a|<c$, proper time satisfies
+$d\tau=\sqrt{1-\dot a^2/c^2}\,dt$.
+This is a closed FLRW-type induced geometry under the stated
+assumption, not a derivation of Einstein dynamics. Exponential expansion
+was prescribed in the original coordinates and is not generally
+exponential in proper time. Degeneracy at $|\dot a|=c$ is not by itself
+a physical-singularity theorem. This kinematic construction provides
+a concrete rank-reduction benchmark for later research.
+
+\coscan{008}{008}{Attempted inverse Jacobian}
+With $a=e^{H_0t}$ and $\mathbf u=(x,y,z,w)^T$, the sheet
+labels a matrix $J^{-1}$ and gives the following formal array:
+\[
+ a^2\begin{bmatrix}
+ J_{11}/a^2&J_{12}&J_{13}&J_{14}&J_{15}\\
+ J_{21}/(H_0a^2x)&J_{22}/(a^2-x^2)&J_{23}/xy&J_{24}/xz&J_{25}/xw\\
+ J_{31}/(H_0a^2y)&J_{32}/xy&J_{33}/(a^2-y^2)&J_{34}/yz&J_{35}/yw\\
+ J_{41}/(H_0a^2z)&J_{42}/xz&J_{43}/zy&J_{44}/(a^2-z^2)&J_{45}/zw\\
+ J_{51}/(H_0a^2w)&J_{52}/wx&J_{53}/wy&J_{54}/wz&J_{55}/(a^2-w^2)
+ \end{bmatrix}.
+\]
+Several exponents and factors are overwritten; the powers of $a$
+are read in accordance with the preceding sheet. The off-diagonal
+denominators are written without minus signs.
+\ed{This is not a valid general matrix-inversion algorithm.
+The $J_{ij}$ above are unspecified, and the rank-four map
+of scan 006 admits no ordinary five-by-five inverse.
+For the output-by-input convention on $\rho=a$, write
+$J=\left[\begin{smallmatrix}1&0\\v\mathbf n&P\end{smallmatrix}\right]$,
+where $v=\dot a$. An editorial generalized inverse is
+\[
+ K=\begin{bmatrix}1&0\\0&P\end{bmatrix},
+ \qquad KJ=K,\quad JK=J,\quad JKJ=J,\quad KJK=K.
+\]
+It recovers the time and tangential components, not the lost radial
+component. It need not be the Moore--Penrose inverse. The formula
+assumes the unit-radius constraint in normalized variables.}
+\coscan{009}{009}{Normalized form of the Jacobian}
+The columns are labelled $\partial T/\partial x_i$,
+$\partial X/\partial x_i$, through $\partial W/\partial x_i$;
+the printed row convention is thus the transpose of the usual one.
+The upper matrix has first row
+$(1,H_0x,H_0y,H_0z,H_0w)$ and first column $(1,0,0,0,0)^T$.
+The spatial block is $I_4-\mathbf u\mathbf u^T/a^2$.
+The substitution at the centre reads
+\[
+ x'=x/a,\qquad y'=y/a,\qquad R=H_0a ,
+\]
+with analogous primed variables for $z,w$ in the lower array.
+\[
+ J_{\rm ms}=
+ \begin{bmatrix}
+ 1&Rx'&Ry'&Rz'&Rw'\\
+ 0&1-x'^2&-y'x'&-z'x'&-w'x'\\
+ 0&-x'y'&1-y'^2&-z'y'&-w'y'\\
+ 0&-x'z'&-y'z'&1-z'^2&-w'z'\\
+ 0&-x'w'&-y'w'&-z'w'&1-w'^2
+ \end{bmatrix}.
+\]
+\ed{Here the symbol $R$ denotes a rate, not the radius of scan 001.
+For $\rho=a$, the normalized vector $\mathbf n=(x',y',z',w')^T$
+has unit norm and the spatial block is exactly $P=I_4-\mathbf n\mathbf n^T$.
+The normalization makes the radial null direction explicit.}
+\coscan{010}{010}{Complex spiral and expansion rate}
+Using $j^2=-1$, the initial line is approximately
+\[
+ z=\xi+j\eta=e^{(\alpha\pm j\beta)\zeta}e^{j\varphi_0}.
+\]
+For an expanding distance $D$, the sheet writes
+\[
+ \frac{dD}{dt}=D_0H_0 e^{H_0t}e^{-H_0t_0},\qquad t_0=0,
+\]
+\[
+ \left|\frac{dz}{d\zeta}\right|
+ =e^{(\alpha^2+\beta^2)\zeta/2}\sqrt{\alpha^2+\beta^2}.
+\]
+Matching prefactors and exponents is recorded as
+\[
+ \sqrt{\alpha^2+\beta^2}=D_0H_0,\qquad
+ \frac{\alpha^2+\beta^2}{2}=H_0,\qquad
+ \beta^2=2H_0-\alpha^2.
+\]
+Then $D_0^2H_0^2=2H_0$ leads to the boxed
+$H_0=2/D_0^2$. The lower lines repeat the squared-prefactor
+and exponent comparisons; their left sides appear to denote
+squared derivatives, though the placement of the squares is ambiguous.
+\ed{For real $\alpha,\beta,\zeta$ the actual derivative modulus
+is $\sqrt{\alpha^2+\beta^2}e^{\alpha\zeta}$.
+The written exponent does not follow from the complex exponential.
+The boxed result follows algebraically from the two written matching
+assumptions when $H_0\ne0$, but is not a physical Hubble-rate prediction:
+the coordinate identification and units have not been established.}
+\coscan{011}{011}{Arc length and reparametrization integral}
+An upper crossed-out derivative appears next to $e^{j\varphi_0}$.
+Put $k=(\alpha^2+\beta^2)/2$ for the exponent as written.
+The main equations read
+\begin{align*}
+ dt&=\sqrt{dz^2+d\zeta^2}=d\zeta\sqrt{1+e^{k\zeta}},\\
+ \frac{dD}{dt}&=D_0H_0e^{H_0(t-t_0)},\\
+ \frac{dD}{d\zeta}&=\sqrt{1+e^{k\zeta}}D_0H_0e^{H_0(t-t_0)},\\
+ t-t_0&=\int_{\zeta_0}^{\zeta}\sqrt{1+e^{ks}}\,ds.
+\end{align*}
+Here the integral dummy variable is editorial. A substitution
+$u=(1+e^{k\zeta})^{3/2}$ is circled, and
+$du=\tfrac32\sqrt{1+e^{k\zeta}}ke^{k\zeta}d\zeta$ appears below.
+The attempted antiderivative contains terms
+$\tfrac{4}{3(\alpha^2+\beta^2)}\int(u^{2/3}-1)du$
+and $\tfrac{4}{5(\alpha^2+\beta^2)}[u^{5/3}-u]$
+(the notation is partly overwritten).
+\ed{The substitution requires division by $u^{2/3}-1$, not
+multiplication. In fact, for real $k\ne0$, define
+$S=\sqrt{1+e^{k\zeta}}>1$. A correct primitive of the
+written integrand is
+\[
+ F(\zeta)=\frac1k\left(2S+\ln\frac{S-1}{S+1}\right).
+\]
+The definite time increment is $F(\zeta)-F(\zeta_0)$.
+A Euclidean arc-length construction would use $|dz|^2$, not
+the complex-valued $dz^2$; see the corrected exponent on scan 013.
+It is not a derivation of Lorentzian proper time.}
+\coscan{012}{012}{Spiral sketch and competing parameter relations}
+A sketch shows a tapered circular surface with an axial line.
+The upper calculation repeats
+\[
+ z=e^{(\alpha\pm j\beta)\zeta}e^{j\varphi_0},
+ \qquad z'=(\alpha\pm j\beta)z.
+\]
+It attempts a product with the complex conjugate, followed by
+$|z'|=e^{(\alpha^2+\beta^2)\zeta/2}\sqrt{\alpha^2+\beta^2}$.
+On the right is the expansion law
+\[
+ D=D_0e^{H_0(t-t_0)},\qquad \dot D=D_0H_0e^{H_0(t-t_0)}.
+\]
+A middle group of tentative relations reads
+\[
+ H_0=\alpha,\quad D_0e^{-H_0t_0}=\sqrt{\alpha^2+\beta^2},
+ \quad (\alpha^2+\beta^2)/2=H_0.
+\]
+For $t_0=0$ the sheet obtains $D_0^2=H_0^2+\beta^2$,
+and $\beta=\sqrt{D_0^2-H_0^2}$.
+The lower part contains crossed and alternative algebra,
+including $t\sim\zeta^2$, $\sqrt{\alpha^2+\beta^2}=D_0$,
+$\beta^2=D_0^2-\alpha^2$, and a final expression resembling
+$\alpha^2=(2H_0+D_0^2)/2$. Several signs are unclear.
+\ed{For the stated trajectory,
+$e^{(\alpha+j\beta)\zeta}e^{(\alpha-j\beta)\zeta}
+=e^{2\alpha\zeta}$, not an exponential of the squared modulus
+of $\alpha+j\beta$. The various matching relations on the sheet
+are not mutually justified. Even if $t=\zeta$, matching $|z'|$
+to $\dot D$ requires $D_0H_0$ (for positive $H_0$), not $D_0$.
+An identification of units and a dynamical law remain absent.}
+\coscan{013}{013}{Corrected complex spiral speed and tangent phase}
+The drawings show axes $\xi,\eta,\zeta$, a circular section
+and a tapered surface. The initial point is $z_0=e^{j\varphi_0}$.
+The sheet writes
+\[
+ z(\zeta)=e^{(\alpha\pm j\beta)\zeta}e^{j\varphi_0},\qquad
+ \frac{dz}{d\zeta}=e^{j\varphi_0}(\alpha\pm j\beta)
+ e^{(\alpha\pm j\beta)\zeta}.
+\]
+The finite-difference calculation is
+\begin{align*}
+ dl(\zeta)&=|z(\zeta)-z(\zeta+d\zeta)|\\
+ &=e^{\alpha\zeta}|1-e^{(\alpha\pm j\beta)d\zeta}|,\\
+ |dz|&=\sqrt{\alpha^2+\beta^2}e^{\alpha\zeta}d\zeta,\\
+ \frac{du}{d\zeta}&=\sqrt{1+(\alpha^2+\beta^2)e^{2\alpha\zeta}} .
+\end{align*}
+The lower phase formulas appear to read
+$d\varphi/d\zeta=\varphi_0+\arg(\alpha\pm j\beta)+\beta\zeta$
+and $d\varphi=C\,d\zeta+\beta\zeta\,d\zeta$.
+\ed{The speed and axial arc-length formula on this sheet are correct
+for increasing $\zeta$ and Euclidean geometry.
+For $\lambda=\alpha+j\beta\ne0$, the unwrapped tangent angle is
+$\varphi_{\rm tan}=\varphi_0+\arg\lambda+\beta\zeta$,
+so its derivative is $\beta$, not the angle itself.
+The sign reverses for the conjugate branch.
+The arc-length primitive of scan 011 generalizes with
+$S=\sqrt{1+B e^{k\zeta}}$, $B=\alpha^2+\beta^2$, $k=2\alpha$.
+For $\alpha=0$, the speed is constant and integration is linear.
+This establishes an exact geometric spiral model,
+not a cosmological evolution law.}
+
+\wavescan{1}{Gaussian packet and transformed signs}
+The heading appears to read \emph{vlnovy paket (nedisperzni)}
+(nondispersive wave packet), with references resembling (7.9) and [31].
+The upper expression, with overwritten signs and a partially ambiguous
+normalization, is read as
+\[
+ \psi(x,t)=\frac{1}{\pi^{1/4}\sqrt{\sigma}}
+ e^{-(x\pm ct)^2/(2\sigma^2)}e^{\pm i\omega(\pm x/c-t)} .
+\]
+The uncertainties are written
+$\Delta x=\sigma/\sqrt2$ and $\Delta p=\hbar/(\sqrt2\sigma)$
+(the latter radical/denominator is not completely clear).
+There are marginal phase calculations and a crossed-out note
+about the photon relation $p_0=E/c$.
+\par\medskip
+The lower part, headed \emph{second term -- already known}, attempts
+to substitute Lorentz-like expressions into the Gaussian factor.
+With editorial abbreviation $b=v/c$ and sign variables
+$s_1,s_2=\pm1$, the legible numerator is
+\[
+ L=s_1(x-vt)+s_2(ct-bx)
+   =x(s_1-bs_2)+ct(s_2-bs_1).
+\]
+The intermediate continuation uses imaginary factors and
+$\sqrt{b^2-1}$ in the denominator; several signs and powers
+are overwritten. The final square is expanded as
+\[
+ L^2=x^2(s_1-bs_2)^2+(ct)^2(s_2-bs_1)^2+2xct\,C,
+\quad C=(s_1-bs_2)(s_2-bs_1).
+\]
+An earlier line appears to give
+$C=s_1s_2-b(s_1^2+s_2^2)+s_1s_2b$,
+with the final power of $b$ unclear; the following line has
+$C=s_1s_2(1+b)-2b$.
+\ed{The correct coefficient is
+$C=s_1s_2(1+b^2)-b(s_1^2+s_2^2)$.
+The standard normalized real-width Gaussian at fixed time gives
+$\Delta x\Delta p=\hbar/2$. For consistently correlated signs
+the envelope and carrier can depend on one null coordinate,
+and thus solve the one-dimensional wave equation. Independent
+sign choices do not in general have that property.}
+\wavescan{2}{Two branches and large-velocity limit}
+The sheet separates two sign cases (using $b=v/c$):
+\begin{align*}
+ s_2=s_1:\qquad & A=B=(1-b)^2,\quad C=(1-b)^2,\\
+ &L^2=(x+ct)^2(1-b)^2;\\
+ s_2=-s_1:\qquad & A=B=(1+b)^2,\quad C=-(1-b)^2,\\
+ &L^2=(x-ct)^2(1+b)^2.
+\end{align*}
+The second written $C$ appears to retain the minus in $(1-b)$
+despite the final factored result.
+The central expression is marked \emph{VZDY} (always):
+\[
+ \exp\left(\frac{+(x\mp ct)^2(1\pm b)^2}
+ {2\sigma(b^2-1)}\right).
+\]
+Here the handwritten width appears as $\sigma$, without a clear square.
+The two quotients are reduced to $(b+1)/(b-1)$ and
+$(b-1)/(b+1)$, followed by a large-$v$ limit.
+At the bottom the manuscript equates them and obtains
+\[
+ (b-1)^2=(b+1)^2,\qquad b^2-2b+1=b^2+2b+1.
+\]
+The notes reject $b=0$ under $|b|>1$ and mention $b=\infty$.
+\ed{The second mixed coefficient must be $C=-(1+b)^2$.
+For $|b|<1$, the real Lorentz map gives the null-coordinate
+scale factors $(1\mp b)/\sqrt{1-b^2}$.
+Formal analytic continuation beyond $|b|=1$ makes the squared
+scale negative and a decaying Gaussian becomes growing.
+Both displayed quotients are positive for $|b|>1$; the resulting
+positive Gaussian exponent is not square-integrable on the real line.
+The quotients approach one as $|b|\to\infty$, but are equal
+only at finite $b=0$ (excluding $b=\pm1$).
+This is a formal continuation, not a physical superluminal boost.}
+\wavescan{3}{Photon phase and signed speed}
+The diagonal notes repeat the spatial phase $e^{ip_0x/\hbar}$,
+the relation $p_0=E/c$ (for photons), and compare
+positive and negative signs of $c$ with those of $p_0$.
+An upper phase expression appears to be
+$e^{i2\pi\nu(x/c-t)}$; a second nearby line is partly illegible.
+The lower part distinguishes a larger symbol $C$ and a smaller
+$c$ with arrows, apparently $C=\pm c$. It gives
+\[
+ p_0=\frac{E}{C},\qquad
+ e^{ip_0x/\hbar}=e^{iEx/(C\hbar)},
+\]
+\[
+ e^{iE(x-Ct)/(C\hbar)}
+ =e^{i2\pi\nu(x/C-t)}
+ =e^{i2\pi\nu(\pm x/c-t)} .
+\]
+Some signs and the capitalization of $C$ are editorial readings
+of the overwritten notation.
+\ed{Use $c>0$ for the invariant speed and $C=s c$,
+$s=\pm1$, for signed propagation velocity. With $E=h\nu>0$,
+the signed one-dimensional photon momentum is $p=sE/c$,
+and the phase is $(px-Et)/\hbar$. Reversing propagation does
+not require negative energy or an imaginary speed.
+These phases are the two ordinary travelling-wave branches.}
+\wavescan{4}{Balanced exponential factors}
+The short final sheet circles $e^{-x^2}e^{+x^2}$ and labels
+the product $1$. The remaining expression, whose nested
+signs are partly overwritten, reads approximately
+\[
+ \psi=e^{-x^2}e^{+x^2}\,
+ e^{\pm i(kx\pm\omega t)}e^{\pm(kx\pm\omega t)} ,
+\]
+\[
+ \psi=e^{\pm(1\pm i)kx\,\pm(1\pm i)\omega t}.
+\]
+\ed{For a consistently chosen real phase $q=kx\pm\omega t$,
+$e^{-x^2}e^{x^2}e^{iq}e^{q}=e^{(1+i)q}$.
+Cancellation removes the Gaussian localization. A nonzero real
+linear exponent grows in one spatial direction and a pure
+plane wave has constant modulus; neither is an $L^2(\mathbb R)$
+packet. The calculation does not establish a finite-energy
+balanced propagating signal.}
+\medskip
+\noindent\textbf{Editorial research connection (2026): periodic Gaussian.}
+A mathematically controlled way to retain the original Gaussian
+while introducing theta-like periodicity is to periodize it.
+For $L,\sigma>0$ and real null coordinate $r=x-ct$, define
+\[
+ G_L(r)=\sum_{n\in\mathbb Z}e^{-(r-nL)^2/(2\sigma^2)}
+ =\frac{\sqrt{2\pi}\sigma}{L}
+ \sum_{m\in\mathbb Z}e^{-2\pi^2\sigma^2m^2/L^2}
+ e^{2\pi imr/L}.
+\]
+The second expression follows by integrating the Gaussian over
+the real line to obtain each Fourier coefficient of the periodized
+function. This is a Jacobi-theta series with positive decaying
+coefficients. The periodic function has finite norm per period,
+not on the whole real line. It solves the ordinary wave equation
+as a smooth function of $x-ct$. This is new editorial mathematics,
+not present in the four scans and not proof of a hyperspace
+communication mechanism or of the UBT theta transform.
+
+\nlscan{001}{Mutual induction with delayed coupling}
+The first sheet proposes the time-domain relations
+\begin{align*}
+ u_1(t)&=L_1\dot i_1(t)+M\frac{di_2(t-\tau)}{dt},\\
+ u_2(t)&=L_2\dot i_2(t)+M\frac{di_1(t-\tau)}{dt}.
+\end{align*}
+Here a dot denotes differentiation with respect to the argument.
+Rearranging (assuming $M\ne0$) gives
+\[
+ \dot i_1(t-\tau)=\frac{u_2(t)-L_2\dot i_2(t)}M,
+ \quad
+ \dot i_2(t-\tau)=\frac{u_1(t)-L_1\dot i_1(t)}M .
+\]
+The right-hand side of the sheet sets
+$t'=t-\tau$, $t=t'+\tau$, $dt'=dt$, and the lower lines become
+\begin{align*}
+ \dot i_1(t')&=\frac{u_2(t'+\tau)-L_2\dot i_2(t'+\tau)}M,\\
+ \dot i_2(t')&=\frac{u_1(t'+\tau)-L_1\dot i_1(t'+\tau)}M .
+\end{align*}
+A final crossed or incomplete line starts with $\dot i_1(t')$.
+\ed{For a constant delay $\tau\ge0$, the initial equations have only
+present and past arguments. The advanced-looking expressions are
+algebraic rearrangements for past quantities from later data, not a
+derivation of physical backward-in-time influence. A forward solution
+requires initial histories and well-posed boundary conditions.}
+\nlscan{002}{Shared load condition}
+A hand-drawn circuit shows two coils connected to common nodes,
+with a load labelled $Z=R+jX$ and a note resembling impedance.
+The top equation initially uses a difference of voltages:
+\[
+ u_2(t)-u_1(t)=(-i_2(t)-i_1(t))R+
+ X\dot i_2(t)-X\dot i_1(t).
+\]
+The signs of the derivative terms are partly overwritten.
+The line below instead reads
+\begin{align*}
+ u_1(t'+\tau)=u_2(t'+\tau)
+ &=-R[i_1(t'+\tau)+i_2(t'+\tau)]\\
+ &\quad-X[\dot i_1(t'+\tau)+\dot i_2(t'+\tau)]\\
+ &=-R i_\Sigma(t'+\tau)-X\dot i_\Sigma(t'+\tau).
+\end{align*}
+The last current subscript resembles $z$ or $\Sigma$; the sum
+notation is editorial.
+\ed{The top difference and lower equality do not follow from one
+another without further assumptions. We use the lower shared-voltage
+condition as the model for subsequent sheets. The coefficient of a
+current derivative must have inductance units (henries); the symbol
+$X$ ordinarily denotes a reactance in ohms. Below use $L$ for the
+coefficient, as in scan 005.}
+\nlscan{003}{Sum-current reduction}
+The sheet adds the two advanced-looking equations. Write
+$i_\Sigma=i_1+i_2$ for its sum-current symbol.
+\[
+ \dot i_\Sigma(t')=
+ \frac{u_1(t'+\tau)+u_2(t'+\tau)}M
+ -\frac{L_1+L_2}M\dot i_\Sigma(t'+\tau).
+\]
+Substituting the shared load, the last two lines give
+\[
+ \dot i_\Sigma(t')=-\frac{2R}{M}i_\Sigma(t'+\tau)
+ -\frac{L_1+L_2+2X}{M}\dot i_\Sigma(t'+\tau),
+\]
+where the factor of two before $X$ is overwritten.
+\ed{The first sum does not distribute as written:
+the actual derivative term is
+$(L_1\dot i_1+L_2\dot i_2)/M$ at $t'+\tau$.
+For identical coils $L_1=L_2=L_0$, the coefficient of
+$\dot i_\Sigma$ is $L_0$, not $2L_0$.
+With load coefficient $L$, the causal sum-mode equation is
+\[
+ (L_0+2L)\dot i_\Sigma(t)+2R i_\Sigma(t)
+ +M\dot i_\Sigma(t-\tau)=0 .
+\]
+Subtracting the original two shared-voltage equations gives the
+difference mode
+$L_0\dot i_\Delta(t)-M\dot i_\Delta(t-\tau)=0$,
+where $i_\Delta=i_1-i_2$. Unequal coils generally couple the modes.}
+\nlscan{004}{Exponential ansatz and resonance attempt}
+The ansatz is $i_\Sigma(t')=A e^{(\alpha+j\beta)t'}$.
+The coefficient at the upper right is written
+$b=(L_1+L_2-2L)/M$, with a minus in contrast to scan 003.
+Writing $\lambda=\alpha+j\beta$,
+the middle relation (with an apparently omitted factor $A$)
+is reconstructed from the substitution as
+\[
+ \lambda=-\frac{2R}{M}e^{\lambda\tau}
+          -b\lambda e^{\lambda\tau}.
+\]
+The notes identify $\tau$ and $b$ as known and $\alpha+j\beta$
+as sought. For $b=0$ (resonance) the sheet gives
+\[
+ \alpha+j\beta=-\frac{2R}{M}e^{\alpha\tau}
+ (\cos\beta\tau+j\sin\beta\tau).
+\]
+For a sinusoid it sets $\alpha=0$, with boxed
+$\beta=-(2R/M)\sin(\beta\tau)$.
+A note appears to reject $\tau=0$ because $\beta=0$.
+\ed{A pure imaginary root in the $b=0$ case also requires
+$\cos(\beta\tau)=0$ for $R/M\ne0$. Setting only the imaginary
+part to zero does not establish a resonance. The correct
+identical-coil sum characteristic equation from scan 003 is
+\[
+ (L_0+2L)\lambda+2R+M\lambda e^{-\lambda\tau}=0.
+\]
+For $R>0$, $L_0+2L>|M|$, no root satisfies
+$\operatorname{Re}\lambda\ge0$: for $\lambda\ne0$ there,
+$|(L_0+2L)\lambda+2R|\ge(L_0+2L)|\lambda|
+>|M\lambda e^{-\lambda\tau}|$. Also $\lambda=0$ is not a root.
+This is a root exclusion, not a general stability proof for
+every possible delayed circuit.}
+\nlscan{005}{Laplace-domain coupled equations}
+With $I_k(s)$ the unilateral Laplace transform and $i_{k0}=i_k(0)$,
+the first two equations are
+\begin{align*}
+ M(sI_2-i_{20})e^{-\tau s}
+ &=-(I_1+I_2)(R+Ls)-L_1(sI_1-i_{10}),\\
+ M(sI_1-i_{10})e^{-\tau s}
+ &=-(I_1+I_2)(R+Ls)-L_2(sI_2-i_{20}).
+\end{align*}
+The manuscript isolates $I_2$ from the second equation with
+denominator $-(R+sL+sL_2)$, numerator
+$M(sI_1-i_{10})e^{-s\tau}+I_1R+sLI_1-L_2i_{20}$,
+and then rearranges the first equation:
+\[
+ I_2(sMe^{-s\tau}+sL+R)-Mi_{20}e^{-s\tau}
+ =-I_1[R+s(L+L_1)]+L_1i_{10}.
+\]
+\ed{The displayed transforms of delayed derivatives assume zero
+prehistory contribution (e.g. zero history with compatible
+initial values). For general differentiable history $h_k$ on
+$[-\tau,0]$, add
+\[
+ M e^{-s\tau}\int_{-\tau}^{0} e^{-su}h_k'(u)\,du
+\]
+to the corresponding delayed derivative term. Define
+$A_k=R+s(L+L_k)$ and $B=R+sL+sMe^{-s\tau}$.
+The homogeneous characteristic determinant is
+$A_1A_2-B^2$. For identical coils it factors into the sum
+and difference characteristic functions of scan 003.}
+\nlscan{006}{Series and parallel LC resonance}
+The sketch shows a driven series LC branch and shunt LC
+elements. The redrawn impedance has a series LC branch
+in parallel with an inductor and capacitor:
+\[
+ Z=\frac{1}{1/(j\omega L+1/(j\omega C))
+                  +1/(j\omega L)+j\omega C}.
+\]
+The upper-right sketch includes a continued-fraction-like
+expression and a three-element network.
+The main calculation gives
+\[
+ Z=\frac{j\omega L+1/(j\omega C)}
+ {1+(j\omega L+1/(j\omega C))(1/(j\omega L)+j\omega C)}
+ =\frac{1-\omega^2LC}{j\omega C(3-\omega^2LC-1/(\omega^2LC))}.
+\]
+At the bottom a response sketch shows two peaks and a central
+feature, with the pole condition
+$3=\omega^2LC+1/(\omega^2LC)$.
+\ed{For the stated parallel impedance, the algebra is correct.
+With $\omega_0=1/\sqrt{LC}$ and $y=\omega^2LC$, the two
+positive pole values satisfy $y^2-3y+1=0$.
+Writing $\phi=(1+\sqrt5)/2$, the frequencies are
+$\omega_-=\omega_0/\phi$ and $\omega_+=\phi\omega_0$.
+The intervening impedance zero is at $\omega_0$.
+These are ideal lossless LC network poles, not infinite physical
+responses in a lossy loaded circuit.}
+\nlscan{007}{Polynomial synthesis with prescribed roots}
+The upper lines expand a real-frequency polynomial:
+\[
+ f_c=(1-\omega^2/\omega_0^2)(1-\omega^2/(2\omega_0^2))
+     =1-\frac{3\omega^2}{2\omega_0^2}
+       +\frac{\omega^4}{2\omega_0^4}.
+\]
+The lower variant uses
+\[
+ f_{c2}=(1-\omega^2/\omega_0^2)(1+j\omega/\omega_1)
+ =1-\frac{j\omega^3}{\omega_0^2\omega_1}
+   -\frac{\omega^2}{\omega_0^2}+\frac{j\omega}{\omega_1}.
+\]
+Arrows label the first factor \emph{realny pol} and the second
+\emph{komplexni pol} (real and complex pole). The last line
+specializes to $\omega_1=\omega_0$.
+\ed{Both displayed polynomial expansions are correct.
+A polynomial zero is a system pole only when used in a
+denominator without cancellation. Under $s=j\omega$ the
+first factor is $1+s^2/\omega_0^2$ (a conjugate imaginary-axis
+pair), and the second is $1+s/\omega_1$ (a real negative
+Laplace root for $\omega_1>0$). Terminology depends on
+whether the frequency or Laplace plane is used.}
+\nlscan{008}{LC ladder and composite factors}
+The left sketch shows an input series $L_1,C_1$ pair, shunt
+$L_2$, then series $C_3,L_3$ terminating in a short.
+A nearby transformed sketch exchanges the ends and shows
+a source on the other side. The upper and middle lines
+attempt parallel equivalents and a continued-fraction impedance.
+One expression includes a shunt capacitive term involving $C_2$,
+with its precise connection unclear. The lower formula resembles
+\[
+ f=\frac{1}{1/(j\omega L_3+1/(j\omega C_3)+\cdots)
+            +j\omega L_2+1/(j\omega C_2)}
+   +j\omega L_1+\frac{1}{j\omega C_1}.
+\]
+Several terms are overwritten. An upper-right note takes
+$C_2\to\infty$; there are rational expansions using
+$1-\omega^2L_3C_3$ and notes about complex rather than real poles.
+The bottom proposes a product resembling
+\[
+ f_c(\omega)=(1-\omega^2L_1C_1)
+ (1-\omega^2L_2C_2/4)(1-\omega^2L_3C_3/16).
+\]
+The divisors in the last two factors appear as 4 and 16.
+\ed{For the first clearly drawn ladder, define
+$Z_k=sL_k+1/(sC_k)$ for $k=1,3$.
+Its short-terminated input impedance is
+\[
+ Z_{\rm in}=Z_1+\frac{sL_2 Z_3}{sL_2+Z_3}.
+\]
+Here the shunt admittance is $1/(sL_2)$, not $sL_2$.
+The formula for the first sketch does not assume the unclear
+$C_2$ variant. Arbitrary product factors cannot be inferred
+from network topology without deriving the full denominator.}
+\nlscan{009}{Quasipolynomial and partial fractions}
+The top rows catalogue monomials in $s$, $e^{-s\tau}$ and
+$I_1$ with labels $A_k,B_k$; some indices are ambiguous.
+A main expression is read as
+\[
+ I_1=\frac{as e^{-2s\tau}+bs e^{-s\tau}+ce^{-s\tau}+d}
+ {As^2e^{-2s\tau}+Bs^2e^{-s\tau}+Cs e^{-s\tau}
+ -De^{-s\tau}+Es^2+Fs+1}.
+\]
+The $E,F$ terms and some signs are overwritten.
+An attempted partial fraction on the right uses terms
+resembling $A/(e^{-s\tau}-a)$, $B/(se^{-s\tau}-b)$,
+$C/(s-c)$ and $D/(s-d)$. A crossed-out calculation below
+expands a product resembling
+\[
+ (e^{-s\tau}-a)(se^{-s\tau}-b)(s-c)
+ = (se^{-2s\tau}-as e^{-s\tau}-be^{-s\tau}+ab)(s-c).
+\]
+The following coefficient cancellations are unfinished.
+\ed{A delay gives an exponential polynomial in $s$, not an
+ordinary rational function. The written partial fractions
+are not generally valid without establishing factorization.
+For a single factor $e^{-s\tau}-a$ with real $a>0$, $\tau>0$,
+its zeros are $s_k=-(\ln a+2\pi i k)/\tau$ for all integers
+$k$. This illustrates a genuine infinite lattice of poles
+for the reciprocal factor. Whether these poles occur in the
+full circuit requires checking numerator cancellation and
+the actual characteristic determinant from scan 005.}
+\nlscan{010}{Circuit and antenna sketches}
+The sheet contains isolated resistor and series LC symbols,
+an earth-like symbol and two larger loop-shaped drawings.
+The upper drawing shows a loop near a central vertical element,
+a grounded capacitor-like branch, and a wire to a semiconductor-like
+symbol. A small marking beside the centre resembles an arrow
+and a circle. The lower drawing shows a loop with a small coil
+and a central vertical element, a second winding beneath it,
+and a cable-like element labelled approximately $50\,\Omega$,
+leading to another semiconductor-like symbol.
+Several connections and component identities are unclear; the
+drawings are described rather than reconstructed as schematics.
+\ed{These are conceptual circuit or antenna sketches, not an
+unambiguous wiring diagram. No component list, measured
+frequency response, geometry, delay or experimental control
+is stated. No claim of anomalous coupling can be tested from them alone.}
+\medskip
+\noindent\textbf{Editorial synthesis (2026): passivity check.}
+For the bare proposed mutual impedance
+$Z_{12}(s)=Z_{21}(s)=sMe^{-s\tau}$ and diagonal
+$Z_{kk}(s)=sL_k$, at $s=j\omega$ the Hermitian real part is
+\[
+ \frac{Z+Z^\dagger}{2}=
+ \begin{bmatrix}0&M\omega\sin(\omega\tau)\\
+ M\omega\sin(\omega\tau)&0\end{bmatrix}.
+\]
+Unless the off-diagonal entry vanishes, this matrix has one
+negative eigenvalue. Consequently the simple pure-delay
+mutual-inductance ansatz alone cannot describe a passive
+two-port at all frequencies. A physical model needs additional
+self-impedance, loss, radiation or distributed electromagnetic
+dynamics consistent with energy conservation.
+The pure-delay pole structure is mathematically useful;
+it is not evidence for nonlocal energy transfer.
+
+\phscan{001}{001.jpeg}{Poynting vector in potentials}
+The upper pencil lines start with the curl of the vector potential:
+\[
+ \mathbf B=\operatorname{rot}\mathbf A
+ =\begin{vmatrix}
+ \mathbf i&\mathbf j&\mathbf k\\
+ \partial_x&\partial_y&\partial_z\\
+ A_1&A_2&A_3
+ \end{vmatrix}.
+\]
+The two readable components are
+$(\partial_yA_3-\partial_zA_2)\mathbf i+
+(\partial_zA_1-\partial_xA_3)\mathbf j$; the expansion is incomplete.
+The lower ink section labels the energy-flow vector and writes
+\[
+ \mathbf p=\mathbf E\times\mathbf H
+ =(-\partial_t\mathbf A-\operatorname{grad}\varphi)
+ \times\frac{1}{\mu}\operatorname{rot}\mathbf A .
+\]
+An arrow marks the time derivative as related to induction, and
+$A_4$ is written above $\varphi$. A boxed Czech note emphasizes
+nonlinearity. Another note appears to say that the result depends
+on the distribution of $\mathbf A$ in four-dimensional space.
+The determinant below is written with an overall minus sign
+and with the curl row reversed:
+\[
+ \mathbf p=-\frac1\mu
+ \begin{vmatrix}
+ \mathbf i&\mathbf j&\mathbf k\\
+ -A_{1,t}-A_{4,x}&-A_{2,t}-A_{4,y}&-A_{3,t}-A_{4,z}\\
+ A_{2,z}-A_{3,y}&A_{3,x}-A_{1,z}&A_{1,y}-A_{2,x}
+ \end{vmatrix}.
+\]
+The component expansion at the bottom contains crossed-out,
+unfinished and repeated terms, including a duplicated $\mathbf k$.
+\ed{The determinant is consistent: the reversed curl row cancels
+the outer minus. The Poynting vector is bilinear in the fields,
+not evidence for nonlinear Maxwell equations. For two field
+solutions, its cross-terms describe interference. Under
+$\mathbf A\mapsto\mathbf A+\nabla\chi$,
+$\varphi\mapsto\varphi-\partial_t\chi$, both fields and
+$\mathbf p$ are unchanged. The potentials alone are gauge dependent.}
+\phscan{002}{002.jpeg}{Plane wave and ray coordinates}
+The heading reads \emph{Jak odchylit paprsek elmag. pole
+(vytvorenim svetelneho tunelu)} (how to deflect an electromagnetic
+beam by creating a light tunnel).
+The first paragraph proposes a compact wave equation for potentials:
+\[
+ \partial_x^2 A_i+\partial_y^2 A_i+\partial_z^2 A_i
+ -\varepsilon\mu\partial_t^2 A_i=-\mu j_i,\quad i=1,\ldots,4.
+ \tag{1}
+\]
+It defines $A_1,A_2,A_3$ as the vector potential components,
+$A_4=\varphi$, $\mathbf B=\operatorname{rot}\mathbf A$,
+$\mathbf E=-\partial_t\mathbf A-\operatorname{grad}\varphi$,
+and $j_1,j_2,j_3$ as current-density components.
+The fourth source appears as $j_4=-\rho/\varepsilon_0$;
+the subscript and sign are faint. $\rho$ is charge density.
+The left margin cites a physics text (page 97 and equations
+resembling (5.8.4), (5.8.5)).
+\par\medskip
+Section (1.1) considers a plane wave travelling along $x$ in
+free space. It gives
+\[
+ \partial_x^2 A_i-\varepsilon\mu\partial_t^2 A_i=0
+ \tag{1.1}
+\]
+and straight ray trajectories
+$x=u,\quad y=v=\mathrm{const}_1,\quad z=w=\mathrm{const}_2$.
+A sketch shows the parallel rays labelled by $v,w$ and the
+parameter $u$ tracing positions along a ray.
+\ed{In a homogeneous medium and Lorenz gauge, the scalar-potential
+source equation is
+$(\Delta-\varepsilon\mu\partial_t^2)\varphi=-\rho/\varepsilon$.
+To use the common $-\mu j_i$ convention with $A_4=\varphi$,
+one needs $j_4=\rho/(\varepsilon\mu)$; the manuscript's
+fourth source is not consistent with that convention.
+The plane-wave reduction also requires the appropriate gauge
+and electromagnetic source constraints.}
+\phscan{003}{003.jpeg.jpeg}{Generator and field superposition}
+Section (1.2) proposes describing a deflected field produced
+by a generator with a general space-time distribution of
+$\mathbf j=(j_1,j_2,j_3,j_4)$. The deflected potential is $A'_i$:
+\[
+ (\Delta-\varepsilon\mu\partial_t^2)A'_i=-\mu j_i
+ \tag{1.2.1}
+\]
+with
+\[
+ A'_i=A_i+A_{ai}.
+\]
+Here $A_i$ is the undisturbed free field and $A_{ai}$ the field
+due to the generator. The text correctly observes the linearity
+of equation (1) and writes an equation for $A_{ai}$:
+\[
+ \Delta A_{ai}-\varepsilon\mu\partial_t^2 A_{ai}=-\mu j_i.
+\]
+(The lower time derivative is difficult to read, and is
+typeset in the form of the preceding wave equation.)
+The author notes that neither $A_{ai}$ nor $j_i$ is known.
+A closing Czech paragraph considers a region with $A'_i=0$
+and a generator producing an opposite field, then asks whether
+such cancellation can be realized over a wider frequency band
+and what could be done about the superposition principle.
+Some prose is overwritten.
+\ed{The addition and subtraction of solutions are legitimate for
+a prescribed linear wave operator. Cancellation of physical fields
+in a chosen region can occur by interference, but that does not
+by itself imply bending of the original rays or elimination of
+energy everywhere. A condition on the potential alone is not a
+gauge-invariant physical specification. The inverse-source problem
+also requires boundary conditions and conservation of charge.}
+\phscan{004}{004.jpeg}{Lorentz transformation and linearity}
+The handwritten heading asks how to overcome the superposition
+principle and considers Lorentz transformations as a possible
+origin of nonlinearity. With $\beta=v/c$ the page writes
+\[
+ x'=\frac{x-vt}{\sqrt{1-\beta^2}},\qquad
+ t'=\frac{t-vx/c^2}{\sqrt{1-\beta^2}},
+\]
+and the inverse
+\[
+ x=\frac{x'+vt'}{\sqrt{1-\beta^2}},\qquad
+ t=\frac{t'+vx'/c^2}{\sqrt{1-\beta^2}}.
+\]
+For constant $v$ it notes that $\partial x'/\partial x$ and
+$\partial t'/\partial x$ are constants; the latter is written
+with a positive $v/c^2$ numerator despite the forward formula.
+The chain rule is recorded as
+\[
+ \partial_x A_i=(\partial_{x'} A_i)\partial_x x'
+                  +(\partial_{t'} A_i)\partial_x t'.
+\]
+The author concludes that no nonlinearity in the vector wave
+equation seems to arise when $\mu,\varepsilon$ are constant.
+The lower paragraph suggests $v=f(t,x)$ and spatially varying
+motion relative to the frame of the desired deflected field.
+\ed{The forward derivative is
+$\partial_x t'=-\gamma v/c^2$, not positive.
+For constant $v$, the wave operator $\partial_x^2-c^{-2}\partial_t^2$
+is invariant. A nonlinear but prescribed smooth change of
+coordinates yields a linear PDE with variable coefficients,
+not a field-dependent nonlinearity. Also a variable $v(t,x)$
+cannot simply be substituted into a global inertial Lorentz map
+without differentiating its position-dependent factors.}
+\phscan{005}{005.jpeg}{Curvilinear ray coordinates}
+The sheet proposes
+$x=f(u,v),\ y=g(u,v),\ z=w$, then reduces to two dimensions
+($z$ constant). The inverse chart is
+$u=F(x,y),\ v=G(x,y)$. A crossed-out paragraph attempts to
+retain a one-dimensional propagation equation along $u$:
+\[
+ A'_{i,uu}-\varepsilon\mu A'_{i,tt}=0.
+\]
+Nearby conditions $A'_{i,vv}=0$, $A'_{i,ww}=0$ are also
+crossed or marked with exclamation signs.
+For brevity put $a=A'_i(u,v,t)$. The manuscript then gives
+\[
+ a_x=a_u u_x+a_v v_x,\quad a_y=a_u u_y+a_v v_y,
+\]
+\begin{align*}
+ a_{xx}&=a_{uu}u_x^2+a_{vv}v_x^2+a_u u_{xx}+a_v v_{xx},\\
+ a_{yy}&=a_{uu}u_y^2+a_{vv}v_y^2+a_u u_{yy}+a_v v_{yy}.
+\end{align*}
+\ed{The second derivatives omit the mixed terms
+$2a_{uv}u_xv_x$ and $2a_{uv}u_yv_y$ respectively.
+A counterexample is $u=x+y,\ v=x,\ a=uv$:
+the true $a_{xx}=2$ whereas the written expression is zero.
+An orthogonal chart cancels the mixed term in the sum of
+second derivatives, but not generally in each separately.
+The reduction to a one-dimensional wave equation also
+depends on the chart's metric coefficients.}
+\phscan{006}{006.jpeg}{Transformed wave operator and source}
+Substitution into equation (1.2.1) gives the following equation
+in compact notation ($a=A'_i$):
+\[
+ |\nabla u|^2a_{uu}+|\nabla v|^2a_{vv}
+ +(\Delta u)a_u+(\Delta v)a_v-\varepsilon\mu a_{tt}
+ =-\mu j_i .
+\]
+The manuscript argues that propagation along parameter $u$,
+not $v$, should obey an analogue of (1.1):
+\[
+ |\nabla u|^2a_{uu}-\varepsilon\mu a_{tt}=0 .
+ \tag{2.2.3}
+\]
+Then it assigns the remaining terms to the generator:
+\[
+ |\nabla v|^2a_{vv}+(\Delta u)a_u+(\Delta v)a_v=-\mu j_i .
+ \tag{2.2.4}
+\]
+The right end of (2.2.4) is partly clipped.
+\ed{The corrected full scalar operator is
+\[
+ \Delta_{xy}a=|\nabla u|^2a_{uu}
+ +2\nabla u\cdot\nabla v\,a_{uv}
+ +|\nabla v|^2a_{vv}+(\Delta u)a_u+(\Delta v)a_v.
+\]
+Equivalently, if $q=(u,v)$ and $g$ is the Euclidean metric
+expressed in the new chart, then
+$\Delta a=(\sqrt{\det g})^{-1}
+\partial_i(\sqrt{\det g}\,g^{ij}\partial_j a)$.
+This establishes a mathematical link to the earlier metric-tensor
+section. Splitting the corrected equation into two independent
+conditions is an additional ansatz, not a consequence of the
+coordinate transformation. An arbitrary curved coordinate line
+does not represent a physical bent ray in vacuum. A physical
+redirection requires appropriate constitutive properties,
+sources or boundaries; a scalar operator is not the full
+vector electromagnetic transformation.}
+
+\phscan{007}{007.jpeg}{Frequency-domain wave equations}
+The sheet introduces phasors, approximately
+$A_i=\operatorname{Im}(a_ie^{j\omega t})$, followed by the expression
+\[A_i(x,y,z,t)=a_i(x,y,z,\omega)e^{j\omega t}.\]
+The more general transform pair is written
+\[
+ A_i(x,y,z,t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}
+ a_i(x,y,z,\omega)e^{j\omega t}\,dt,\quad
+ a_i(x,y,z,\omega)=\int_{-\infty}^{\infty}A_i(x,y,z,t)e^{-j\omega t}\,dt.
+\]
+The inverse integral appears to have $dt$ instead of $d\omega$.
+The arrows label a spatial spectrum and a spatial signal;
+the Fourier variable is actually temporal frequency.
+The derivative rules include
+\[
+ \partial_x^2 A_i\leftrightarrow\partial_x^2a_i,\qquad
+ \partial_t^2 A_i\leftrightarrow-\omega^2a_i .
+\]
+A nearby first-time-derivative formula seems to have a second
+power in its denominator but gives $j\omega a_i$.
+The substituted equations are written approximately
+\begin{align*}
+ \Delta a'_i+\varepsilon\mu\omega a'_i&=-\mu\hat j_i,\\
+ \partial_x^2a_i-\omega\varepsilon\mu a_i&=0,\\
+ |\nabla u|^2a'_{i,uu}-\omega\varepsilon\mu a'_i&=0,\\
+ |\nabla v|^2a'_{i,vv}+\Delta u\,a'_{i,u}
+   +\Delta v\,a'_{i,v}&=-\mu\hat j_i .
+\end{align*}
+The powers of $\omega$ in the equations appear unsquared
+and several signs are overwritten.
+\ed{For the stated convention the inverse measure is $d\omega$,
+the first time derivative maps to $j\omega a_i$, and the second
+to $-\omega^2 a_i$, under suitable decay or distributional
+interpretation. Thus the scalar Helmholtz equation has
+$(\Delta+\varepsilon\mu\omega^2)a'_i=-\mu\hat j_i$.
+The transformed Laplacian must include the mixed term of scan 006.}
+\phscan{008}{008.jpeg}{Free-field separation}
+This sparse page continues conditions (3) and (4), beginning with
+a relation resembling $a_{i,xx}-\varepsilon\mu\omega a_i=0$.
+With $a_i=a_i(u,v)$ the written expansion is
+\[
+ a_{i,uu}u_x^2+a_{i,vv}v_x^2
+ +a_{i,u}u_{xx}+a_{i,v}v_{xx}-\omega\varepsilon\mu a_i=0 .
+ \tag{3}
+\]
+A fourth condition appears as
+$a_{i,yy}+a_{i,zz}=0$, with the second term crossed out.
+The note says that the field $a_i$ is without the generator.
+A last derivative fraction is unfinished.
+\ed{The missing mixed term is $2a_{i,uv}u_xv_x$;
+the free Helmholtz frequency term is $+\varepsilon\mu\omega^2 a_i$.
+For a plane wave depending only on $x$, the transverse
+derivatives vanish individually. For a general field the
+source-free Helmholtz equation does not imply the separate
+conditions (3) and (4); they are restrictions on an ansatz.}
+\phscan{009}{009.jpeg}{Candidate curved ray families}
+The crossed-out upper example appears to propose a source
+$b_i\delta(\omega)\delta(u)$ and exponential coordinates.
+The legible relations include $y=e^u$, $x=u$, $u=\ln y$,
+$y_u=e^u$, $x_u=1$, $u_y=1/y$, $u_x=1$,
+$u_{yy}=-1/y^2$ and $u_{xx}=0$.
+These are not a consistent independent coordinate chart.
+The lower part is headed approximately
+\emph{zajimave prubehy funkci (krivek)} (interesting curve shapes).
+Two ray families are sketched:
+\[
+    y=\operatorname{sign}(v)\left(\frac1{x^2}+v\right),
+    \qquad
+    y=v\,\frac{x^2+2}{x^2+1}.
+\]
+In the first sketch upper and lower branches diverge near
+$x=0$; labels $v=0^+$, $v=0^-$ and $v=0$ appear,
+with a note near the axial ray. The second sketch shows smooth
+bulges labelled by positive and negative $v$, asymptotically
+parallel to the $x$ axis.
+\ed{The first formula is singular at $x=0$ for nonzero $v$,
+and discontinuous in $v$ at zero for fixed $x\ne0$.
+The second is a regular coordinate construction. In dimensionless
+coordinates let $h(u)=(u^2+2)/(u^2+1)$, $x=u$, $y=vh(u)$.
+Then $1<h(u)\le2$ and $\det\partial(x,y)/\partial(u,v)=h(u)>0$.
+It provides a smooth global chart, but the drawn curves are
+coordinate curves, not automatically physical light trajectories.}
+\phscan{010}{010.jpeg}{Inverse chart and three-equation system}
+The crossed-out upper example takes $u=x$, $u_x=1$, $u_{xx}=0$,
+\[
+ y=v\frac{u^2+2}{u^2+1},\qquad
+ v=\frac{u^2+1}{u^2-1}\,y
+\]
+(the inverse denominator appears to be $u^2-1$, inconsistent
+with the first formula). Solving for $u$ at fixed $v$ gives
+$u^2(y-v)=2v-y$, then
+$u^2=(2v-y)/(y-v)$ and an attempted derivative of
+$u=\sqrt{(2v-y)/(y-v)}$.
+The lower boxed heading reads \emph{3 soustavy rovnic}
+(three systems of equations). It proposes the following
+conditions, using $u=x$:
+\begin{align*}
+ a_{i,xx}-\omega\varepsilon\mu a_i&=0,\\
+ a'_{i,xx}(x_y)^2-\omega\varepsilon\mu a'_i&=0,\\
+ a'_{i,vv}(v_x^2+v_y^2)+a'_{i,x}x_{yy}
+ +a'_{i,v}(v_{xx}+v_{yy})&=-\mu\hat j_i .
+\end{align*}
+Some symbols in the middle equation are overwritten;
+the margin uses $a_{ai}=a'_i-a_i$.
+The text proposes first solving for $a'_i$ then substituting
+into the third equation to determine $\hat j_i$, or attempting
+the reverse problem for a prescribed generator.
+\ed{For the smooth chart, the actual inverse is
+$u=x,\ v=y(x^2+1)/(x^2+2)$. There is no need to invert
+the ray equation for $u$ at fixed $v$. Doing so loses the
+sign of $x$ and fails at a turning point.
+For $u=x$, the corrected Helmholtz equation contains
+$2v_x a'_{i,uv}$ and the coefficient of $a'_{i,uu}$ is one.
+The three equations as written are not equivalent to that PDE.}
+\phscan{011}{011.jpeg}{Asymptotics and swapped coordinates}
+The page begins with a condition resembling
+$\lim_{x\to\infty}a'_i=\lim_{x\to\infty}a_i$.
+It flags a problem with limits of derivatives of $x$ with
+respect to $y$ as $x\to\pm\infty$.
+The author questions the choice $u=x$ and considers a swapped
+description. A boxed proposal appears to set $y=u$ and
+$u=v(x^2+2)/(x^2+1)$, so that $u_y=1$, $u_{yy}=0$.
+The following separated equations involve
+$a'_{i,uu}(u_x)^2-\omega\varepsilon\mu a'_i$ and
+$a'_{i,vv}|\nabla v|^2+a'_{i,u}u_{xx}
++a'_{i,v}\Delta v=-\mu\hat j_i$.
+The bottom generalizes the smooth family to
+\[
+ u=y=v\,\frac{x^2+m}{x^2+n},
+ \qquad |x|=\sqrt{\frac{2v-u}{u-v}}
+\]
+with the square-root expression retaining the earlier $m=2$, $n=1$ case.
+The first derivative is written in quotient form, reducing to
+$2vx(n-m)/(x^2+n)^2$; a second derivative is attempted
+with denominator $(x^2+n)^4$ and overwritten numerator.
+\ed{At fixed ray label $v$ the correct derivatives are
+\[
+ y_x=\frac{2vx(n-m)}{(x^2+n)^2},\qquad
+ y_{xx}=\frac{2v(n-m)(n-3x^2)}{(x^2+n)^3}.
+\]
+For $m,n>0$, $y\to v$ and both derivatives tend to zero.
+The inverse square root is only branchwise valid, whereas
+the original chart $u=x,\ y=vh(u)$ is globally regular.
+Swapping $u$ with $y$ while retaining $v$ alone loses
+the sign of $x$; at $x=0$ the chart determinant vanishes.}
+\phscan{012}{012.jpeg}{Revisiting energy-flow components}
+The heading reads approximately \emph{Blbe (ale ne tak docela)}
+(wrong, but not entirely). A determinant for $\mathbf p$
+is written with the prefactor $-1/\mu$ and rows
+\[
+ \begin{vmatrix}
+ \mathbf i&\mathbf j&\mathbf k\\
+ -A_{1,t}-A_{4,x}&-A_{2,t}-A_{4,y}&-A_{3,t}-A_{4,z}\\
+ A_{3,y}-A_{2,z}&A_{1,z}-A_{3,x}&A_{2,x}-A_{1,y}
+ \end{vmatrix}.
+\]
+Unlike scan 001, the last row is now the ordinary curl,
+so the negative prefactor is inconsistent with $\mathbf E\times\mathbf H$.
+The calculation below expands the first component and groups terms.
+The boxed expression is read approximately as
+\begin{align*}
+ &A_{4,y}A_{1,y}+A_{4,z}A_{1,z}
+ -A_{4,y}A_{2,x}-A_{4,z}A_{3,x}\\
+ &\quad +A_{1,y}A_{2,t}+A_{1,z}A_{3,t}
+ +A_{2,x}A_{2,t}-A_{3,x}A_{3,t}.
+\end{align*}
+The sign before the penultimate term is overwritten;
+the intermediate line appears to give a minus.
+A partially completed numbered list classifies the derivatives
+by shared indices and directions.
+\ed{For $A_4=\varphi$, the correct first energy-flow component is
+\[
+ \mu p_x=(A_{2,t}+\varphi_y)(A_{1,y}-A_{2,x})
+       +(A_{3,t}+\varphi_z)(A_{1,z}-A_{3,x}).
+\]
+Thus both negative squared-component cross-products have a
+minus sign in the expanded form. A useful separate geometric
+result from scans 009--011 is the pullback of the Euclidean metric
+under $x=u,\ y=vh(u)$:
+\[
+ g=\begin{bmatrix}1+v^2h'^2&vhh'\\vhh'&h^2\end{bmatrix},
+ \qquad \det g=h^2 .
+\]
+This regular metric describes a coordinate transformation of flat
+space and cannot on its own establish a physical curved medium.
+It supplies a concrete benchmark for a covariant wave operator.}
+
+\phscan{013}{013.jpeg}{Imaginary time coordinate in the energy flux}
+The heading says \emph{prilis slozite} (too complicated) and
+proposes an expression in space-time coordinates. The upper
+line rewrites the Poynting vector as
+\[
+ \mathbf p=\mathbf E\times\mathbf H
+ =\left(-\partial_t\mathbf A-\operatorname{grad}\frac{A_4c}{j}\right)
+ \times \frac1\mu\operatorname{rot}\mathbf A .
+\]
+The new definitions are
+\[
+ A_4=\frac{j\varphi}{c},\qquad x_4=jct,\qquad
+ \partial_t=jc\,\partial_{x_4},\quad
+ \partial_{x_4}=\frac1{jc}\partial_t .
+\]
+The bottom line attempts the substitution
+\[
+ \mathbf p=\frac1\mu\left(-jc\,\partial_{x_4}\mathbf A
+ -\frac cj\operatorname{grad}\frac{A_4}{j}\right)
+ \mathbin{\cdot}\operatorname{rot}\mathbf A .
+\]
+The second divisor $j$ and the multiplication symbol are unclear,
+and the next equality is unfinished.
+\ed{With the displayed definitions $\varphi=c A_4/j$,
+there is only one divisor $j$ in the gradient term. Since $j^2=-1$,
+the corrected expression is
+\[
+ \mathbf p=-\frac{jc}{\mu}
+ \bigl(\partial_{x_4}\mathbf A-\nabla A_4\bigr)
+ \times(\nabla\times\mathbf A).
+\]
+The product is a cross product, not a dot product.
+This imaginary-time notation is a re-expression of the Lorentzian
+variables (on the physical real-time slice), not in itself a physical
+extra dimension or change of energy transport. It also uses a
+different normalization of $A_4$ than the preceding sheets.}
+\phscan{014}{014.jpeg}{Energy propagation in a wave and static field}
+The boxed Czech heading reads:
+\begin{quote}
+\emph{Sireni energie pri interakci rovinne elektromagneticke vlny
+a statickeho elektrickeho resp. magnetickeho pole.}
+\end{quote}
+(Propagation of energy in the interaction of a plane electromagnetic
+wave and a static electric or magnetic field.)
+A lower note questions the simplification because the scalar
+potential of a plane wave can also be a function of $x$.
+The symbols are read approximately as
+\[
+ \varphi_2=\varphi_2^+e^{j\omega t}e^{-j\alpha x},\qquad
+ \operatorname{grad}\varphi_2=
+ -j\alpha\varphi_2^+e^{j\omega t}e^{-j\alpha x}.
+\]
+\ed{For a constant amplitude depending on neither space nor time,
+the second equation has the direction $\mathbf e_x$ multiplying
+the right-hand side. With $e^{j\omega t}$ phasors and $k=\alpha$,
+the wave scalar potential may be chosen zero in a suitable
+radiation gauge for a transverse source-free plane wave.
+A nonzero scalar potential is also possible in other gauges.
+Only the resulting $\mathbf E,\mathbf B$ are gauge invariant.
+The static and oscillatory fields superpose in linear vacuum
+electrodynamics; the energy flux nevertheless contains cross terms.}
+\phscan{015}{015.jpeg}{Superposition and quadratic energy flux}
+The heading says \emph{sireni energie -- jednoduseji} (energy
+propagation -- more simply), using $x,y,z,t$. The equations are
+\[
+ \mathbf B=\operatorname{rot}\mathbf A,\qquad
+ \mathbf E=-\partial_t\mathbf A-\nabla\varphi ,
+\]
+\[
+ \Delta\mathbf A-\frac1{c^2}\partial_t^2\mathbf A=-\mu_0\mathbf j,
+ \qquad
+ \Delta\varphi-\frac1{c^2}\partial_t^2\varphi=-\rho/\varepsilon_0 .
+\]
+The boxed energy flux is
+\[
+ \mathbf p=\frac1\mu(-\partial_t\mathbf A-\nabla\varphi)
+ \times\operatorname{rot}\mathbf A.
+\]
+The principle of superposition is emphasized for the two potentials:
+\[
+ \mathbf A_{\rm celk}=\mathbf A_H+\mathbf A_N,\qquad
+ \varphi_{\rm celk}=\varphi_H+\varphi_N ,
+\]
+with $H$ labelled homogeneous and $N$ inhomogeneous.
+The wave equation is repeated with zero source for $\mathbf A_H$
+and the given source for $\mathbf A_N$; likewise for $\varphi$.
+The lower paragraph asks whether superposition also holds for
+the Poynting vector, noting its nonlinear product structure.
+A concluding note suggests that both electric and magnetic fields
+are needed for energy flux.
+\ed{The author's distinction is correct: superposition applies to
+the linear field equations, but the flux obeys
+\[
+ \mathbf p_{1+2}=\mathbf p_1+\mathbf p_2+
+ \frac{\mathbf E_1\times\mathbf B_2+\mathbf E_2\times\mathbf B_1}{\mu}.
+\]
+This follows from bilinearity. Non-additive flux does not
+imply nonlinear propagation of the fields. For source-free vacuum,
+the potential wave equations as written require Lorenz gauge.
+The general local energy balance is
+$\partial_t U+\nabla\cdot\mathbf p=-\mathbf j\cdot\mathbf E$,
+with $U=(\varepsilon_0|\mathbf E|^2+|\mathbf B|^2/\mu_0)/2$.}
+\phscan{016}{016.jpeg}{Five cases of electromagnetic energy flow}
+The heading examines the physical meaning of $\mathbf p$.
+The five cases are:
+\begin{enumerate}
+\item Static magnetic field: $\partial_t\mathbf A=0$,
+$\varphi=0$, so $\mathbf p=0$.
+\item Static electric and static magnetic fields:
+$\partial_t\mathbf A=0$, $\nabla\varphi\ne0$,
+$\operatorname{rot}\mathbf A\ne0$; the sheet states
+$\mathbf p\ne0$ and time-independent energy flow.
+\item Static electric field: $\partial_t\mathbf A=0$,
+$\operatorname{rot}\mathbf A=0$, $\nabla\varphi\ne0$,
+so $\mathbf p=0$.
+\item Time-varying magnetic field: the written conditions appear
+as $\partial_t\mathbf A=0$ and $\operatorname{rot}\mathbf A=0$
+despite the text stating time-dependent energy flow
+$\mathbf p(t)\ne0$, even without free charges.
+\item Time-varying electromagnetic field: $\mathbf p(t)\ne0$
+and a note that energy propagates.
+\end{enumerate}
+\ed{Cases 1 and 3 are valid under their stated potential choices.
+Case 2 requires that $\mathbf E$ and $\mathbf B$ not be parallel;
+nonzero fields individually do not imply nonzero cross product.
+Static crossed fields can have steady local flux, which need
+not correspond to radiation or net power delivery.
+Case 4 as written is inconsistent with $\mathbf B=\nabla\times
+\mathbf A$, since it sets $\mathbf B=0$; the intended conditions
+may have different signs. Time dependence alone (case 5) also
+does not guarantee nonzero flux at every point or time.
+For instance in a standing wave the flux can change sign and
+its cycle average can vanish.}
+\phscan{017}{017.jpeg}{Plane-wave curl with a static point charge}
+The first example describes a one-dimensional plane wave
+along $x$ and a static electric field of a point charge at the
+origin. The source equation is written approximately
+\[
+ \Delta\varphi=-\frac{Q}{\varepsilon_0}\delta(x)\delta(y)\delta(z)
+\]
+(the manuscript appears to use $\rho$ or $Q$ for the charge).
+It writes a bidirectional wave potential
+\[
+ \mathbf A_H=\mathbf A^+e^{-j\alpha x}
+                  +\mathbf A^-e^{j\alpha x},\qquad
+ \alpha=\frac{2\pi}{\lambda}=\frac{\omega}{c}.
+\]
+The margin mentions possible transverse dependence of
+$\mathbf A^\pm$ on $(y,z)$, then restricts the expansion to
+constant amplitudes. The curl determinant is followed by
+\begin{align*}
+ \operatorname{rot}\mathbf A_H
+ &=-(\partial_xA_{H3})\mathbf j
+     +(\partial_xA_{H2})\mathbf k\\
+ &=(j\alpha A_3^+e^{-j\alpha x}
+    -j\alpha A_3^-e^{j\alpha x})\mathbf e_y\\
+ &\quad+(-j\alpha A_2^+e^{-j\alpha x}
+     +j\alpha A_3^-e^{j\alpha x})\mathbf e_z .
+\end{align*}
+The last index appears as 3, not 2. Here the scalar imaginary unit
+$j$ is distinguished from the unit vector $\mathbf e_y$.
+The common time factor $e^{j\omega t}$ is implicit.
+\ed{The last term should be $+j\alpha A_2^-e^{j\alpha x}$.
+If transverse amplitudes vary, additional spatial derivatives
+must be retained. For constant transverse amplitudes and
+$\varphi_H=0$, these are the two usual counterpropagating
+vacuum plane-wave solutions. The point charge must have a
+consistent prescribed static source, not a dynamically
+responding charge assumed to stay at rest without forces.}
+\phscan{018}{018.jpeg}{Coulomb potential and wave energy}
+The heading reads \emph{bodovy naboj} (point charge).
+The upper lines use Gauss's law and Poisson's equation:
+\[
+ \frac{Q}{\varepsilon_0}=\oint_S\mathbf E\cdot d\mathbf S
+       =4\pi r^2 E,\qquad
+ \Delta\varphi=-\rho/\varepsilon .
+\]
+A particular potential integral is written approximately
+$\varphi(r)=(4\pi\varepsilon_0)^{-1}
+\int\rho_0\,dV/r+K$; the separation of source and field
+coordinates is not explicit. The boxed result is
+\[
+ \varphi=-\int\mathbf E\cdot d\mathbf r
+        =\frac{Q}{4\pi\varepsilon_0r}.
+\]
+The lower calculation differentiates the two travelling wave
+potentials in time. Its last line reads
+$j\omega(\mathbf A^+e^{-j\alpha x}+\mathbf A^-e^{j\alpha x})$,
+with the time factor omitted as a phasor convention.
+An incomplete flux expression follows. A Cartesian sketch
+labels $r=\sqrt{x^2+y^2+z^2}$ and repeats
+$\varphi=Q/(4\pi\varepsilon_0\sqrt{x^2+y^2+z^2})$.
+\ed{For a distributed charge, the integral kernel is
+$1/|\mathbf r-\mathbf r'|$; for a point charge,
+$\mathbf E=Q\mathbf r/(4\pi\varepsilon_0 r^3)$ outside the origin.
+The cross flux with an oscillatory magnetic field exists
+instantaneously. In the ideal prescribed-source model,
+take real fields $\mathbf E=\mathbf E_s+\mathbf E_w(t)$,
+$\mathbf B=\mathbf B_s+\mathbf B_w(t)$ with static $s$ and
+zero-mean monochromatic $w$. Over one period,
+\[
+ \langle\mathbf p\rangle=\frac{\mathbf E_s\times\mathbf B_s}{\mu_0}
+       +\frac{\langle\mathbf E_w\times\mathbf B_w\rangle}{\mu_0}.
+\]
+The static-wave cross terms average to zero.
+For an electric point charge alone $\mathbf B_s=0$,
+so the mean flux is that of the unperturbed wave. With complex
+phasors the wave contribution is
+$\operatorname{Re}(\widetilde{\mathbf E}_w
+\times\widetilde{\mathbf B}_w^*)/(2\mu_0)$,
+not the product of two unconjugated phasors.
+This editorial calculation is a useful null test against a
+purported static-field beam-deflection mechanism within linear
+vacuum electrodynamics. It does not cover material response,
+moving charges, gravitational fields or nonlinear constitutive laws.}
+
+\phscan{019}{019.jpeg}{Coulomb gradient and restricted polarization}
+The sheet begins by expanding the gradient
+$\nabla\varphi=\varphi_x\mathbf e_x+\varphi_y\mathbf e_y+
+\varphi_z\mathbf e_z$. For the point-charge potential it writes
+\[
+ \varphi_x=-\frac{Q}{4\pi\varepsilon_0}
+ \frac{x}{\sqrt{(x^2+y^2+z^2)^3}} .
+\]
+The following vector expression appears to lose the cube:
+\[
+ -\nabla\varphi=
+ \frac{Q}{4\pi\varepsilon_0\sqrt{x^2+y^2+z^2}}
+ (x\mathbf e_x+y\mathbf e_y+z\mathbf e_z).
+\]
+The incomplete Poynting calculation combines a bidirectional
+wave term $-j\omega(\mathbf A^+e^{-j\alpha x}
++\mathbf A^-e^{j\alpha x})$ and the point-charge field,
+to be crossed with the curl of the wave potential.
+The lower note restricts the example to the forward plane wave
+with only $E_z$ (or $A_z$) polarization:
+\[
+ \mathbf A=A_z^+ e^{-j\alpha x}\mathbf e_z,\qquad
+ \partial_t\mathbf A=j\omega A_z^+e^{-j\alpha x}\mathbf e_z,\qquad
+ \nabla\times\mathbf A=j\alpha A_z^+e^{-j\alpha x}\mathbf e_y .
+\]
+A final note includes time dependence
+$A_z^+=|A_z^+|e^{j\omega t}$.
+\ed{The full Coulomb gradient has denominator
+$r^3=(x^2+y^2+z^2)^{3/2}$, as in the first component.
+If $A_z^+$ already denotes a time-dependent amplitude,
+the common time factor must not be added a second time.
+The stated curl is correct for a spatially constant forward
+wave amplitude.}
+\phscan{020}{020.jpeg}{Instantaneous transverse flux}
+Put $r=\sqrt{x^2+y^2+z^2}$ and $q=Q/(4\pi\varepsilon_0)$
+(editorial abbreviations). The determinant on this sheet is
+\[
+ \mathbf p=\frac1\mu
+ \begin{vmatrix}
+ \mathbf e_x&\mathbf e_y&\mathbf e_z\\
+ qx/r^3&qy/r^3&-j\omega A_z^+e^{-j\alpha x}+qz/r^3\\
+ 0&j\alpha A_z^+e^{-j\alpha x}&0
+ \end{vmatrix}.
+\]
+The heading below reads \emph{vliv nelinearity interakce}
+(effect of interaction nonlinearity). The component formulas,
+with some signs and a factor $Q$ unclear, appear as
+\[
+ p_x=\omega\alpha(A_z^+)^2e^{-2j\alpha x}
+     -j\alpha A_z^+e^{-j\alpha x}\frac{z}{4\pi\varepsilon_0r^3},
+ \quad p_y=0,\quad
+ p_z=j\alpha A_z^+e^{-j\alpha x}\frac{Qx}{4\pi\varepsilon_0r^3}.
+\]
+The first term is circled as the normal plane-wave Poynting
+vector; the other two terms are marked as interaction effects.
+A concluding note says that the superposition principle does not apply.
+\ed{Direct expansion of the written determinant gives a minus
+sign before $\omega\alpha(A_z^+)^2e^{-2j\alpha x}$ and
+requires $qz/r^3$ in the second term, with $1/\mu$ in all
+components. More importantly, a product of complex fields is
+not the instantaneous real Poynting vector.
+Take real $\mathbf A=a\cos\theta\,\mathbf e_z$ with
+$\theta=\omega t-kx$, $k=\omega/c$. Then
+$\mathbf E_w=\omega a\sin\theta\,\mathbf e_z$,
+$\mathbf B_w=-ka\sin\theta\,\mathbf e_y$. The real total flux is
+\[
+ \mathbf p=\frac{ka}{\mu}\sin\theta
+ \left[(\omega a\sin\theta+qz/r^3)\mathbf e_x
+       -qx/r^3\,\mathbf e_z\right].
+\]
+The transverse component can be nonzero instantaneously.}
+\phscan{021}{021.jpeg}{Question about the oscillatory contribution}
+The paragraph emphasizes that the Poynting vector does not obey
+a simple addition law in the same manner as the potentials
+$\mathbf A$ and $\varphi$. It argues that interaction of a plane wave
+with a point charge makes its energy-flow direction deviate,
+possibly suggesting a change in the energy-ray direction or
+an apparent curvature of space-time.
+The author notes that the influence decreases with distance $r$.
+Crucially, the final two lines question the interpretation:
+\begin{quote}
+ \emph{Problem -- zda se ze jde pouze o urcitou jalovou slozku.
+ Overeni -- nutno vypocitat str. hodnotu.}
+\end{quote}
+Approximate reading: the effect may be only a reactive component;
+verification requires calculation of the mean value.
+A separate expression repeats
+$Qx/(4\pi\varepsilon_0\sqrt{(x^2+y^2+z^2)^3})$.
+\ed{The distinction is essential and was already recognized
+in the original notebook. A transverse instantaneous flux from
+interference is not sufficient evidence that the propagating
+wave's average energy direction changes. At fixed nonzero
+position, the static-wave terms are proportional to $\sin\theta$.
+Their mean over a complete period is zero.
+Their spatial envelope is bounded in magnitude by a constant
+times $1/r^2$ because $|x|,|z|\le r$.
+The phrase reactive component here is qualitative; a full
+reactive-power classification would require an energy balance
+and source/boundary specification.}
+\phscan{022}{022.jpeg}{Attempt to use a cycle-average phasor}
+The first gradient note is crossed out.
+The text then asks about the actual transmitted power and
+writes the familiar harmonic-field average
+\[
+ \mathbf p_{\rm str}=\frac1T\int_0^T\mathbf E\times\mathbf H\,dt
+   =\frac12\operatorname{Re}[\widehat{\mathbf E}\times
+      \widehat{\mathbf H}^{*}].
+\]
+The sheet uses
+\[
+ \widehat{\mathbf E}=-j\omega\widehat{\mathbf A}
+ -\nabla\widehat{\varphi},\qquad
+ \widehat{\mathbf H}^{*}=-\frac1\mu\widehat{\mathbf B}^{*}
+ \ \text{(as written, sign unclear)} .
+\]
+The following curl relation contains $+j\alpha
+\widehat A_z^{+*}e^{j\alpha x}/\mu$.
+A note explicitly includes
+$\widehat A_z^+=|A_z^+|e^{j\omega t}$.
+The lower determinant has a negative outer factor $-1/\mu$,
+a Coulomb row approximately
+\[(qx/r,\ qy/r,\ -j\omega a e^{j\omega t-j\alpha x}+qz/r),\]
+and a third row $(0,j\alpha a e^{-j\omega t+j\alpha x},0)$.
+The omitted powers of $r$ are visible in this later form.
+\ed{The harmonic phasor identity is valid when both phasors
+represent the same nonzero temporal frequency, with no time
+factor inside the phasor. A static electric field is a DC
+component, not a phasor at $\omega$. In SI vacuum with real $\mu_0$,
+$\widehat{\mathbf H}^{*}=\widehat{\mathbf B}^{*}/\mu_0$.
+The conjugated wave curl changes $j$ to $-j$.
+For a mixture of DC and harmonic fields, average the DC,
+harmonic and cross contributions separately. The next page
+shows why this distinction matters.}
+\phscan{023}{023.jpeg.jpeg}{Mixed-frequency averaging attempt}
+The heading refers to components of the Poynting phasor.
+Using $a=|A_z^+|$, $\theta=\omega t-\alpha x$ and $q$ from
+preceding pages, its formulas read approximately
+\[
+ \widehat p_x=\alpha\omega a^2-j\alpha aq\,e^{-j\theta}z/r,
+ \qquad\widehat p_y=0,\qquad
+ \widehat p_z=j\alpha aq\,e^{-j\theta}x/r .
+\]
+The boxed caption refers to real components of transmitted
+power. The manuscript takes one half of the real parts:
+\[
+ \tfrac12\operatorname{Re}\widehat p_z
+ =\tfrac12\alpha aq(x/r)\sin\theta,\qquad
+ \tfrac12\operatorname{Re}\widehat p_x
+ =\tfrac12\alpha\omega a^2
+  -\tfrac12\alpha aq(z/r)\sin\theta .
+\]
+The bottom repeats these with $\alpha=\omega/c$.
+Factors of $1/\mu$ and powers of $r$ are absent or unclear
+in the displayed expressions.
+\ed{The residual explicit $\sin\theta$ is a warning that
+this is not a temporal mean. The factor $1/2$ is valid for
+the mean product of two same-frequency real sinusoids, not
+for converting a DC-times-harmonic phasor to an average.
+Using the real fields from scan 020 gives
+\[
+ \langle p_x\rangle=\frac{\omega k a^2}{2\mu},
+ \quad\langle p_y\rangle=\langle p_z\rangle=0 .
+\]
+This holds at each fixed point outside the prescribed charge,
+for a full period and a constant-amplitude monochromatic
+wave in a homogeneous linear medium. The model omits
+material responses, motion of the charge and self-consistent
+radiation. The result is a negative test of the proposed
+static-field deflection within those assumptions.}
+\phscan{024}{024.jpeg}{Graphical interpretation and far-field limit}
+The upper drawings are labelled $P_z=\tfrac12\operatorname{Re}
+[\widehat p_z]$, $t=\mathrm{const}$, and show oscillations
+with an envelope largest near the central charge.
+The lower sketch appears to show a related longitudinal
+oscillatory contribution near a horizontal baseline.
+The text notes that direction changes with time even at a
+fixed position (the precise wording is partly unclear).
+It further observes that the influence decreases with distance
+from the point charge and that far from it the Poynting vector
+approaches the ordinary plane-wave direction. The final line is
+\[
+ \widehat p_x=\frac{\omega^2}{2c}|A_z^+|^2,\qquad
+ \widehat p_y=0,\qquad\widehat p_z=0 .
+\]
+\ed{The far-field longitudinal formula needs $1/\mu$ in SI.
+For the real fields the DC-wave terms already have zero cycle
+mean at any fixed $r>0$, not only in the far field.
+The oscillating corrections are genuine instantaneous terms,
+and their envelope decays as $r^{-2}$. The singular point
+$r=0$ is excluded. No numerical data accompany the sketches.}
+\medskip
+\noindent\textbf{Editorial synthesis (2026): local energy balance.}
+For a static electrostatic field $\mathbf E_s$ and a free wave
+$\mathbf E_w,\mathbf B_w$ in a homogeneous source-free region,
+the cross terms in energy and flux satisfy
+\[
+ U_{\rm cross}=\varepsilon\,\mathbf E_s\cdot\mathbf E_w,\qquad
+ \mathbf p_{\rm cross}=\frac{\mathbf E_s\times\mathbf B_w}{\mu},
+ \qquad
+ \partial_t U_{\rm cross}+\nabla\cdot\mathbf p_{\rm cross}=0.
+\]
+Indeed $\nabla\times\mathbf E_s=0$ and
+$\nabla\times\mathbf B_w=\mu\varepsilon\partial_t\mathbf E_w$.
+Thus the oscillatory cross flux can be understood as part
+of local energy redistribution, with no net cycle-averaged
+transverse transport in this model. This gives a precise
+baseline against which any proposed nonlinear extension
+must be tested.
+
+\phscan{025}{025.jpeg}{Plane wave and static magnetic field}
+The second example considers a static magnetic field and a
+plane wave, with a note about spherical symmetry.
+The static potential is
+\[
+ \mathbf A_N=A_1\mathbf e_x+A_2\mathbf e_y+A_3\mathbf e_z,
+ \quad \partial_t\mathbf A_N=0,\quad\nabla\varphi=0 .
+\]
+The usual curl is expanded into $B_x,B_y,B_z$.
+For the forward wave polarized along $z$, with amplitude $a=|A_z^+|$,
+$\theta=\omega t-\alpha x$, the determinant appears as
+\[
+ \mathbf p=\frac1\mu
+ \begin{vmatrix}
+ \mathbf e_x&\mathbf e_y&\mathbf e_z\\
+ 0&0&-j\omega a e^{j\theta}\\
+ B_x&B_y+j\alpha a e^{-j\theta}&B_z
+ \end{vmatrix}.
+\]
+The last row mixes a static field with a conjugated wave factor.
+The handwritten components are approximately
+\[
+ p_x=-\omega\alpha a^2-j\omega a B_y e^{j\theta},\quad
+ p_y=j\omega a B_x e^{j\theta},\quad p_z=0.
+\]
+Signs are partly overwritten; the $1/\mu$ prefactor is not
+repeated in the component equations.
+\ed{Direct expansion of the written determinant reverses the signs
+of the two static-wave cross terms, but retains the negative
+wave-only term.
+For the real fields from scan 020 and a prescribed static field
+$\mathbf B_s$, the instantaneous flux is instead
+\[
+ \mathbf p=\frac{\omega a\sin\theta}{\mu}
+ \bigl[(ka\sin\theta-B_y)\mathbf e_x+B_x\mathbf e_y\bigr].
+\]
+The cross terms again average to zero over a full period.
+A static magnetic field by itself does not make this linear
+vacuum plane wave change its mean propagation direction.}
+\phscan{026}{026.jpeg}{Attempted spherical magnetic field}
+The heading says \emph{pozadavek -- sfericky magneticke pole}
+(requirement: a spherically symmetric magnetic field),
+so that a wave from every direction behaves identically.
+The sheet proposes the analogy to the field of a point electric
+charge:
+\[
+ B_x=b_xx/r^3,\qquad B_y=b_yy/r^3,\qquad B_z=b_zz/r^3,
+ \qquad r=\sqrt{x^2+y^2+z^2}.
+\]
+The powers in several radicals are written ambiguously; the
+$r^{-3}$ reading agrees with the subsequent differentiation.
+A sketch shows outward arrows from a point.
+A note asks whether this is nonsense. The curl equations
+for an unknown vector potential are written
+\[
+ A_{3,y}-A_{2,z}=B_x,\quad
+ A_{1,z}-A_{3,x}=B_y,\quad
+ A_{2,x}-A_{1,y}=B_z .
+\]
+The author asks how to generate such a field, by recovering
+the vector potential $\mathbf A$ or its current source $\mathbf j$.
+\ed{A necessary local condition for any smooth magnetic field
+of the form $\nabla\times\mathbf A$ is $\nabla\cdot\mathbf B=0$.
+For the proposed diagonal coefficients,
+\[
+ \nabla\cdot\mathbf B=
+ \frac{(b_x+b_y+b_z)r^2-3(b_xx^2+b_yy^2+b_zz^2)}{r^5}.
+\]
+For this to vanish at every nonzero point, evaluating along
+the three coordinate axes gives $b_x=b_y=b_z=b$.
+The isotropic field $b\,\mathbf r/r^3$ is locally divergence-free
+away from the origin, but has a global flux obstruction,
+analyzed on scan 029. Unequal coefficients generally violate
+even the local condition.}
+\phscan{027}{027.jpeg}{Recovering current from the vector potential}
+At the top the manuscript writes an integral form of Stokes's
+theorem, approximately
+\[\iint\operatorname{rot}\mathbf A=\oint\mathbf A\,dl,\]
+and a boundary condition
+$\lim_{r\to\infty}\mathbf A=0$.
+Then comes the identity
+\[
+ \operatorname{rot}\operatorname{rot}\mathbf A
+ =\operatorname{grad}\operatorname{div}\mathbf A-\Delta\mathbf A .
+\]
+The author proposes recovering the current density from
+\[
+ \Delta\mathbf A-\frac1{c^2}\partial_t^2\mathbf A=-\mu_0\mathbf j,
+ \qquad \operatorname{div}\mathbf A+
+ \varepsilon\mu\partial_t\varphi=0 .
+\]
+The latter is labelled Lorentz calibration condition (LKP).
+For a static magnetic field the sheet sets
+$\partial_t\varphi=0$, so $\operatorname{div}\mathbf A=0$,
+and also $\partial_t^2\mathbf A=0$. The boxed result is
+\[
+ \Delta\mathbf A=-\mu_0\mathbf j.
+\]
+The lower text notes that many different potentials can
+produce the same curl, and proposes restricting the
+solutions to those satisfying the calibration condition.
+\ed{Here the usual name is Lorenz gauge.
+The curl-curl identity and static reduction are correct for
+smooth fields. Gauge transformations
+$\mathbf A\mapsto\mathbf A+\nabla\chi$ preserve the curl;
+in the static divergence-free gauge, residual transformations
+must satisfy $\Delta\chi=0$. Boundary and regularity
+conditions matter for uniqueness.
+The integral equation requires the oriented surface element
+$d\mathbf S$ and its boundary line element $d\boldsymbol\ell$.
+A potential with the stated decay is not automatically
+guaranteed for an arbitrarily prescribed magnetic field.}
+\phscan{028}{028.jpeg}{Curl of the proposed anisotropic field}
+Continuing scan 027, the text uses the gauge condition to
+obtain, for static fields,
+\[
+ \operatorname{rot}\mathbf B
+ =\operatorname{rot}\operatorname{rot}\mathbf A
+ =-\Delta\mathbf A .
+\]
+It then inserts the spherical-field ansatz into a negative curl
+determinant and obtains
+\[
+ \Delta\mathbf A=
+ \frac{3}{r^5}\left[
+ (b_z-b_y)yz\,\mathbf e_x+
+ (b_x-b_z)xz\,\mathbf e_y+
+ (b_y-b_x)xy\,\mathbf e_z\right].
+\]
+The heading describes determination of the Laplacian of the
+static vector potential and then the current density.
+\ed{The displayed algebra equals $-\nabla\times\mathbf B$.
+A formal current can always be calculated as
+$\mathbf j_{\rm formal}=\mu_0^{-1}\nabla\times\mathbf B$,
+but this cannot establish existence of $\mathbf A$.
+For unequal $b_i$, the divergence condition in scan 026 fails.
+Thus the calculation of a curl alone is insufficient to
+solve the magnetostatic inverse problem. A valid candidate
+must satisfy both $\nabla\times\mathbf B=\mu_0\mathbf j$
+and $\nabla\cdot\mathbf B=0$.}
+\phscan{029}{029.jpeg}{Symmetry and recognition of a monopole}
+The author observes that $b_x=b_y=b_z$ implies the boxed
+$\Delta\mathbf A=0$ and $\mathbf j=0$, and asks how the field
+could then be made without a current.
+A quasi-spherical alternative (from only one direction) sets
+$b_z=0$, $b_x=b_y$ and gives
+\[
+ \mathbf j=\frac{3}{\mu_0r^5}
+ (-b_y yz\,\mathbf e_x+b_xxz\,\mathbf e_y).
+\]
+There are notes about one polarization and the challenge
+of realizing the current distribution.
+A pencil annotation headed \emph{mnohem pozdejsi pozn}
+(much later note) is dated 1.9.2013.
+It discusses rotations of the coordinate axes and requires
+the resulting vector to have the same form. Among the written
+relations are
+$(b_z-b_y)yz=(b_x-b_z)xz$ and
+$(b_x-b_z)xz=-(b_z-b_y)yz$, followed by
+$b_x=b_y=b_z$. The final annotation explicitly recognizes
+the proposed field as a magnetic monopole analogous to a point charge.
+\ed{The later monopole observation is mathematically decisive.
+For $b_x=b_y=b_z=b$, the field
+$\mathbf B=b\,\mathbf r/r^3$ has
+\[
+ \int_{S_R}\mathbf B\cdot d\mathbf S=4\pi b
+\]
+for every sphere of radius $R>0$.
+If a smooth, single-valued $\mathbf A$ existed on a neighborhood
+of the entire sphere with $\mathbf B=\nabla\times\mathbf A$,
+Stokes's theorem on the closed surface would instead give zero.
+Hence such a global potential is impossible for $b\ne0$.
+In distributional notation the divergence is
+$4\pi b\,\delta^{(3)}(\mathbf r)$.
+This obstruction is independent of taking the curl away
+from the origin; vanishing curl there does not rule out
+a singular source or global topological flux.
+This is a mathematical monopole ansatz, not evidence that
+a physical monopole was observed.}
+\phscan{030}{030.jpeg}{Static crossed fields}
+The heading proposes a point charge and a static magnetic field
+only in the $B_x$ direction. The potential is
+$\varphi=Q/(4\pi\varepsilon_0r)$. The next line writes
+$\nabla\varphi=Q\mathbf r/(4\pi\varepsilon_0r^3)$,
+omitting the actual minus sign. Then
+\[
+ \mathbf B=\operatorname{rot}\mathbf A
+ =\frac{b_xx}{\sqrt{(x^2+y^2+z^2)^2}}\,\mathbf e_x
+ =B_x\mathbf e_x .
+\]
+The exponent of the denominator is unclear (it looks like 2
+rather than the 3 of the previous field). The Poynting
+determinant uses the positive electric Coulomb row and the
+magnetic row $(B_x,0,0)$, yielding
+\[
+ \mathbf p=\frac{QB_x}{4\pi\varepsilon_0\mu_0r^3}
+              (z\mathbf e_y-y\mathbf e_z).
+\]
+A lower sketch shows the three coordinate axes.
+\ed{The electric row is $-\nabla\varphi$, not $\nabla\varphi$.
+The final cross-product expression is correct for the specified
+local field. For a uniform prescribed $B_x$ it describes
+azimuthal static energy flux about the $x$ axis, with
+$\mathbf p\cdot\mathbf e_x=0$ and
+$\mathbf p\cdot\mathbf r=0$. The flux is divergence-free
+away from the charge and does not imply outgoing radiation.
+A field purely in the $x$ direction with $B_x$ depending on $x$
+is generally not divergence-free; the manuscript's proposed
+nonuniform field would require additional components or modified
+magnetic-source equations. The uniform-field example is
+an editorial consistent replacement, not the written ansatz.}
+\phscan{031}{031.jpeg}{Graphical representation of energy flow}
+The heading reads \emph{Možnosti grafického zobrazení}
+(possibilities for graphical representation). The author lists:
+\begin{enumerate}
+\item The Poynting vector at a given point,
+$\mathbf p=p_x\mathbf e_x+p_y\mathbf e_y+p_z\mathbf e_z$,
+which characterizes the direction of local energy flow.
+Two sketches show vectors at sampled points in 2D and 3D.
+The drawback is that only a finite number of points is represented.
+\item Isoline (or surface) plots, $|\mathbf p|=\mathrm{const}$.
+The notes consider a plane wave in a lossless medium, but point
+out that the plot does not characterize propagation direction
+and has no orientation. A small pencil annotation is partly unclear.
+\item The gradient of $p$; the note mentions three components,
+each possibly changing differently in a different direction.
+\item Lines or surfaces of constant gradient; the final
+parenthetical qualification is partly unclear.
+\end{enumerate}
+\ed{Taking $p=|\mathbf p|$, $\nabla p$ is a vector normal
+to regular magnitude level surfaces, whereas the derivative
+of the full vector field is the matrix $J_{ij}=\partial_j p_i$.
+Neither generally gives the direction of energy flux.
+For example, the static flux of scan 030 is azimuthal,
+while its magnitude is independent of azimuth:
+$\nabla|\mathbf p|\cdot\mathbf p=0$ wherever the magnitude
+is differentiable. A constant-magnitude locus need not be a
+plane, or exist only in a lossless medium.}
+\phscan{032}{032.jpeg}{Energy-flow curves}
+Item 5 is headed \emph{cesta šíření energie} (energy propagation
+path, ray). Choose a finite number of starting points suitably
+placed on a line or curve. A straight seed line should not
+everywhere be parallel to the direction of propagation.
+Some remarks about the extent of the seed curve are cut off.
+From each point construct the tangent of the path, determined
+by the Poynting vector. The boxed equations are
+\[
+ dx=p_x\,du,\qquad dy=p_y\,du,\qquad dz=p_z\,du.
+\]
+Here $u$ parametrizes the path and another parameter $v$
+selects its starting point. The path is to be obtained by
+integration from the selected point:
+\[
+ x=f_1(u,v)=\int p_x\,du,\quad
+ y=f_2(u,v)=\int p_y\,du,\quad
+ z=f_3(u,v)=\int p_z\,du.
+\]
+The side notes about interdependence of variables are partly
+cropped. A footnote says that each path corresponds to one
+starting point on the seed curve.
+\ed{For a frozen smooth field $\mathbf p(\mathbf r,t_0)$,
+this is an autonomous initial-value problem
+$\partial_u\mathbf r=\mathbf p(\mathbf r,t_0)$ with
+$\mathbf r(0,v)=\mathbf r_0(v)$. A local integral surface
+is obtained by sweeping a transverse seed curve along the
+flow. The three integrals are coupled, not independent
+quadratures; initial conditions must be included. A single
+seed curve does not in general fill a three-dimensional volume.}
+\phscan{033}{033.jpeg}{Normalizing the integration direction}
+The boxed question is \emph{ale co se má vlastně integrovat?}
+(what should actually be integrated?). Direct integration of
+the components makes the path increment depend on the
+magnitude of the Poynting vector. Two side-by-side sketches
+compare unequal steps and unit-direction steps:
+\[
+ dx=p_xdu,\quad dy=p_ydu,\quad
+ \sqrt{dx^2+dy^2}=|\mathbf p|du
+\]
+(in 2D and for positive increments), versus
+\[
+ dx=\frac{p_x}{|\mathbf p|}du,\quad
+ dy=\frac{p_y}{|\mathbf p|}du,\quad
+ \sqrt{dx^2+dy^2}=du.
+\]
+The author favors the latter and discusses lossy media.
+Some pencil qualifications are difficult to read.
+Part A is headed \emph{šíření energie v konstantním čase}
+($t=\mathrm{const}$), explicitly annotated
+\emph{NEPOPISUJE SKUTEČNÉ PAPRSKY!}
+(does not describe actual rays). Choose starting points,
+e.g. equidistant on a line, and integrate the normalized
+Poynting vector at fixed time.
+\ed{For a smooth nonvanishing frozen field, normalization
+changes the positive parametrization, not the oriented
+geometrical integral curves. Indeed $ds/du=|\mathbf p|$
+for the unnormalized equation; dividing by $|\mathbf p|$
+makes the new parameter arclength. The normalized field
+is undefined at flux zeros. It does not repair an incorrect
+energy-transport speed or make a snapshot into a trajectory.}
+\phscan{034}{034.jpeg}{Integral notation and coupled variables}
+At the top the manuscript begins a formula at $t=t_0$,
+\[
+ x=x_0+\int_{x_0}^{x}
+ \frac{\mathbf p(x,y,z,t=t_0)}{|\mathbf p(x,y,z,t=t_0)|}\,du,
+ \qquad y=y_0+\int\cdots.
+\]
+The numerator appears vector-valued although the left side
+is scalar; the second line is unfinished.
+A later pencil note (positioned under \emph{POZN}) rejects
+a similar direct integration for case B and then for case A:
+\[
+ x\ne x_0+\int_{u_0}^{u}
+ \frac{p_x(x,y,z,t)}{|\mathbf p(x,y,z,t)|}\,du
+\]
+as an ordinary quadrature in unspecified coordinates.
+The fixed-time version is written again with $t=t_0$.
+There are partly overwritten expressions relating $y,z$
+to $u$ or $x$, suggesting that the curves would have to
+be known already.
+\ed{The correct coupled integral equation is
+\[
+ \mathbf r(s)=\mathbf r_0+
+ \int_{s_0}^{s}
+ \frac{\mathbf p(\mathbf r(\sigma),t_0)}
+ {|\mathbf p(\mathbf r(\sigma),t_0)|}\,d\sigma.
+\]
+It is equivalent to the normalized ODE where the field
+is smooth and nonzero. The argument $\mathbf r(\sigma)$
+is the unknown trajectory evaluated at the integration
+parameter, not a fixed independent point. For an
+evolving field one must also use the evolving time.}
+\phscan{035}{035.jpeg}{Time-dependent ray ansatz}
+Part B is headed \emph{SPRÁVNĚ -- POPIS PAPRSKŮ}
+(correct -- description of rays). It explicitly assumes that
+energy propagates at the speed of light $c$ in the instantaneous
+direction of the Poynting vector. A small boxed speed formula
+appears to read $c=u/t$ (the symbols are not entirely clear).
+The component differentials and boxed ODE are
+\[
+ \begin{aligned}
+ dx&=c\frac{p_x(x,y,z,t)}{|\mathbf p(x,y,z,t)|}\,dt,
+ &\frac{dx}{dt}&=c\frac{p_x}{|\mathbf p|},\\
+ dy&=c\frac{p_y(x,y,z,t)}{|\mathbf p(x,y,z,t)|}\,dt,
+ &\frac{dy}{dt}&=c\frac{p_y}{|\mathbf p|},\\
+ dz&=c\frac{p_z(x,y,z,t)}{|\mathbf p(x,y,z,t)|}\,dt,
+ &\frac{dz}{dt}&=c\frac{p_z}{|\mathbf p|}.
+ \end{aligned}
+\]
+Starting at $(x_0,y_0,z_0)$ at time $t_0$ determines
+$(x,y,z)$ at time $t$. The manuscript denotes the solution
+by $f_i(x_0,y_0,z_0,t_0,t)$ and writes
+$x=x_0+\int_{x_0}^{x}dx$ with analogous $y,z$ equations.
+A pencil note indicates that integration must solve the
+coupled differential equations.
+\ed{The speed-$c$ ansatz is not a general Maxwell
+energy-transport law. In vacuum define
+$U=\varepsilon_0(E^2+c^2B^2)/2$ and
+$\mathbf S=\mathbf E\times\mathbf B/\mu_0$.
+The local energy-flux velocity for $U>0$ is
+$\mathbf v_E=\mathbf S/U$. The exact identity
+\[
+ c^2U^2-|\mathbf S|^2
+ =\frac{c^2\varepsilon_0^2}{4}
+ \big[(E^2-c^2B^2)^2+4c^2(\mathbf E\cdot\mathbf B)^2\big]
+\]
+gives $|\mathbf v_E|\le c$, with equality precisely for
+nonzero null fields ($E^2=c^2B^2$ and $\mathbf E\cdot\mathbf B=0$).
+A pure plane wave satisfies these conditions, but arbitrary
+superpositions or crossed static fields need not.
+Where $U>0$, $\partial_t U+\nabla\cdot(U\mathbf v_E)
+=-\mathbf j\cdot\mathbf E$; this is a local energy balance,
+not a statement about individual photon trajectories.}
+\phscan{036}{036.jpeg}{Proposed numerical workflow}
+The author suggests solving the nonlinear ODE system
+numerically using MATLAB's \texttt{ODE23} or \texttt{ODE45}.
+The proposed workflow for finding energy-propagation rays is:
+\begin{enumerate}
+\item Formulate the physical problem, in particular the
+interacting field; e.g. a static magnetic field together with
+a plane electromagnetic wave.
+\item Obtain the vector potential $\mathbf A$ and scalar
+potential $\varphi$ of the interacting field (or fields).
+A note points to simple examples and addition
+by the superposition principle.
+\item Obtain the analytic spacetime dependence of the
+Poynting vector for a plane wave incident from a specified
+direction, possibly with specified polarization. Use
+superposition of $\mathbf A,\varphi$ or $\mathbf E,\mathbf H$.
+The author emphasizes that the superposition principle
+does not apply directly to Poynting vectors or the inferred
+rays. The last sentence continues beyond this scan.
+\end{enumerate}
+\ed{The workflow is suitable for numerical visualization
+after separating frozen streamlines, the manuscript's
+speed-$c$ ansatz, and the energy-flux ODE
+$\dot{\mathbf r}=\mathbf S(\mathbf r,t)/U(\mathbf r,t)$.
+Check Maxwell consistency and handle zeros before numerical
+integration. Linear field superposition gives
+\[
+ \mathbf S=\mathbf S_1+\mathbf S_2+
+ \frac{\mathbf E_1\times\mathbf B_2+
+       \mathbf E_2\times\mathbf B_1}{\mu_0}.
+\]
+The mixed terms can change the instantaneous direction even
+when their cycle average is zero (scans 019--025).
+For a uniform static $\mathbf B$ plus Coulomb field,
+streamlines can be circles, with subluminal energy-flux
+velocity except at points satisfying the null-field conditions.
+Circulation of static energy flux does not demonstrate
+radiation or anomalous propagation.}
+\phscan{037}{037.jpeg}{Instantaneous and complex energy flux}
+The continuation of scan 036 suggests a nonlinear effect
+in energy propagation; a pencil note says it depends on
+the choice [last symbol unclear]. For complicated fields
+the author proposes numerical computation of the
+Poynting vector. The question is which vector to plot:
+\begin{enumerate}
+\item Instantaneous value
+$\mathbf p=\mathbf E\times\mathbf H$, characterizing
+energy flow at a given location and instant.
+The author explicitly asks whether energy really propagates
+at speed $c$, mentions group velocity, and distinguishes
+propagation of a wave from propagation of energy.
+\item Real and imaginary components (active and reactive
+power), requiring a phasor representation:
+\[
+ \widehat{\mathbf p}_{\mathrm{Re}}=
+ \tfrac12\operatorname{Re}(\widehat{\mathbf E}\times
+ \widehat{\mathbf H}^{*}),\qquad
+ \widehat{\mathbf p}_{\mathrm{Im}}=
+ \tfrac12\operatorname{Im}(\widehat{\mathbf E}\times
+ \widehat{\mathbf H}^{*}).
+\]
+A pencil question near the imaginary part asks about propagation.
+\item Both (a) and (b) can be expressed using $\mathbf A,\varphi$:
+\[
+ \mathbf p=\frac1\mu
+ \left(-\frac{\partial\mathbf A}{\partial t}
+       -\operatorname{grad}\varphi\right)
+ \times\operatorname{rot}\mathbf A.
+\]
+\end{enumerate}
+\ed{For real monochromatic fields represented by peak phasors
+with the same convention, the real complex flux equals the
+cycle average. The imaginary part is not an independent
+real energy-transport velocity; it changes sign under reversal
+of the phasor convention. Static fields must be included
+separately rather than treated as the same nonzero-frequency
+phasor. Quadratic cross terms in flux do not make the
+underlying linear Maxwell equations nonlinear.}
+\phscan{038}{038.jpeg}{Questioning the ray speed}
+Step 4: given $\mathbf p(x,y,z,t)$, numerically solve
+ the nonlinear ODE system in MATLAB from chosen starting
+points $(x_0,y_0,z_0,t_0)$ and plot trajectories (e.g. 2D sections). The author then raises question I: is the assumption
+that local energy propagates along the Poynting vector at
+speed $c$ correct? The note emphasizes that the uncertainty
+concerns the speed rather than the direction.
+
+A highlighted alternative assumes the energy travels at $c$
+in the original plane-wave direction and that this velocity
+component remains unchanged in an interacting field.
+A vector sketch adds a transverse component, giving
+$|\mathbf v|>c$, followed by a pencil objection that this
+would exceed light speed. The author asks whether spacetime
+curvature might be hidden in this apparent inconsistency.
+\ed{In a local inertial frame, if $v_x=c$ and any real
+transverse component is nonzero, then
+$|\mathbf v|^2=c^2+v_y^2+v_z^2>c^2$.
+A direction change of a vector of fixed norm $c$ instead
+requires $v_x<c$ (for forward motion). The contradiction
+refutes the simultaneous assumptions, not flat spacetime.
+The energy-flux velocity bound of scan 035 provides a
+consistent alternative where $U>0$. No derivation of a
+metric or of curvature follows from this vector sketch.}
+\phscan{039}{039.jpeg.jpeg}{Polarization and the proposed shortening of distance}
+Question II asks how the polarization of $\mathbf E$ and
+$\mathbf H$ relates to that of $\mathbf A$ (and $\varphi$).
+Below a divider the author speculates that spacetime
+curvature is hidden in the preceding contradiction.
+
+Two sketches compare (1) a plane wave traveling straight
+at $c$, with points 1 and 2 separated by $\Delta x$,
+and (2) a putative curved ray in an interacting field
+(IP), between points $1',2'$ with separation $\Delta x'$.
+The second sketch includes the question $t'=t$?
+The text assumes both paths must take the same time and
+both propagate at $c$, concluding that the second pair of
+points must be closer, i.e. a shortening of distance.
+It asks whether frequency and polarization matter.
+\ed{In a vacuum transverse plane wave, with convention
+$e^{i(\mathbf k\cdot\mathbf r-\omega t)}$, one may choose
+$\widehat\varphi=0$ and $\mathbf k\cdot\widehat{\mathbf A}=0$;
+then $\widehat{\mathbf E}=i\omega\widehat{\mathbf A}$ and
+$\widehat{\mathbf B}=i\mathbf k\times\widehat{\mathbf A}$.
+The potential itself is gauge-dependent.
+For fixed Euclidean endpoints, any differentiable path
+has length $L\ge|\mathbf r_2-\mathbf r_1|$ by the triangle
+inequality for integrals. At constant speed $c$,
+$T=L/c\ge |\mathbf r_2-\mathbf r_1|/c$.
+A genuine detour takes longer; imposing the same arrival
+time does not demonstrate a changed metric.
+Changing endpoints merely changes the comparison.}
+\phscan{040}{040.jpeg}{Speculative moving interaction field}
+The author conjectures that shortening depends on the
+choice of endpoints relative to the curvature, with the
+largest effect near the interacting field. The exclamation
+\emph{IT'S GREAT!} precedes a speculation labelled
+Philadelphia: a ship carrying the interacting field might
+become invisible by deflecting electromagnetic rays and
+might carry a shortened space along with it, arriving
+sooner. A small sketch shows a ship with a surrounding
+region and a direction arrow.
+The author explicitly leaves open whether time is the same
+with and without the interacting field. A boxed qualification
+argues that the supposed curvature should be treated
+differentially; it questions whether the speed of light
+would otherwise be consistent everywhere. The last note
+proposes a small local curvature carried along continuously.
+\ed{This is a historical hypothesis, not an observed effect.
+In fixed flat vacuum with prescribed sources, write
+$F=F_s+f$, $J=J_s+j$ for background and perturbation.
+The linear equations $dF=0$, $d{*F}=J$ give
+\[
+ df=0,\qquad d{*f}=j
+\]
+after subtracting the background equations.
+Here the Hodge star is fixed by the same Minkowski metric.
+For $j=0$ the wave satisfies the free vacuum equations
+independently of the static background; in particular a
+plane wave retains its wave vector. The total Poynting
+vector contains interference terms, but that is not
+deflection of the wave perturbation. Neither cloaking nor
+a spacetime shortcut is derived. A material response,
+nonlinear electrodynamics or dynamical metric would be
+additional physics, requiring independent equations and tests.}
+\phscan{041}{041.jpeg}{Autonomous flux field and finite steps}
+The heading says \emph{Vyskytuje se otázka} (a question arises).
+The author revisits the propagation speed assumed in the
+ray construction. A time-independent field might seem
+insensitive to this speed, but for a time-dependent field
+the resulting trajectory may change.
+For $\mathbf p=\mathbf p(x,y,z)$ the sketches show a
+curved path and a tangent displacement:
+\[
+ d\boldsymbol\ell=c\frac{\mathbf p}{|\mathbf p|}\,dt,
+ \qquad
+ dx=c\frac{p_x(x,y,z)}{|\mathbf p|}\,dt,
+ \quad dy=c\frac{p_y}{|\mathbf p|}\,dt,
+ \quad dz=c\frac{p_z}{|\mathbf p|}\,dt.
+\]
+The finite increment is written
+\[
+ \Delta x=c\frac{p_x(x,y,z)}{|\mathbf p(x,y,z)|}\Delta t.
+\]
+The closing note says that the speed determines how far
+one gets from the point during $dt$.
+\ed{The differential formula is the assumed ODE.
+The finite increment using only the initial field value
+is forward Euler, not an exact integral in a varying field.
+For a smooth nonvanishing autonomous direction field
+$\mathbf n(\mathbf r)$, all equations
+$\dot{\mathbf r}=a(\mathbf r,t)\mathbf n(\mathbf r)$
+with continuous positive speed $a$ and locally unique
+solutions trace the same oriented geometric curve,
+up to reparametrization. The speed affects the point
+reached in a given time and can affect finite-step error.
+For a time-dependent direction, this invariance need
+not hold.}
+\phscan{042}{042.jpeg}{Variable speed and the ray model}
+The author argues that even for $\mathbf p=\mathbf p(x,y,z)$,
+the field at the next point depends on the displacement,
+and therefore interprets $c$ as a multiplicative
+parameter in the ODE determining its solution.
+The note considers $c=f(x,y,z)$ and then the boxed
+generalized expression
+\[
+ d\boldsymbol\ell(x,y,z,t)=
+ c\,\frac{\mathbf p(x,y,z,t)}{|\mathbf p(x,y,z,t)|}\,dt,
+ \qquad c\ \text{possibly }c(x,y,z,t).
+\]
+The final paragraph asks which speed law is correct, noting
+that different solutions would imply different proposed
+curvatures. The author says that curvature should be
+treated locally and that a subsequent theory will be proposed.
+\ed{A position-dependent scalar speed in a frozen direction
+field does not itself change the geometric curve (scan 041).
+For a time-dependent direction field, consider
+$\mathbf n(t)=(\cos\Omega t,\sin\Omega t,0)$ and constant
+speed $a>0$, with $\mathbf r(0)=0$:
+\[
+ \mathbf r(t)=\frac a\Omega
+ (\sin\Omega t,1-\cos\Omega t,0),\qquad \Omega>0.
+\]
+This is a circle of radius $a/\Omega$: different speeds
+give different curves. This is an editorial mathematical
+counterexample, not a Maxwell solution or evidence for
+gravitational curvature. The vacuum electromagnetic
+energy-flux speed is $|\mathbf S|/U$, not an independently
+adjustable local speed of light.}
+\phscan{043}{043.jpeg}{The proposed metric wave}
+The author assumes that spacetime, or its curvature, is
+determined by the propagation of an electromagnetic wave
+specified by frequency, polarization and amplitude.
+The text explicitly entertains different spacetimes for
+different waves, even for a change of polarization.
+The wave is said to measure spacetime and is named
+\emph{metrické pole (vlna)} (metric field or wave).
+
+In the absence of another field the author defines the
+spacetime as \emph{NEZAKŘIVENÝ} (uncurved), with a plane
+wave propagating rectilinearly. For a non-plane metric
+wave, the propagation is to be described by
+$\mathbf p(x,y,z,t)$. Uncurved spacetime is labelled by
+$(x,y,z,t)$; the metric wave is represented by a particular
+function $\mathbf A=\mathbf A(x,y,z,t)$, e.g. a solution of
+\[
+ \Delta\mathbf A=\frac1{c^2}
+ \frac{\partial^2\mathbf A}{\partial t^2}.
+\]
+The lower annotation refers to an arbitrary vector in
+homogeneous form [partly cropped].
+\ed{Using a field as a measuring probe does not imply
+that the metric is determined uniquely by that field.
+The wave equation for potentials also requires a gauge
+choice and consistency with Maxwell constraints.
+A single phase is one scalar, not four independent
+coordinates: a tensor $g=d\theta\otimes d\theta$ has
+rank at most one. Even a single plane wave cannot determine
+a unique Lorentzian metric from its null wave covector.
+Probe-dependent effective geometry and a universal
+spacetime metric would be different hypotheses.}
+\phscan{044}{044.jpeg}{Artificial field and transformed coordinates}
+Add an artificial field $\mathbf A_A$ which solves an
+inhomogeneous wave equation for a prescribed source:
+\[
+ \Delta\mathbf A_A-\mu\varepsilon
+ \frac{\partial^2\mathbf A_A}{\partial t^2}
+ =-\mu\mathbf J_A.
+\]
+The author defines \emph{ZAKŘIVENÝ ČASOPROSTOR}
+(curved spacetime) as one in which the superposed field
+$\mathbf A_{\mathrm{celk}}=\mathbf A_A+\mathbf A$
+has the same functional form as the metric field in
+uncurved spacetime. The new coordinates are
+$(x',y',z',t')$. The proposed equality is
+\[
+ \mathbf A=\mathbf f(x,y,z,t),\qquad
+ \mathbf A_A+\mathbf A=\mathbf f(x',y',z',t').
+\]
+The arrows are labelled \emph{stejná funkce!} (same function).
+The lower line starts comparing second derivatives of a
+component $A_j$ in the two coordinate systems, continuing
+on scan 045; the right edge is cut off.
+\ed{Matching component functions is an inverse-coordinate
+problem, not an invariant definition of curvature.
+For a true one-form potential, components also transform
+with the Jacobian; they are not independent scalar values.
+Moreover $\mathbf A\mapsto\mathbf A+\nabla\chi$ with
+$\varphi\mapsto\varphi-\partial_t\chi$ leaves the
+electromagnetic fields unchanged. Any claimed observable
+geometry based on potential components must address this
+gauge freedom. If the new metric is simply the pullback
+of Minkowski by an invertible coordinate map, its
+Riemann tensor vanishes, regardless of the choice of
+field that motivated the map.}
+\phscan{045}{045.jpeg}{Proposed second-derivative coordinate law}
+The first lines explicitly note the problem of several
+components $A_j$ and different metric waves from different
+directions. The author asks whether the same equation
+must hold for all, or different components would yield
+different spacetimes.
+The proposed relation (suppressing $j$) is approximately
+\[
+ \frac{\partial^2 A}{\partial x_i^2}=
+ \frac{\partial^2 A}{\partial x_i'^2}
+ +\frac{\partial^2 A_A}{\partial x_i'^2}.
+\]
+Treating the differentials algebraically leads to the
+boxed expression
+\[
+ \frac{\partial x'^2}{\partial x^2}
+ =1+\frac{\partial^2 A_A(x,y,z)}{\partial^2 A(x,y,z)}.
+\]
+Below the box the left side is identified with
+$(\partial x'/\partial x)^2$.
+The remaining denominator and overwritten terms are
+uncertain; the last circled derivative of $A_{\mathrm{celk}}$
+is set equal to a function $f(x,y,z,t)$.
+\ed{The manipulation is not a valid general chain rule.
+For a scalar $A=F(X(x))$, even in one dimension,
+\[
+ A_{xx}=F_{XX}(X')^2+F_X X''.
+\]
+For several coordinates $X^a(x)$ the corresponding
+Hessian is
+\[
+ \partial_i\partial_j A
+ =F_{ab}\,\partial_i X^a\,\partial_j X^b
+  +F_a\,\partial_i\partial_j X^a.
+\]
+The omitted term is generally nonzero; the one-dimensional
+ratio could only be justified under additional restrictions,
+including a nonvanishing denominator and consistent choice
+of variables. A nontrivial Jacobian is not itself a
+curvature invariant. For instance $X=x$, $Y=y+x^2$
+gives the pullback of $dX^2+dY^2$:
+\[
+ g=\begin{pmatrix}1+4x^2&2x\\2x&1\end{pmatrix}.
+\]
+It has determinant one and a nonzero connection coefficient
+$\Gamma^y{}_{xx}=2$, yet its full Riemann tensor vanishes.
+The same example extends to four dimensions by adjoining
+unchanged time and spatial coordinates.}
+\phscan{046}{046.jpeg}{Inverse integration and the wave-function idea}
+The page begins with a proposed numerical solution.
+The author writes a derivative of a differentiated total
+potential (prime notation is ambiguous):
+\[
+ \frac{\partial^2 A_{\mathrm{celk}}}{\partial x'^2}
+ =\frac{\partial A'_{\mathrm{celk}}}{\partial x'}
+ =f(x,y,z,t).
+\]
+Treating $A'_{\mathrm{celk}}$ as an integration variable,
+the next expression is of the approximate form
+\[
+ x'=\int_0^{x'}dx'
+ =\int_0^{A'_{\mathrm{celk}}(x)}
+       \frac{1}{f(x,y,z,t)}\,d A'_{\mathrm{celk}}.
+\]
+The lower limit is overwritten. The author considers
+differentiating with respect to the upper limit and notes
+that this appears to yield a recursive expression.
+The margin labels the page a tentative formula for
+calculating spacetime. A bottom note proposes applying
+the idea to $\psi(r)$ instead, in order to have only
+one component [last words clipped].
+\ed{A one-dimensional inversion is legitimate locally
+if $q(x')=A'_{\mathrm{celk}}(x')$ has nonzero derivative
+and $dq/dx'=f$ is evaluated along the inverse solution.
+If $f$ also depends on the unknown coordinates, the
+integral is implicit. In more dimensions a proposed
+coframe $\vartheta^a=J^a{}_i dx^i$ is locally a coordinate
+differential only if $d\vartheta^a=0$ on a sufficiently
+small contractible patch; invertibility is also required.
+For example $e^y dx$ is not closed. A non-exact coframe
+can define a metric, but a curvature calculation,
+signature and dynamical equations are then separate tasks.
+A single real scalar cannot supply a full-rank coframe.}
+\phscan{047}{047.jpeg.jpeg}{Quantum probability and fictitious gravity}
+The heading proposes another possible approach, marked
+\emph{FILOSOFIE}, combining quantum theory, general
+relativity and $E=mc^2$. The text describes light as
+photons with an assigned mass $m$ moving at $c$; it
+suggests that gravitational fields can bend their paths.
+The author proposes using a Schrödinger wave function
+to give a probability density, multiplying it by
+radiated energy to obtain an energy distribution.
+The note mentions $E=P t$ and asks whether the magnitude
+of the Poynting vector $|\mathbf p(x,y,z,t)|$ can
+determine $|\psi(r)|^2$ and hence $|\psi(r)|$.
+It explicitly raises the unresolved question of phase.
+The author then proposes reconstructing a fictitious
+gravitational energy field by inverting the Schrödinger
+equation, converting energy to fictitious mass using
+$E=mc^2$, or using Einstein's gravitational equation.
+These are posed as questions, not completed derivations.
+\ed{A photon has zero invariant rest mass and energy
+$E=\hbar\omega$ in the chosen frame. A nonrelativistic
+massive-particle Schrödinger equation is not a general
+photon wave equation; local energy density and probability
+density are different observables. $E=Pt$ holds for
+constant power, otherwise integrate $P(t)$.
+Even in nonrelativistic scalar quantum mechanics,
+$\psi_\pm=e^{\pm ikx}$ have identical density but
+opposite probability current
+$j_\pm=\pm\hbar k/m$ (in this unnormalized convention).
+Thus density cannot recover the phase or determine the
+current. Gravitational curvature in GR is sourced by a
+stress-energy tensor, not a velocity inferred solely
+from the Poynting magnitude. The proposed inverse
+problem needs a well-defined state, dynamics and sources.}
+\phscan{048}{048.jpeg}{Two wave packets and effective interaction}
+A note proposes applying the spacetime-curvature idea
+to an earlier picture of a photon with a definite
+position and a wave magnitude $|\psi(r)|$.
+Two sketches show localized peaks labelled
+$|\psi_1(x)|$ and $|\psi_2(x)|$.
+The written ansatz is approximately
+\[
+ |\psi_{\mathrm{celk}}(x)|^2=
+ \psi_1^2(x)+\psi_2^2(x)
+ \quad\Longrightarrow\quad
+ x'=\int_0^{\psi_{\mathrm{celk}}}
+     \frac{1}{f(x,y,z)}\,d\psi\;.
+\]
+The integration variable and limit at the right edge
+are partly cropped. The author asks what $f(x,y,z)$
+should be, and suggests that the presence of the
+other particle appears as a fictitious energetic field
+acting on particle 1, or as curved spacetime described
+by the proposed coordinate equation. The final $x'$
+equation is unfinished.
+\ed{For coherent scalar amplitudes the identity is
+\[
+ |\psi_1+\psi_2|^2
+ =|\psi_1|^2+|\psi_2|^2+
+     2\operatorname{Re}(\psi_1^*\psi_2).
+\]
+An incoherent mixture instead has weighted component
+densities; for two distinguishable particles the joint
+state is generally defined on configuration space.
+The historical density sum is therefore not a general
+superposition law. Equal total density need not imply
+equal phase or equal current. Neither an exact coordinate
+change nor this density ansatz generates a physical
+interaction without an additional dynamical law.
+The proposed link to a field-derived metric remains an
+interesting research question, not a validated result.}
+\phscan{049}{049.jpeg}{An alternative route}
+The short heading reads \emph{jiný postup} (another procedure).
+The two handwritten steps are:
+\begin{enumerate}
+\item Choose some spacetime (a parenthetical sketch or
+qualification is crossed out).
+\item Calculate, or express, Maxwell's equations in it.
+\end{enumerate}
+No metric or resulting equations are specified on this page.
+\ed{This reverses the earlier inverse-coordinate proposal.
+For a specified Lorentzian metric $g$, one can formulate
+Maxwell's equations using differential forms
+\[
+ dF=0,\qquad d{*_{g}F}=\mathcal J,
+\]
+where $\mathcal J$ denotes the appropriately normalized
+current three-form. The Hodge star depends on $g$.
+This is a consistent forward problem, but a prescribed
+metric is an input rather than a derived gravitational
+field. Metric dynamics and physical sources would have
+to be provided to close the system.}
+\phscan{050}{050.jpeg}{Inhomogeneous and homogeneous vector-potential equations}
+Under \emph{Formulace}, two equations are labelled A and B:
+\[
+ \begin{aligned}
+ \text{A:}\quad
+ \Delta\mathbf A-\mu\varepsilon
+        \frac{\partial^2\mathbf A}{\partial t^2}
+       &=-\mu\mathbf J,\\
+ \text{B:}\quad
+ \Delta\mathbf A'-\mu\varepsilon
+        \frac{\partial^2\mathbf A'}{\partial t^2}&=0 .
+ \end{aligned}
+\]
+The arrow identifies $\mathbf J$ as the source determining
+the form of $\mathbf A$. The time derivative in B
+is overwritten. The author expands the spatial Laplacian
+into $x,y,z$ derivatives and then writes its component form
+\[
+ (A_i)_{xx}+(A_i)_{yy}+(A_i)_{zz}
+       -\mu\varepsilon(A_i)_{tt}=-\mu J_i .
+\]
+A note says that $J_i$ determines $A_i$, unlike the field
+components $E_i,H_i$ which depend on the potentials.
+The matching ansatz is approximately
+\[
+ A_i(x,y,z)=A_i'\bigl(f_1(x,y,z,t),
+ f_2(x,y,z,t),f_3(x,y,z,t)\bigr).
+\]
+The time argument on the left is absent and some of
+the right-hand arguments are overwritten.
+The stated goal is to find $f_1,f_2,f_3$ satisfying B.
+\ed{The potential equation is valid in Lorenz gauge in
+homogeneous flat media with the associated scalar-potential
+equation and compatible sources; boundary and initial
+conditions also matter. The electric field contains the
+scalar potential, and the magnetic field is a curl.
+A genuine invertible coordinate transformation of the
+Maxwell system cannot eliminate a nonzero current:
+$\Phi^*\mathcal J=0$ implies $\mathcal J=0$ on the
+corresponding image because $\Phi^*$ is invertible.
+Replacing the transformed wave operator by a new flat
+operator or changing the metric is a different equation,
+not a covariance identity.}
+\phscan{051}{051.jpeg}{Second-order chain rule, first part}
+The author starts with the chain rule for a function
+of the three spatial coordinates, suppressing the
+component index of $A$:
+\[
+ \frac{\partial A}{\partial x'}=
+ A_x\frac{\partial x}{\partial x'}+
+ A_y\frac{\partial y}{\partial x'}+
+ A_z\frac{\partial z}{\partial x'}.
+\]
+Next the derivative with respect to $x'$ is applied
+again. The original page contains six Hessian terms and
+their companion derivatives of the Jacobian factors
+(for differentiation through $x$ and $y$), with
+overwritten entries and a cropped right edge.
+Using $u=(x,y,z)$ and $v_i=\partial u_i/\partial x'$
+to condense the visible pattern:
+\[
+ \sum_{j=1}^{2}\sum_{i=1}^{3}
+ \left(A_{u_i u_j}v_iv_j+
+ A_{u_i}\frac{\partial v_i}{\partial u_j}v_j\right).
+\]
+The final three pairs continue on scan 052.
+\ed{This expansion includes the term missing in the
+earlier derivation on scan 045. With time fixed, a smooth
+invertible spatial coordinate map makes $v_i$ functions
+of $u$. Applying $\partial_{x'}=\sum_j v_j\partial_{u_j}$
+to the first derivative gives the full formula.
+If time also varies with $x'$, a fourth term is needed
+in the first derivative and in both index sums.
+These are scalar-component chain rules, not yet
+the transformation law for a vector potential.}
+\phscan{052}{052.jpeg}{Eighteen terms and their classification}
+The expansion continues with derivatives through the
+third coordinate $z$. With the notation of scan 051
+the final block has the pattern
+\[
+ \sum_{i=1}^{3}
+ (A_{u_i z}v_i v_3+
+ A_{u_i}\,\partial_z v_i\,v_3).
+\]
+The last derivative of $z_{x'}$ is rewritten after a
+crossed-out expression.
+Below the divider the author counts
+\emph{CELKEM 18} (18 in total) and groups the factors:
+\begin{enumerate}
+\item[A.] The three squares $v_1^2,v_2^2,v_3^2$.
+\item[B.] The three diagonal derivative products
+$(\partial_{u_i}v_i)v_i$.
+\item[C.] Six ordered off-diagonal products $v_i v_j$
+for $i\ne j$. The parenthesis distinguishes the first
+and second derivative factors.
+\end{enumerate}
+The final group D is on the next scan.
+\ed{The count is correct before collecting symmetric
+mixed derivatives: nine Hessian products and nine
+Jacobian-derivative products. For a $C^2$ scalar,
+$A_{u_i u_j}=A_{u_j u_i}$, hence the six off-diagonal
+Hessian products combine into three doubled terms.
+The nine derivative products also regroup into three
+coefficients of the gradient,
+$\sum_j(\partial_{u_j}v_i)v_j=\partial_{x'}^2 u_i$.
+The 18 terms are not 18 independent functions or
+constraints.}
+\phscan{053}{053.jpeg}{Off-diagonal Jacobian derivatives}
+Group D lists the remaining six mixed-coordinate
+derivatives of a Jacobian factor times another Jacobian
+factor. In the compact notation of scans 051--052, the
+intended pattern is
+\[
+  (\partial_{u_j}v_i)v_j,\qquad i\ne j .
+\]
+One repeated-looking numerator in the middle row is
+overwritten; the ordered-pair pattern above is an editorial
+reconstruction, not a claim that every handwritten index
+is correct. The rest of the page is blank.
+\ed{Putting all four groups together gives
+\[
+ \partial_{x'}^2 A
+ =v^T H_A v+\nabla A\cdot\partial_{x'}v.
+\]
+Time-dependent coordinates also modify the time derivative.
+For example $X=x+bt$, $T=t$ with constant $b$, and
+$A(x,t)=U(X,T)$, the scalar flat wave operator becomes
+\[
+ \left(\partial_x^2-c^{-2}\partial_t^2\right)A
+ =(1-b^2/c^2)U_{XX}-2bc^{-2}U_{XT}-c^{-2}U_{TT}.
+\]
+Thus retaining the original time derivative while
+transforming only the spatial part is generally inconsistent.
+This example is an invertible shear of flat spacetime,
+not a new physical geometry.}
+\phscan{054}{054-vytrzeno.jpeg}{Static inverse current and the curl identity}
+This is a torn-out page. After a crossed-out heading
+the notes write a Stokes-type integral
+\[
+ \iint\operatorname{rot}\mathbf A
+ =\oint\mathbf A\,d\ell
+ \quad\text{(followed by a question about residues)}
+\]
+with dot products and measures suppressed, and
+$\lim_{r\to\infty}\mathbf A=0$.
+The vector identity is
+\[
+ \operatorname{rot}\operatorname{rot}\mathbf A
+ =\operatorname{grad}\operatorname{div}\mathbf A
+ -\Delta\mathbf A.
+\]
+A possible procedure starts with
+$\Delta\mathbf A-c^{-2}\partial_t^2\mathbf A=-\mu_0\mathbf J$
+and the Lorenz gauge condition (LKP)
+$\operatorname{div}\mathbf A+\mu\varepsilon\,\partial_t\varphi=0$.
+For a static field the author sets $\partial_t\varphi=0$,
+hence $\operatorname{div}\mathbf A=0$, and also
+$\partial_t^2\mathbf A=0$. Since $\operatorname{rot}\mathbf A$
+is assumed known, the double curl is used to infer the
+source using the boxed relation
+\[
+ \Delta\mathbf A=-\mu_0\mathbf J .
+\]
+The final note restricts the ansatz to divergence-free
+potentials.
+\ed{This is a valid magnetostatic reconstruction for smooth
+fields in a suitable gauge:
+$\mathbf J=\mu_0^{-1}\operatorname{curl}\mathbf B$
+with $\mathbf B=\operatorname{curl}\mathbf A$.
+It automatically gives $\operatorname{div}\mathbf J=0$
+and $\operatorname{div}\mathbf B=0$, consistent with
+static charge conservation. The Stokes integral is
+$\int_\Sigma(\nabla\times\mathbf A)\cdot d\mathbf S
+=\oint_{\partial\Sigma}\mathbf A\cdot d\boldsymbol\ell$;
+complex residue calculus is not implied by this identity.
+Boundary conditions and a physically realizable source
+remain separate requirements. For example
+$\mathbf A=e^{-r^2/L^2}(-y,x,0)$ is a smooth decaying
+divergence-free ansatz (up to a dimensional prefactor);
+its inferred current obeys both curl-curl and Poisson
+forms. This is a mathematical example, not a device design.}
+\input{remaining_scans.tex}
+\end{document}

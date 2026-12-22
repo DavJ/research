@@ -1,0 +1,492 @@
+% Annotated mathematical digest of the final 47 scan paths.
+% SOURCE: green-book/philadelphia/055-vytrzeno.jpeg 6dee742831b244d3238bab5cfddebd573df1eb20
+\clearpage
+\section*{philadelphia: Gauge freedom and the double curl}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/055-vytrzeno.jpeg}{\texttt{philadelphia/}\nolinkurl{055-vytrzeno.jpeg}}\\
+Blob: \texttt{6dee742831b244d3238bab5cfddebd573df1eb20}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The logical proof notes that several potentials give the same magnetic field and invokes LKP in the static case.
+\[
+ \mathbf B=\nabla\times\mathbf A,\qquad
+ \nabla\times\nabla\times\mathbf A=-\Delta\mathbf A.
+\]
+\ed{The second equality requires $\nabla(\nabla\cdot\mathbf A)=0$, for example Coulomb gauge. Adding $\nabla\chi$ preserves $\mathbf B$. A prescribed magnetic field must satisfy solenoidality and relevant global boundary and topology constraints.}
+% SOURCE: green-book/philadelphia/056-vytrzeno.jpeg 5e9650fb4ff1f88a116173d543e077dae8b7cae7
+\clearpage
+\section*{philadelphia: An anisotropic inverse-current calculation}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/056-vytrzeno.jpeg}{\texttt{philadelphia/}\nolinkurl{056-vytrzeno.jpeg}}\\
+Blob: \texttt{5e9650fb4ff1f88a116173d543e077dae8b7cae7}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The torn page prescribes an inverse-square radial field with unequal coefficients and calculates its curl:
+\[
+ \mathbf B=(b_xx,b_yy,b_zz)/r^3,\quad r^2=x^2+y^2+z^2.
+\]
+\ed{The corrected current on $r>0$ is
+\[
+ \mu_0\mathbf J=\frac{3}{r^5}
+ \begin{pmatrix}(b_y-b_z)yz\\(b_z-b_x)xz\\(b_x-b_y)xy\end{pmatrix}.
+\]
+The sign in the boxed current is inconsistent with $\Delta\mathbf A=-\mu_0\mathbf J$. Check magnetic divergence separately.}
+% SOURCE: green-book/philadelphia/057-vytrzeno.jpeg 80777c116c5776edf14126262cef6773e57f2ece
+\clearpage
+\section*{philadelphia: Zero curl and the radial obstruction}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/057-vytrzeno.jpeg}{\texttt{philadelphia/}\nolinkurl{057-vytrzeno.jpeg}}\\
+Blob: \texttt{80777c116c5776edf14126262cef6773e57f2ece}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} Equal coefficients give zero inferred current; the author asks how this field arises and considers $b_z=0,\ b_x=b_y$.
+\ed{Set $D=\operatorname{diag}(b_x,b_y,b_z)$, $T=\operatorname{tr}D$, $Q=\mathbf r^TD\mathbf r$. Then $\nabla\cdot\mathbf B=(Tr^2-3Q)/r^5$. Equal nonzero coefficients yield flux $4\pi b$ through a centered sphere, a monopole singularity. Unequal coefficients generally violate zero divergence outside the origin.}
+% SOURCE: green-book/philadelphia/058-vytrzeno.jpeg 196f5b137805c5c519deb2d35ad79317e2cbd46c
+\clearpage
+\section*{philadelphia: Unfinished combined static fields}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/philadelphia/058-vytrzeno.jpeg}{\texttt{philadelphia/}\nolinkurl{058-vytrzeno.jpeg}}\\
+Blob: \texttt{196f5b137805c5c519deb2d35ad79317e2cbd46c}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The final torn sheet sketches combined electrostatic and magnetostatic fields without completing a mechanism.
+\ed{A mathematical repair of the preceding ansatz on $r>0$ is
+\[
+ \psi=\frac{Q-Tr^2/3}{2r^3},\quad
+ \mathbf B_0=\mathbf B-\nabla\psi-\frac{T\mathbf r}{3r^3}
+ =\frac{3(Q-Tr^2/3)\mathbf r}{2r^5}.
+\]
+It shares the original curl and has zero divergence and sphere flux. Its energy diverges at the origin for nonzero anisotropy. A regularized field needs separate boundary/source data. Neither ansatz demonstrates light bending.}
+% SOURCE: green-book/scanned-calculations/03-chyba_je_zde.jpg c021ccc2e48c4887f9a628ba4590e509b3bc8595
+\clearpage
+\section*{scanned-calculations: Inconsistent quaternion signs}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/scanned-calculations/03-chyba_je_zde.jpg}{\texttt{scanned-calculations/}\nolinkurl{03-chyba_je_zde.jpg}}\\
+Blob: \texttt{c021ccc2e48c4887f9a628ba4590e509b3bc8595}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The error-marked scan switches between real and complex coefficients. The notes motivate a real Hamilton subproblem $A^2-B^2=1$, $AB=-fP$ with $P$ a pure unit.
+\ed{Writing $A=(a_0,\mathbf a)$, $B=(b_0,\mathbf b)$, the consistent component constraints are
+\begin{align*}
+ a_0^2-|\mathbf a|^2-b_0^2+|\mathbf b|^2&=1,\\
+ a_0\mathbf a&=b_0\mathbf b,\\
+ a_0b_0-\mathbf a\cdot\mathbf b&=0,\\
+ a_0\mathbf b+b_0\mathbf a+\mathbf a\times\mathbf b&=-f\mathbf p.
+\end{align*}
+This is an editorial reconstruction of a subproblem, not the full parent Lorentz system. The central imaginary factor must be tracked separately.}
+% SOURCE: green-book/scanned-calculations/04-ne-PIQ1-reseni-ala-3-s-chybkou(ztratilo se f(bx)).jpg 7a715b0b76f9b402194110ab6e86292f9f2ffc7b
+\clearpage
+\section*{scanned-calculations: Missing factor in the parallel-vector branch}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/scanned-calculations/04-ne-PIQ1-reseni-ala-3-s-chybkou(ztratilo se f(bx)).jpg}{\texttt{scanned-calculations/}\nolinkurl{04-ne-PIQ1-reseni-ala-3-s-chybkou(ztratilo se f(bx)).jpg}}\\
+Blob: \texttt{7a715b0b76f9b402194110ab6e86292f9f2ffc7b}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The filename notes the loss of $f(b_x)$. The sheet explores two real factors with parallel vector parts.
+\ed{For $a_0b_0\ne0$, $\mathbf b=(a_0/b_0)\mathbf a$, $|\mathbf a|^2=b_0^2$, $|\mathbf b|^2=a_0^2$. Restoring $F=|f|$ gives $F=a_0^2+b_0^2$ and
+\[
+ a_0^2=(F+1/2)/2,\quad b_0^2=(F-1/2)/2.
+\]
+This branch requires $F>1/2$; endpoints need separate treatment.}
+% SOURCE: green-book/scanned-calculations/05-rozpracovane-reseni-I-obecne-vektorove.jpg c1cd5e4b9239c2e3d7cd3660f241e8ab24c70db8
+\clearpage
+\section*{scanned-calculations: Orthogonal pure quaternion factors}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/scanned-calculations/05-rozpracovane-reseni-I-obecne-vektorove.jpg}{\texttt{scanned-calculations/}\nolinkurl{05-rozpracovane-reseni-I-obecne-vektorove.jpg}}\\
+Blob: \texttt{c1cd5e4b9239c2e3d7cd3660f241e8ab24c70db8}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The first vector solution explores pure quaternion products and the sine of the angle between their vectors.
+\ed{When $a_0=b_0=0$, a pure product requires $\mathbf a\cdot\mathbf b=0$ and $\mathbf a\times\mathbf b=-f\mathbf p$. Write $u=|\mathbf a|^2$, $v=|\mathbf b|^2$. The real-difference system yields $v-u=1$, $uv=f^2$, hence
+\[
+ u=(\sqrt{1+4f^2}-1)/2,\qquad v=u+1.
+\]
+For $f=1$, $u=1/\phi$, $v=\phi$, $v/u=\phi^2$, $\phi=(1+\sqrt5)/2$. The matching LC polynomial at this chosen normalization is not a dynamical connection.}
+% SOURCE: green-book/scanned-calculations/06-rozpracovane-reseni-II-skalarni-bez-sin-fi.jpg cc9a45de29fc761f2aea94997cf9263ec0ba03b6
+\clearpage
+\section*{scanned-calculations: Scalar and pure-vector branches}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/scanned-calculations/06-rozpracovane-reseni-II-skalarni-bez-sin-fi.jpg}{\texttt{scanned-calculations/}\nolinkurl{06-rozpracovane-reseni-II-skalarni-bez-sin-fi.jpg}}\\
+Blob: \texttt{cc9a45de29fc761f2aea94997cf9263ec0ba03b6}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The second solution considers scalar factors and drops angle dependence. The radicand in the notes requires correction.
+\ed{If $a_0\ne0,b_0=0$ then $\mathbf a=0$, $\mathbf b=-f\mathbf p/a_0$. With $u=a_0^2,v=|\mathbf b|^2$,
+\[
+ u+v=1,\quad uv=f^2,\quad u=(1\pm\sqrt{1-4f^2})/2.
+\]
+Thus $0<|f|\le1/2$. In the reversed branch $-|\mathbf a|^2-b_0^2=1$ is impossible for real coefficients. Zero factors ($f=0$) are separate.}
+% SOURCE: green-book/scanned-calculations/07-rozpracovane-reseni-III-vektorove-zavisle-sin-fi-0.jpg f01c0ef7d6905c87d9122c792eb25a5d87338c91
+\clearpage
+\section*{scanned-calculations: Aligned vectors with the missing factor restored}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/scanned-calculations/07-rozpracovane-reseni-III-vektorove-zavisle-sin-fi-0.jpg}{\texttt{scanned-calculations/}\nolinkurl{07-rozpracovane-reseni-III-vektorove-zavisle-sin-fi-0.jpg}}\\
+Blob: \texttt{f01c0ef7d6905c87d9122c792eb25a5d87338c91}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The third solution revisits the collinear branch ($\sin\varphi=0$) and restores $f(x)$.
+\ed{With $F=|f|>1/2$ the parallel-vector solution is
+\[
+ \mathbf a=-fb_0\mathbf p/F,\quad
+ \mathbf b=-fa_0\mathbf p/F,\quad
+ 2(a_0^2-b_0^2)=1.
+\]
+Together with $a_0^2+b_0^2=F$ this fixes the magnitudes. At $F=1/2$ it joins the scalar/pure branch. No superluminal transition follows.}
+% SOURCE: green-book/scanned-calculations/chyba_je_zde.jpg c021ccc2e48c4887f9a628ba4590e509b3bc8595
+\clearpage
+\section*{scanned-calculations: Exact duplicate of the sign-error scan}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/scanned-calculations/chyba_je_zde.jpg}{\texttt{scanned-calculations/}\nolinkurl{chyba_je_zde.jpg}}\\
+Blob: \texttt{c021ccc2e48c4887f9a628ba4590e509b3bc8595}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} This file has the same Git blob as \texttt{03-chyba\_je\_zde.jpg}; both archival paths are retained.
+\ed{See the earlier sign-error annotation. No independent mathematical content is counted.}
+% SOURCE: green-book/scanned-calculations/how_to_get_imaginary_quaternion_by_multiplication_of_2_quaternions.jpg f401ba790e27b989d7d5ef5c92c2206a321e1452
+\clearpage
+\section*{scanned-calculations: Factorizing a pure quaternion}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/scanned-calculations/how_to_get_imaginary_quaternion_by_multiplication_of_2_quaternions.jpg}{\nolinkurl{how_to_get_imaginary_quaternion_by_multiplication_of_2_quaternions.jpg}}\\
+Blob: \texttt{f401ba790e27b989d7d5ef5c92c2206a321e1452}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The manuscript lists orthogonal imaginary factors, scalar factors, and general compensation of scalar terms.
+\ed{For $q=(a,\mathbf v)$, $r=(b,\mathbf w)$ the scalar cancellation is $ab=\mathbf v\cdot\mathbf w$. For any pure target $P$ and nonzero real Hamilton quaternion $q$,
+\[
+ r=q^{-1}P=\frac{\bar qP}{a^2+|\mathbf v|^2}.
+\]
+This is the complete factorization with $q$ freely chosen. In the complexified algebra the bilinear norm can vanish even when $q\ne0$: $1+jI$ has zero norm when $j^2=I^2=-1$ and $j$ is central.}
+% SOURCE: green-book/scanned-calculations/kde_je_chyba.jpg 4eccc841193da8a154fa406da6526ba7abb42f86
+\clearpage
+\section*{scanned-calculations: Central imaginary factor and changed signs}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/scanned-calculations/kde_je_chyba.jpg}{\texttt{scanned-calculations/}\nolinkurl{kde_je_chyba.jpg}}\\
+Blob: \texttt{4eccc841193da8a154fa406da6526ba7abb42f86}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The sheet explicitly introduces a central complex unit $j$ multiplying all $B$ coefficients, locating a sign error.
+\ed{Since $(jB)^2=-B^2$, the difference equation becomes $A^2+B^2=1$. The pure/pure branch is impossible for real components. If squaring, the mixed term is $j(AB+BA)$, not generally $2jAB$. The actual historical Lorentz reduction in the accompanying wxMaxima documents gives
+\[
+ a^2-d^2=1,\quad b=c=0,\quad ad=\beta\gamma/2,
+ \quad a^2=(\gamma+1)/2,\quad d^2=(\gamma-1)/2,
+\]
+for real $|\beta|<1$, $\gamma=(1-\beta^2)^{-1/2}$. This is an ordinary boost; unit product gives golden-ratio magnitudes but no new branch or speed beyond light. It does not exclude every extension of the model.}
+% SOURCE: green-book/something-insane/001.jpeg b5023addbd16d3fa225158e7192304602b0c2bfb
+\clearpage
+\section*{something-insane: Can coordinates eliminate a static source?}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/001.jpeg}{\texttt{something-insane/}\nolinkurl{001.jpeg}}\\
+Blob: \texttt{b5023addbd16d3fa225158e7192304602b0c2bfb}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes start from $A''=-\mu J$ and seek a reparametrization that eliminates the right-hand side.
+\ed{In the scalar comparator choose $u=A(x)$ where $A'\ne0$. Then $\partial_u^2 A=0$ but $h_{uu}=(dx/du)^2$. For $A=x^2$, $x>0$,
+\[
+ h_{uu}=\frac1{4u},\qquad
+ \Delta_h A=\frac1{\sqrt h}\partial_u(\sqrt h\,h^{-1}\partial_u A)=2 .
+\]
+Changing coordinates does not remove a physical source. A vector potential must additionally transform as a covector.}
+% SOURCE: green-book/something-insane/002.jpeg c2a8705fe38b181adbf1cfbed2c534af09a0c191
+\clearpage
+\section*{something-insane: Logarithmic derivative of the inverse chart}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/002.jpeg}{\texttt{something-insane/}\nolinkurl{002.jpeg}}\\
+Blob: \texttt{c2a8705fe38b181adbf1cfbed2c534af09a0c191}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The scan integrates an equation for $g=dx/dx'$; the overwritten upper line is uncertain. Reading the final sign as positive: $g'/g=\mu J/A'$.
+\ed{Using $A''=-\mu J$ and $x$ derivatives gives $(gA')'=0$, so $g=C/A'$ on an interval where $A'\ne0$ and $C\ne0$. A zero of $A'$ obstructs the chart.}
+% SOURCE: green-book/something-insane/003.jpeg 9b51b1c360cdf4269a0f197cd2d6890f557c195d
+\clearpage
+\section*{something-insane: Integration of the field-adapted chart}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/003.jpeg}{\texttt{something-insane/}\nolinkurl{003.jpeg}}\\
+Blob: \texttt{9b51b1c360cdf4269a0f197cd2d6890f557c195d}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The page integrates the transformed coordinate and substitutes the static source equation.
+\ed{From the preceding reduction,
+\[
+ dx'/dx=A'(x)/C,\qquad x'=A(x)/C+C_0.
+\]
+The scalar field itself is used as a coordinate, up to scale and translation. This linearizes its representation, not the invariant operator. The metric and source equation still must be transformed.}
+% SOURCE: green-book/something-insane/004.jpeg ddaa3333d85d46a39087a2a697a4394d4cda139c
+\clearpage
+\section*{something-insane: Two-dimensional chain rule}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/004.jpeg}{\texttt{something-insane/}\nolinkurl{004.jpeg}}\\
+Blob: \texttt{ddaa3333d85d46a39087a2a697a4394d4cda139c}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes expand component Poisson equations for a two-dimensional map. Some indices are overwritten.
+\ed{For inverse chart $F$ and scalar comparator $A$ the corrected chain rule is
+\[
+ H(A\circ F)=DF^T H(A)DF+\sum_i A_i H(F_i).
+\]
+Derivatives of $A$ are evaluated at $F$. Contracting with the inverse metric and including connection terms yields the invariant scalar Laplacian. This identity alone is not the vector-potential equation.}
+% SOURCE: green-book/something-insane/005.jpeg 1c27894aecba363d467441453b6bb899e0e83892
+\clearpage
+\section*{something-insane: Separated coefficients}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/005.jpeg}{\texttt{something-insane/}\nolinkurl{005.jpeg}}\\
+Blob: \texttt{1c27894aecba363d467441453b6bb899e0e83892}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The page expands products $X_i(x)Y_i(y)$ and derivatives; some written factors are missing or unclear.
+\ed{For $C=X(x)Y(y)$,
+\[
+ C_x=X'Y,\quad C_y=XY',\quad C_{xx}=X''Y,\quad
+ C_{xy}=X'Y',\quad C_{yy}=XY''.
+\]
+Each factor and derivative must be retained when differentiating coefficients of the transformed operator.}
+% SOURCE: green-book/something-insane/006.jpeg 6fe662f138c6d4ddbf03b5789ab554023267168b
+\clearpage
+\section*{something-insane: Symmetric product coordinate map}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/006.jpeg}{\texttt{something-insane/}\nolinkurl{006.jpeg}}\\
+Blob: \texttt{6fe662f138c6d4ddbf03b5789ab554023267168b}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes propose $u=X(x)Y(y)$, $v=X(y)Y(x)$ and use reciprocal partial derivatives to attempt an inverse.
+\ed{The forward Jacobian is
+\[
+ M=\begin{pmatrix}X'(x)Y(y)&X(x)Y'(y)\\
+ X(y)Y'(x)&X'(y)Y(x)\end{pmatrix}.
+\]
+A local inverse requires $\det M\ne0$ and $DF=M^{-1}$. Individual reciprocal partial derivatives are not the inverse when coordinates are coupled.}
+% SOURCE: green-book/something-insane/007.jpeg b1fc3c89f5a2409e56e2973b3c986c78724c8e2e
+\clearpage
+\section*{something-insane: Separated inverse-map alternative}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/007.jpeg}{\texttt{something-insane/}\nolinkurl{007.jpeg}}\\
+Blob: \texttt{b1fc3c89f5a2409e56e2973b3c986c78724c8e2e}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The author reverses the direction of the separated mapping and notes the difficulty of solving the transcendental equations.
+\ed{An inverse-map ansatz is valid only on regular patches where it actually inverts the forward map. If $F(u,v)=(x(u,v),y(u,v))$, then $DF\,D(F^{-1})=I$ at corresponding points. The equations and boundaries still must be solved.}
+% SOURCE: green-book/something-insane/008.jpeg 909460d77fe2b40ef505420385642af4481ee264
+\clearpage
+\section*{something-insane: Reciprocal separable factors}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/008.jpeg}{\texttt{something-insane/}\nolinkurl{008.jpeg}}\\
+Blob: \texttt{909460d77fe2b40ef505420385642af4481ee264}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The sheet differentiates reciprocal separable expressions, with missing or uncertain derivatives in the lower lines.
+\ed{For nonzero $C=X(x)Y(y)$,
+\[
+ \partial_x(C^{-1})=-X'/(X^2Y),\quad
+ \partial_y(C^{-1})=-Y'/(XY^2),\quad
+ \partial_{xy}(C^{-1})=X'Y'/(X^2Y^2).
+\]
+This is distinct from differentiating an inverse function or inverting a Jacobian.}
+% SOURCE: green-book/something-insane/009.jpeg 1ae667ed9763ad5881832f7b5ad527af9d51afca
+\clearpage
+\section*{something-insane: Why componentwise reciprocal inversion fails}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/009.jpeg}{\texttt{something-insane/}\nolinkurl{009.jpeg}}\\
+Blob: \texttt{1ae667ed9763ad5881832f7b5ad527af9d51afca}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The written substitution interchanges partial derivatives by taking reciprocals; some powers in the expansions are ambiguous.
+\ed{For $M=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$,
+\[
+ M^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+\]
+If all four entries are nonzero, $M$ multiplied by the transpose of its entrywise reciprocal has diagonal entries $2,2$, not $1,1$. This invalidates the general reciprocal-Jacobian step.}
+% SOURCE: green-book/something-insane/010.jpeg 6c8cde93f9509c8cc2b3b2f6133e2850ee00eef5
+\clearpage
+\section*{something-insane: Gradient coordinates}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/010.jpeg}{\texttt{something-insane/}\nolinkurl{010.jpeg}}\\
+Blob: \texttt{6c8cde93f9509c8cc2b3b2f6133e2850ee00eef5}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The page differentiates separated coefficients, introduces $D_x=A_x$, $D_y=A_y$, and tries to invert the Laplace equation.
+\ed{For real $C^3$ scalar $A$ with $\det H(A)\ne0$, set $(p,q)=\nabla A(x,y)$. A local inverse exists. Define the stationary Legendre transform
+\[
+ L(p,q)=px+qy-A(x,y),\quad dL=x\,dp+y\,dq,\quad H(L)=H(A)^{-1}.
+\]
+Convexity is not necessary for this local construction; singular Hessians are excluded. This does not furnish a gauge-invariant physical metric.}
+% SOURCE: green-book/something-insane/011.jpeg cf9b3bd6a18a50d0364131ee912b828dc869304b
+\clearpage
+\section*{something-insane: A valid two-dimensional trace duality}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/011.jpeg}{\texttt{something-insane/}\nolinkurl{011.jpeg}}\\
+Blob: \texttt{cf9b3bd6a18a50d0364131ee912b828dc869304b}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The historical argument examines a zero-trace condition for the inverse derivative map, but uses invalid individual reciprocals.
+\ed{For invertible $2\times2$ Hessians, $\operatorname{tr}H^{-1}=\operatorname{tr}H/\det H$. Thus $\Delta A=S$ becomes
+\[
+ \Delta L=S(\nabla L)\det H(L).
+\]
+In two dimensions harmonicity survives the local gradient-coordinate transform. For example $A=x^2+xy-y^2$ gives $L=(p^2+pq-q^2)/5$. This is standard local Legendre duality; in 3D the corresponding quantity is the second elementary symmetric polynomial, not the trace.}
+% SOURCE: green-book/something-insane/012.jpeg 00e22c26ba721e7920f7c68cc3e0f87f2a7ddfe2
+\clearpage
+\section*{something-insane: Derivatives of inverse functions}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/012.jpeg}{\texttt{something-insane/}\nolinkurl{012.jpeg}}\\
+Blob: \texttt{00e22c26ba721e7920f7c68cc3e0f87f2a7ddfe2}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The author recognizes that second derivatives of inverse functions are not reciprocals; the example is $y=x^2$.
+\ed{If $y=f(x)$ and $f'\ne0$,
+\[
+ dx/dy=1/f'(x),\quad d^2x/dy^2=-f''(x)/f'(x)^3.
+\]
+For $x>0$, $x=\sqrt y$, giving $dx/dy=1/(2\sqrt y)$ and $d^2x/dy^2=-1/(4y^{3/2})$. The first derivative on the scan appears incorrect while the second is consistent.}
+% SOURCE: green-book/something-insane/013.jpeg 27f5bfe0aef4b8cadfc9a1fc1cadc1a01ab04483
+\clearpage
+\section*{something-insane: Attempt at direct differential substitution}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/013.jpeg}{\texttt{something-insane/}\nolinkurl{013.jpeg}}\\
+Blob: \texttt{27f5bfe0aef4b8cadfc9a1fc1cadc1a01ab04483}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes try another reciprocal derivative and direct substitution into the differential equation; no general solution is established.
+\ed{The valid 1D reduction on a regular patch is $x'=A/C+C_0$. For multiple coupled coordinates the full Hessian chain rule and invertible Jacobian are required. The inverse-function formula cannot be applied independently to every partial derivative.}
+% SOURCE: green-book/something-insane/014.jpeg de4dcaa7e2f57fb9f3de996a79a6a38069c4d704
+\clearpage
+\section*{something-insane: Partial coupled ODE reduction}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/014.jpeg}{\texttt{something-insane/}\nolinkurl{014.jpeg}}\\
+Blob: \texttt{de4dcaa7e2f57fb9f3de996a79a6a38069c4d704}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The page treats $y$ as a fixed parameter, solves coupled ODEs, and introduces constants $A,B$ and boundary conditions.
+\ed{Solving an $x$-ODE for each fixed $y$ does not solve the original PDE. Integration constants may be functions of $y$ and must satisfy the transverse derivatives, compatibility, and boundary conditions; $\Delta U=U_{xx}+U_{yy}$ cannot be inferred from $U_{xx}$ alone.}
+% SOURCE: green-book/something-insane/015.jpeg 458f32e6861992a5a4a9b8d7d38bf5bd9eec9150
+\clearpage
+\section*{something-insane: Source-free does not mean field-free}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/015.jpeg}{\texttt{something-insane/}\nolinkurl{015.jpeg}}\\
+Blob: \texttt{458f32e6861992a5a4a9b8d7d38bf5bd9eec9150}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes discuss odd coordinate functions, an analogy with GR, and a waveguide or resonator with $J=0$.
+\ed{A homogeneous wave equation can have nonzero solutions with initial or boundary data. A vacuum electromagnetic plane wave obeys $J=0$ but has nonzero $\mathbf E,\mathbf B$. This does not permit eliminating a genuinely nonzero source by a coordinate change.}
+% SOURCE: green-book/something-insane/016.jpeg 2a5a7ac1f7d9313c2a06242f4f11530dc1c98531
+\clearpage
+\section*{something-insane: Covariant potential transformation}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/016.jpeg}{\texttt{something-insane/}\nolinkurl{016.jpeg}}\\
+Blob: \texttt{2a5a7ac1f7d9313c2a06242f4f11530dc1c98531}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The first lines use the covariant transformation of the vector potential. A subsequent product ansatz interchanges arguments.
+\ed{With $M=D(u,v)/D(x,y)$ and covector column $A$,
+\[
+ A'=M^{-T}A,\quad F=dA.
+\]
+A gauge transformation $A\mapsto A+d\chi$ is not a coordinate change and leaves $F$ invariant. Replacing matrix inversion by entrywise reciprocals is not justified.}
+% SOURCE: green-book/something-insane/017.jpeg f125b711cd1df4cb6969a11602d45be8f7a3466a
+\clearpage
+\section*{something-insane: Trying to set both transformed components to zero}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/017.jpeg}{\texttt{something-insane/}\nolinkurl{017.jpeg}}\\
+Blob: \texttt{f125b711cd1df4cb6969a11602d45be8f7a3466a}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The manuscript imposes two zero components and studies restrictions along the diagonal $x=y$.
+\ed{If $M$ is invertible, $M^{-T}A=0\iff A=0$. No nonsingular chart can annihilate a nonzero covector. On a contractible patch, a gauge can make $A$ zero exactly when $dA=0$. Testing only $x=y$ cannot establish invertibility or field equations on a neighborhood.}
+% SOURCE: green-book/something-insane/018.jpeg c297539b0d67313c6e851ab9d5ded45db97a8eb9
+\clearpage
+\section*{something-insane: Equal inverse logarithmic derivatives}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/018.jpeg}{\texttt{something-insane/}\nolinkurl{018.jpeg}}\\
+Blob: \texttt{c297539b0d67313c6e851ab9d5ded45db97a8eb9}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes set $X/X'=Y/Y'$ and begin expanding the line element.
+\ed{On an interval where the ratios are defined and nonzero,
+\[
+ X'/X=Y'/Y\ \Longrightarrow\ Y=cX.
+\]
+In the symmetric product chart $u=X(x)Y(y)$ and $v=X(y)Y(x)$ then coincide. Its determinant vanishes identically; the supposed coordinate change collapses a dimension.}
+% SOURCE: green-book/something-insane/019.jpeg 9c6837497e2cc1375a1a3dd72fd4a492e2e03993
+\clearpage
+\section*{something-insane: Metric from transformed differentials}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/019.jpeg}{\texttt{something-insane/}\nolinkurl{019.jpeg}}\\
+Blob: \texttt{9c6837497e2cc1375a1a3dd72fd4a492e2e03993}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The author expands $dx^2+dy^2$ in new-coordinate differentials.
+\ed{For inverse chart $(x(u,v),y(u,v))$,
+\[
+ g_{uu}=x_u^2+y_u^2,\quad g_{vv}=x_v^2+y_v^2,\quad
+ g_{uv}=x_ux_v+y_uy_v .
+\]
+The mixed coefficient in the quadratic form is $2g_{uv}$. With a regular chart this is the usual Euclidean metric in new coordinates.}
+% SOURCE: green-book/something-insane/020.jpeg 0a0c8d0143802e3301f2c21125aaa91f046a291b
+\clearpage
+\section*{something-insane: Factoring the quadratic form}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/020.jpeg}{\texttt{something-insane/}\nolinkurl{020.jpeg}}\\
+Blob: \texttt{0a0c8d0143802e3301f2c21125aaa91f046a291b}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The handwritten line element is regrouped as two squares.
+\ed{\[
+ ds^2=(x_u\,du+x_v\,dv)^2+(y_u\,du+y_v\,dv)^2.
+\]
+Equivalently $g=J^TJ$ with $J=D(x,y)/D(u,v)$ and $\det g=(\det J)^2$. This Gram representation ensures positive definiteness for a real nonsingular $J$, but the resulting local geometry is flat.}
+% SOURCE: green-book/something-insane/021.jpeg f6ce3621eb6365cfbdce0afee6e8af0275d62022
+\clearpage
+\section*{something-insane: Taylor coefficients and separable products}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/021.jpeg}{\texttt{something-insane/}\nolinkurl{021.jpeg}}\\
+Blob: \texttt{f6ce3621eb6365cfbdce0afee6e8af0275d62022}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes expand a general function and try a product of one-dimensional Taylor series.
+\ed{Near a chosen origin,
+\[
+ f=f_0+(\partial_x f)x+(\partial_y f)y+
+ \tfrac12 f_{xx}x^2+f_{xy}xy+\tfrac12 f_{yy}y^2+\cdots .
+\]
+For $f=XY$, the mixed coefficient is $X'(0)Y'(0)$ and the pure quadratic coefficients include $1/2$. Derivatives are evaluated at the expansion point.}
+% SOURCE: green-book/something-insane/022.jpeg de4389a3ebb30e7848aa98e997d2aadc240f2cb7
+\clearpage
+\section*{something-insane: Pointwise Cartesian conditions}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/022.jpeg}{\texttt{something-insane/}\nolinkurl{022.jpeg}}\\
+Blob: \texttt{de4389a3ebb30e7848aa98e997d2aadc240f2cb7}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The scan compares Cartesian metric conditions and revisits the Taylor-product ansatz.
+\ed{At one point, an orthonormal basis makes $g_{ij}=\delta_{ij}$ for a positive definite metric. This does not make the metric constant throughout a neighborhood. In normal coordinates first metric derivatives vanish at the point, while curvature need not. Only the symmetric part contributes to $g_{ij}dx^idx^j$.}
+% SOURCE: green-book/something-insane/023.jpeg c10bd844d755f014bc8041c34ce66410a4042777
+\clearpage
+\section*{something-insane: How many separable coefficients?}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/023.jpeg}{\texttt{something-insane/}\nolinkurl{023.jpeg}}\\
+Blob: \texttt{c10bd844d755f014bc8041c34ce66410a4042777}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The author writes $a_i b_j=c_{ij}$, counts more equations than unknowns and recognizes that not every function separates.
+\ed{A nonzero sampled or Taylor matrix $C$ admits $C=ab^T$ iff every $2\times2$ minor vanishes. The scale $(a,b)\mapsto(ta,t^{-1}b)$ is redundant. A rank-one $m\times n$ matrix has $m+n-1$ free parameters; codimension is $(m-1)(n-1)$. A sum of $r$ separated terms has rank at most $r$. This suggests an SVD benchmark for Theta Grid, not evidence that it wins.}
+% SOURCE: green-book/something-insane/024.jpeg 78e3fce41c996f8eb85933b28493d9d6515a550a
+\clearpage
+\section*{something-insane: Spherical coordinates versus projection}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/024.jpeg}{\texttt{something-insane/}\nolinkurl{024.jpeg}}\\
+Blob: \texttt{78e3fce41c996f8eb85933b28493d9d6515a550a}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The scan contrasts spherical and projected grids and seeks coordinates with a Euclidean line element.
+\ed{A sphere of radius $R$ has intrinsic curvature $1/R^2$. No locally invertible chart from a planar Euclidean metric can produce that curvature; a projection may change distances and angles. A sphere's embedding in three dimensions is a different construction from a same-dimensional coordinate change.}
+% SOURCE: green-book/something-insane/025.jpeg 776fcb1984bc99dc126f32364e13746ae0f0f6ab
+\clearpage
+\section*{something-insane: Length and complex norms}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/025.jpeg}{\texttt{something-insane/}\nolinkurl{025.jpeg}}\\
+Blob: \texttt{776fcb1984bc99dc126f32364e13746ae0f0f6ab}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes apply chain rules to a distance scalar and use a complex norm.
+\ed{For real $x,y$ and $z=x+iy$, $z\bar z=x^2+y^2$. Curve length
+\[
+ \ell=\int\sqrt{\dot x^2+\dot y^2}\,dt
+\]
+depends in general on the chosen path, not just its endpoints. Therefore the differential of one distance scalar cannot encode all directional lengths of a 2D neighborhood.}
+% SOURCE: green-book/something-insane/026.jpeg d78bbf6f49c7e25506472d577850cb673710bdf6
+\clearpage
+\section*{something-insane: Radial scalar differential}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/026.jpeg}{\texttt{something-insane/}\nolinkurl{026.jpeg}}\\
+Blob: \texttt{d78bbf6f49c7e25506472d577850cb673710bdf6}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The author differentiates $s^2=\alpha^2+\beta^2$ and observes that $(ds)^2$ is not the full line element.
+\ed{For $r=\sqrt{x^2+y^2}>0$,
+\[
+ dr^2=\frac{(x\,dx+y\,dy)^2}{r^2},\quad
+ dx^2+dy^2=dr^2+\frac{(x\,dy-y\,dx)^2}{r^2}.
+\]
+The first term has a rank-one matrix and is zero on $(-y,x)$. The missing tangential contribution is essential. A single real scalar phase similarly gives a rank-at-most-one differential outer product, not a general metric.}
+% SOURCE: green-book/something-insane/027.jpeg 997093973195239098bdf7cf394aecae67cefdd8
+\clearpage
+\section*{something-insane: The Euclidean norm does not separate}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/027.jpeg}{\texttt{something-insane/}\nolinkurl{027.jpeg}}\\
+Blob: \texttt{997093973195239098bdf7cf394aecae67cefdd8}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes attempt to factor radial distance into separate coordinate functions and use a Taylor expansion at the origin.
+\ed{On a rectangular patch where $f\ne0$, smooth $f=X(x)Y(y)$ requires and locally follows from $ff_{xy}-f_xf_y=0$. But for $f=\sqrt{x^2+y^2}$,
+\[
+ ff_{xy}-f_xf_y=-2xy/(x^2+y^2).
+\]
+This is not identically zero on an open quadrant. At the origin the norm is not ordinarily differentiable, so its ordinary Taylor expansion there is not valid.}
+% SOURCE: green-book/something-insane/028.jpeg.jpeg e71cfda6b702c7dd34583387745a8494712639ac
+\clearpage
+\section*{something-insane: A local metric cosine}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/028.jpeg.jpeg}{\texttt{something-insane/}\nolinkurl{028.jpeg.jpeg}}\\
+Blob: \texttt{e71cfda6b702c7dd34583387745a8494712639ac}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The scan discusses coordinate angles and the cosine cross term (original filename has a doubled extension).
+\ed{For independent coordinate tangents $e_1,e_2$ in a positive definite metric,
+\[
+ \cos\gamma=g_{12}/\sqrt{g_{11}g_{22}}.
+\]
+The line element has mixed term $2g_{12}\,du\,dv$. This is a local tangent-space identity, not the finite-triangle cosine law of a curved surface.}
+% SOURCE: green-book/something-insane/029.jpeg 0999d0c8b868b33769295d6938b2b34b3f082819
+\clearpage
+\section*{something-insane: One distance scalar cannot define a full metric}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/029.jpeg}{\texttt{something-insane/}\nolinkurl{029.jpeg}}\\
+Blob: \texttt{0999d0c8b868b33769295d6938b2b34b3f082819}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes try to obtain a two-dimensional metric from the derivatives of a distance scalar.
+\ed{For a smooth scalar $s$,
+\[
+ (ds)^2=s_u^2\,du^2+2s_us_v\,du\,dv+s_v^2\,dv^2 .
+\]
+The missing factor $2$ in the mixed term must be restored. The matrix $\nabla s\,\nabla s^T$ has rank at most one. A sum of $m$ such real scalar differential outer products has rank at most $m$; complex or nonlinear phase-based ansatzes need separate analysis.}
+% SOURCE: green-book/something-insane/030.jpeg c5eead777bd5e551020df1bffd7c40a8710ce5fb
+\clearpage
+\section*{something-insane: Two transformed coordinate differentials}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/030.jpeg}{\texttt{something-insane/}\nolinkurl{030.jpeg}}\\
+Blob: \texttt{c5eead777bd5e551020df1bffd7c40a8710ce5fb}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The page expands and combines the two coordinate differentials, returning to the Gram pullback.
+\ed{Writing $F=(x,y)$ and $J=DF$,
+\[
+ g_{ij}=\sum_{a=1}^2\partial_i F^a\partial_j F^a,\qquad g=J^TJ.
+\]
+This is correct for Euclidean target coordinates. As long as $J$ is invertible it is intrinsically flat, not a general way of generating nonzero curvature.}
+% SOURCE: green-book/something-insane/031.jpeg 656592dd3b4324592df62f350b5e3bebd3b020d4
+\clearpage
+\section*{something-insane: Three metric equations for two coordinates}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something-insane/031.jpeg}{\texttt{something-insane/}\nolinkurl{031.jpeg}}\\
+Blob: \texttt{656592dd3b4324592df62f350b5e3bebd3b020d4}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The final sheet of this folder recognizes three metric equations for two coordinate functions.
+\ed{The system is $x_u^2+y_u^2=g_{uu}$, $x_v^2+y_v^2=g_{vv}$, $x_ux_v+y_uy_v=g_{uv}$. For a smooth positive definite 2D metric, local regular solutions exist precisely when $K=0$ on a sufficiently small neighborhood. For
+\[
+ ds^2=da^2+h(a)^2db^2,\quad K=-h''/h ,
+\]
+the choices $h=a,\ R\sin(a/R),\ R\sinh(a/R)$ (on $h>0$) give curvature $0,+R^{-2},-R^{-2}$. Nonzero curvature needs more than a relabeling of a flat plane.}
+% SOURCE: green-book/something/001.jpeg 602df7f40d8b5884b1935ed1ed07dc113a7f4b05
+\clearpage
+\section*{something: Counting multivector grades}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something/001.jpeg}{\texttt{something/}\nolinkurl{001.jpeg}}\\
+Blob: \texttt{602df7f40d8b5884b1935ed1ed07dc113a7f4b05}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes count basis elements in two and three dimensions using binomial expansions.
+\ed{In an $n$-dimensional Clifford algebra the grade-$k$ subspace has dimension $\binom nk$. Thus
+\[
+ \dim\mathrm{Cl}(p,q)=\sum_{k=0}^n\binom nk=2^n,\qquad n=p+q .
+\]
+For $n=2$ the grades have dimensions $1,2,1$; for $n=3$ they are $1,3,3,1$.}
+% SOURCE: green-book/something/002.jpeg 13a14b35dc5aefc9bb972dee2d687fb1724b6eae
+\clearpage
+\section*{something: Four-dimensional grades and products}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something/002.jpeg}{\texttt{something/}\nolinkurl{002.jpeg}}\\
+Blob: \texttt{13a14b35dc5aefc9bb972dee2d687fb1724b6eae}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The author tabulates the 4D grades and uses wedge notation while also including a scalar term in a vector product.
+\ed{The grade counts are $(1,4,6,4,1)$, totaling 16. Distinguish geometric and exterior products:
+\[
+ uv=u\cdot v+u\wedge v,\qquad u\wedge u=0,\quad u^2=u\cdot u.
+\]
+The geometric product can change grade. Its scalar term depends on the quadratic form and cannot be identified with the exterior product.}
+% SOURCE: green-book/something/003.jpeg 9c7f57cd56b6dd23a3b661fd7ba8d7764c61f060
+\clearpage
+\section*{something: Closure and the missing fourth generator}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something/003.jpeg}{\texttt{something/}\nolinkurl{003.jpeg}}\\
+Blob: \texttt{9c7f57cd56b6dd23a3b661fd7ba8d7764c61f060}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The notes reason that products of vectors from a fixed three-dimensional subspace cannot introduce a fourth independent direction.
+\ed{This is correct for a nested Clifford subalgebra with a fixed orthogonal basis. An explicit relevant bridge (editorial) takes $e_0^2=1,\ e_i^2=-1$, $\sigma_i=e_i e_0$. Then
+\[
+ I=\sigma_1\sigma_2\sigma_3,\quad I^2=-1,\quad q_i=-I\sigma_i,\quad q_1q_2=q_3.
+\]
+$I$ commutes with the even algebra, and $q_i^2=-1$ with cyclic quaternion products. Thus the real-algebra isomorphism \[\mathrm{Cl}^+(1,3)\cong\mathbb C\otimes\mathbb H\] has dimension 8, not the full dimension-16 Clifford algebra. This algebraic identification is not a derivation of dynamics or dimension emergence.}
+% SOURCE: green-book/something/004.jpeg d0f2cf3b017497e01a081c9ea08cab7a9626a07a
+\clearpage
+\section*{something: Binomial bookkeeping}
+\noindent\small Source: \href{https://github.com/DavJ/research/blob/6ab1903d6d671fa2839f78e3fdf93454101d8813/green-book/something/004.jpeg}{\texttt{something/}\nolinkurl{004.jpeg}}\\
+Blob: \texttt{d0f2cf3b017497e01a081c9ea08cab7a9626a07a}\par\medskip\normalsize
+\noindent\textbf{Manuscript content (condensed).} The last scan works through binomial coefficients and a correction involving pairs of indices.
+\ed{\[
+ 2\binom n2+n=n^2,\qquad \binom nk=\binom n{n-k}.
+\]
+The first identity counts ordered pairs by splitting diagonal and off-diagonal terms. The full grade count is $2^n$ by the binomial theorem; for even $n$ a doubled half-sum must not double-count the central grade.}

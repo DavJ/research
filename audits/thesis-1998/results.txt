@@ -1,0 +1,22 @@
+32 exact source blobs verified.
+PREVCHAR.MCD: 8 original curves plus linear limit/near-limit verified.
+T1FREQ.MCD: all six historical coefficient pairs evaluated, plot selects indices 1,2,3,5,6.
+  1 MHz: 0.255805, 0.185372, 0.151290, 0.192639, 0.125568, 0.231716 (historical model seconds)
+  10 MHz: 0.520126, 0.412804, 0.398209, 0.443142, 0.187577, 0.410919 (historical model seconds)
+  64 MHz: 0.921665, 0.787141, 0.868858, 0.867400, 0.259236, 0.652130 (historical model seconds)
+  100 MHz: 1.057569, 0.919271, 1.048121, 1.019397, 0.280207, 0.728713 (historical model seconds)
+FFT2: FFT kernels agree with NumPy; tested 5 shapes.
+IFFT2~1: FFT kernels agree with NumPy; tested 5 shapes.
+DIPL3: FFT kernels agree with NumPy; tested 9 shapes.
+33 transform comparisons and forward Parseval checks PASS; max absolute FFT error 2.48e-13.
+solut0: 32 compiled historical cases agree with augmented matrix exponential.
+solut1R derivative at t=0 (historical, expected): [ 0.40000004 -0.99999957 -0.30000103] [-0.39999996  0.99999991  0.29999993]
+  t=0.1: historical [ 0.24266885 -0.16316155  0.68610851], reference [ 0.16374615 -0.00815521  0.82397927], L2 error 0.221955
+  t=1.0: historical [ 0.39746769  0.30249849 -1.14748007], reference [0.02706706 0.3393852  0.78407409], L2 error 1.96709
+solut1R: expected counterexamples confirmed (reversed derivative and nonfinite three-real-root case).
+Replacement affine Bloch reference: 100 semigroup and contraction cases PASS.
+FANTOM2D.BOD dimensions, label counts: (64, 64, 1) [(0, 1941), (12, 2155)]
+FANTOM2D.NMR material values (T1,T2,M0), counts: (array([[9.9999997e-06, 9.9999997e-06, 4.6489716e-38],
+       [2.4000001e+00, 1.6000000e-01, 3.1095576e-03]], dtype=float32), array([2155, 1941]))
+Archived FANTOM2D.CPL magnitude versus tissue mask Pearson r=0.972651025 (descriptive, not clinical).
+Archived 16^3 complex sample: phase-corrected 3D inverse agrees with NumPy; roundtrip PASS.
