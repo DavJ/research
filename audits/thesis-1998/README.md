@@ -15,6 +15,11 @@ This is not verification of the full 1998 thesis, Borland/VCL applications,
 all Word/Help/ZIP files, old installers, or a clinical/diagnostic product.
 No archived executable was run.
 
+**Follow-up erratum:** [BLOCH_ERRATA.md](BLOCH_ERRATA.md) compares the original
+printed Chapter 2 against the C++ implementation. Two mathematical sign
+corrections and complex square-root handling recover the historical closed
+form in 500 nondegenerate test cases; the original solver remains unchanged.
+
 ## Results summary
 
 | Item | Status |
