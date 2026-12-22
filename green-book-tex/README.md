@@ -37,4 +37,11 @@ All nine scripts (eight mathematical scripts and the edition audit) passed local
 - [Final scan salvage](FINAL_SCAN_SALVAGE.md): coordinate singularity, separability, radial projector, curvature, Clifford closure.
 - [Single-phase metric](SINGLE_PHASE_METRIC.md) and [gauge obstruction](SINGLE_PHASE_GAUGE_OBSTRUCTION.md): limitations of particular scalar phase metric ansatzes.
 
-These documents retain historical installment counts as dated analytical records; this README and inventory supersede their earlier backlog/status statements. The next phase is an audit of the historical computational notebooks and reconciliation of unclear handwritten lines if a diplomatic edition is desired.
+These documents retain historical installment counts as dated analytical records; this README and inventory supersede their earlier backlog/status statements. The historical computational notebooks and core numerical thesis archive have now been audited; see the linked reports below. Reconcile unclear handwritten lines if a diplomatic edition is desired.
+
+## Computational archive (follow-up)
+
+- [Six wxMaxima notebooks](../audits/historical-wxm/README.md): exact symbolic checks and corrected numerical models.
+- [1998 Mathcad and FFT/NMR archive](../audits/thesis-1998/README.md): both worksheets, three directly compiled FFT generations, corrected Bloch reference and recovered synthetic data. Original RF-on solver fails documented regression cases.
+
+This completes the planned analytical inventory, not native execution of every historical GUI or a diplomatic transcription.
